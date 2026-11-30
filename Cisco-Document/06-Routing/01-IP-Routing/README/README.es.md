@@ -7,7 +7,7 @@ Las notas de enrutamiento IP, en el mismo orden que las páginas de Notion. Las 
 | N.º | Nota | Estado |
 | --- | --- | --- |
 | 01 | [Introduction to Routers and Routing](../01-Introduction-to-Routers-and-Routing/README/01-Introduction-to-Routers-and-Routing.es.md) | ✅ Publicada |
-| 02 | IP Routing Explained | Próximamente |
+| 02 | [IP Routing Explained](../02-IP-Routing-Explained/README/02-IP-Routing-Explained.es.md) | ✅ Publicada |
 | 03 | Floating Static Route | Próximamente |
 | 04 | Policy Based Routing (PBR) | Próximamente |
 | 05 | IPv6 Static Route | Próximamente |
