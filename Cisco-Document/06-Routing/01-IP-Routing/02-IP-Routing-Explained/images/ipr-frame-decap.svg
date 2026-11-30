@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="210" viewBox="0 0 760 210">
+<rect width="760" height="210" fill="#ffffff"/>
+<defs><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2b6cb0"/></marker></defs>
+<text x="380.0" y="30" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#1a202c" text-anchor="middle" font-weight="700">Extract the IP packet, discard the frame</text>
+<rect x="30" y="130" width="92" height="48" rx="4" fill="#e2e8f0" stroke="#ffffff" stroke-width="2"/>
+<text x="76.0" y="159.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#4a5568" text-anchor="middle">Preamble</text>
+<rect x="126" y="130" width="52" height="48" rx="4" fill="#e2e8f0" stroke="#ffffff" stroke-width="2"/>
+<text x="152.0" y="159.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#4a5568" text-anchor="middle">SFD</text>
+<rect x="182" y="130" width="114" height="48" rx="4" fill="#e2e8f0" stroke="#ffffff" stroke-width="2"/>
+<text x="239.0" y="159.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#4a5568" text-anchor="middle">Destination</text>
+<rect x="300" y="130" width="92" height="48" rx="4" fill="#e2e8f0" stroke="#ffffff" stroke-width="2"/>
+<text x="346.0" y="159.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#4a5568" text-anchor="middle">Source</text>
+<rect x="396" y="130" width="62" height="48" rx="4" fill="#e2e8f0" stroke="#ffffff" stroke-width="2"/>
+<text x="427.0" y="159.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#4a5568" text-anchor="middle">Type</text>
+<rect x="462" y="130" width="192" height="48" rx="4" fill="#2b6cb0" stroke="#ffffff" stroke-width="2"/>
+<text x="558.0" y="159.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#fff" text-anchor="middle">IP Packet</text>
+<rect x="462" y="52" width="192" height="40" rx="4" fill="#ebf8ff" stroke="#2b6cb0" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="558.0" y="77" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#2b6cb0" text-anchor="middle" font-weight="700">IP packet</text>
+<line x1="558.0" y1="126" x2="558.0" y2="98" stroke="#2b6cb0" stroke-width="2.5" marker-end="url(#ab)"/>
+<text x="448" y="116" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#2b6cb0" text-anchor="end" font-weight="700">de-encapsulate</text>
+<rect x="658" y="130" width="56" height="48" rx="4" fill="#e2e8f0" stroke="#ffffff" stroke-width="2"/>
+<text x="686.0" y="159.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#4a5568" text-anchor="middle">FCS</text>
+<text x="380" y="206" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#4a5568" text-anchor="middle">The router keeps only the IP packet; the old Ethernet frame is thrown away</text>
+</svg>

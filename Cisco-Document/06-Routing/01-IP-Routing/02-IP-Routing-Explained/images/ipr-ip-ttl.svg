@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="400" viewBox="0 0 760 400">
+<rect width="760" height="400" fill="#ffffff"/>
+<defs><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2b6cb0"/></marker></defs>
+<text x="380.0" y="30" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#1a202c" text-anchor="middle" font-weight="700">IP header after R1: TTL decreased, new checksum</text>
+<rect x="30" y="52" width="136" height="46" rx="4" fill="#e2e8f0" stroke="#ffffff" stroke-width="2"/>
+<text x="98.0" y="80.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#4a5568" text-anchor="middle">Version</text>
+<rect x="170" y="52" width="136" height="46" rx="4" fill="#e2e8f0" stroke="#ffffff" stroke-width="2"/>
+<text x="238.0" y="80.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#4a5568" text-anchor="middle">Header Length</text>
+<rect x="310" y="52" width="136" height="46" rx="4" fill="#e2e8f0" stroke="#ffffff" stroke-width="2"/>
+<text x="378.0" y="80.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#4a5568" text-anchor="middle">Type of Service</text>
+<rect x="450" y="52" width="276" height="46" rx="4" fill="#e2e8f0" stroke="#ffffff" stroke-width="2"/>
+<text x="588.0" y="80.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#4a5568" text-anchor="middle">Total Length</text>
+<rect x="30" y="102" width="416" height="46" rx="4" fill="#e2e8f0" stroke="#ffffff" stroke-width="2"/>
+<text x="238.0" y="130.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#4a5568" text-anchor="middle">Identification</text>
+<rect x="450" y="102" width="136" height="46" rx="4" fill="#e2e8f0" stroke="#ffffff" stroke-width="2"/>
+<text x="518.0" y="130.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#4a5568" text-anchor="middle">IP Flags</text>
+<rect x="590" y="102" width="136" height="46" rx="4" fill="#e2e8f0" stroke="#ffffff" stroke-width="2"/>
+<text x="658.0" y="130.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#4a5568" text-anchor="middle">Fragment Offset</text>
+<rect x="30" y="152" width="136" height="46" rx="4" fill="#2b6cb0" stroke="#ffffff" stroke-width="2"/>
+<text x="98.0" y="180.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#fff" text-anchor="middle">Time to Live 254</text>
+<rect x="170" y="152" width="136" height="46" rx="4" fill="#e2e8f0" stroke="#ffffff" stroke-width="2"/>
+<text x="238.0" y="180.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#4a5568" text-anchor="middle">Protocol</text>
+<rect x="310" y="152" width="416" height="46" rx="4" fill="#2b6cb0" stroke="#ffffff" stroke-width="2"/>
+<text x="518.0" y="180.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#fff" text-anchor="middle">Header Checksum</text>
+<rect x="30" y="202" width="696" height="46" rx="4" fill="#e2e8f0" stroke="#ffffff" stroke-width="2"/>
+<text x="378.0" y="230.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#4a5568" text-anchor="middle">Source: 192.168.1.1</text>
+<rect x="30" y="252" width="696" height="46" rx="4" fill="#e2e8f0" stroke="#ffffff" stroke-width="2"/>
+<text x="378.0" y="280.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#4a5568" text-anchor="middle">Destination: 192.168.2.2</text>
+<rect x="30" y="302" width="696" height="46" rx="4" fill="#e2e8f0" stroke="#ffffff" stroke-width="2"/>
+<text x="378.0" y="330.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#4a5568" text-anchor="middle">IP Option</text>
+<text x="380" y="372" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#4a5568" text-anchor="middle">Routing decreases the TTL by one, so the header checksum is calculated again</text>
+</svg>
