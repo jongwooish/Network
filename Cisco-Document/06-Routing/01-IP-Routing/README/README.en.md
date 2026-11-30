@@ -7,7 +7,7 @@ The IP routing notes, in the same order as the Notion pages. Notes that are not 
 | No. | Note | Status |
 | --- | --- | --- |
 | 01 | [Introduction to Routers and Routing](../01-Introduction-to-Routers-and-Routing/README/01-Introduction-to-Routers-and-Routing.en.md) | ✅ Published |
-| 02 | IP Routing Explained | Coming soon |
+| 02 | [IP Routing Explained](../02-IP-Routing-Explained/README/02-IP-Routing-Explained.en.md) | ✅ Published |
 | 03 | Floating Static Route | Coming soon |
 | 04 | Policy Based Routing (PBR) | Coming soon |
 | 05 | IPv6 Static Route | Coming soon |
