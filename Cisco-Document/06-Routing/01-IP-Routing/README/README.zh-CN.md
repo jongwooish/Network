@@ -7,7 +7,7 @@
 | 编号 | 文档 | 状态 |
 | --- | --- | --- |
 | 01 | [Introduction to Routers and Routing](../01-Introduction-to-Routers-and-Routing/README/01-Introduction-to-Routers-and-Routing.zh-CN.md) | ✅ 已发布 |
-| 02 | IP Routing Explained | 准备中 |
+| 02 | [IP Routing Explained](../02-IP-Routing-Explained/README/02-IP-Routing-Explained.zh-CN.md) | ✅ 已发布 |
 | 03 | Floating Static Route | 准备中 |
 | 04 | Policy Based Routing (PBR) | 准备中 |
 | 05 | IPv6 Static Route | 准备中 |
