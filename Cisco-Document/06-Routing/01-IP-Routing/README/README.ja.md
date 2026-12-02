@@ -9,7 +9,7 @@ IP ルーティングの資料を Notion の順番どおりにまとめます。
 | 01 | [Introduction to Routers and Routing](../01-Introduction-to-Routers-and-Routing/README/01-Introduction-to-Routers-and-Routing.ja.md) | ✅ 公開 |
 | 02 | [IP Routing Explained](../02-IP-Routing-Explained/README/02-IP-Routing-Explained.ja.md) | ✅ 公開 |
 | 03 | [Floating Static Route](../03-Floating-Static-Route/README/03-Floating-Static-Route.ja.md) | ✅ 公開 |
-| 04 | Policy Based Routing (PBR) | 準備中 |
+| 04 | [Policy Based Routing (PBR)](../04-Policy-Based-Routing-PBR/README/04-Policy-Based-Routing-PBR.ja.md) | ✅ 公開 |
 | 05 | IPv6 Static Route | 準備中 |
 | 06 | Introduction to Administrative Distance (AD) | 準備中 |
 | 07 | AD Configuration | 準備中 |
