@@ -10,7 +10,7 @@ Las notas de enrutamiento IP, en el mismo orden que las páginas de Notion. Las 
 | 02 | [IP Routing Explained](../02-IP-Routing-Explained/README/02-IP-Routing-Explained.es.md) | ✅ Publicada |
 | 03 | [Floating Static Route](../03-Floating-Static-Route/README/03-Floating-Static-Route.es.md) | ✅ Publicada |
 | 04 | [Policy Based Routing (PBR)](../04-Policy-Based-Routing-PBR/README/04-Policy-Based-Routing-PBR.es.md) | ✅ Publicada |
-| 05 | IPv6 Static Route | Próximamente |
+| 05 | [IPv6 Static Route](../05-IPv6-Static-Route/README/05-IPv6-Static-Route.es.md) | ✅ Publicada |
 | 06 | Introduction to Administrative Distance (AD) | Próximamente |
 | 07 | AD Configuration | Próximamente |
 | 08 | Static Route Configuration | Próximamente |
