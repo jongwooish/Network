@@ -10,7 +10,7 @@ IP 라우팅 문서를 노션 순서대로 정리합니다. 아직 올리지 않
 | 02 | [IP Routing Explained](02-IP-Routing-Explained/02-IP-Routing-Explained.md) | ✅ 공개 |
 | 03 | [Floating Static Route](03-Floating-Static-Route/03-Floating-Static-Route.md) | ✅ 공개 |
 | 04 | [Policy Based Routing (PBR)](04-Policy-Based-Routing-PBR/04-Policy-Based-Routing-PBR.md) | ✅ 공개 |
-| 05 | IPv6 Static Route | 준비 중 |
+| 05 | [IPv6 Static Route](05-IPv6-Static-Route/05-IPv6-Static-Route.md) | ✅ 공개 |
 | 06 | Introduction to Administrative Distance (AD) | 준비 중 |
 | 07 | AD Configuration | 준비 중 |
 | 08 | Static Route Configuration | 준비 중 |
