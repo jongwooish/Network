@@ -10,7 +10,7 @@
 | 02 | [IP Routing Explained](../02-IP-Routing-Explained/README/02-IP-Routing-Explained.zh-CN.md) | ✅ 已发布 |
 | 03 | [Floating Static Route](../03-Floating-Static-Route/README/03-Floating-Static-Route.zh-CN.md) | ✅ 已发布 |
 | 04 | [Policy Based Routing (PBR)](../04-Policy-Based-Routing-PBR/README/04-Policy-Based-Routing-PBR.zh-CN.md) | ✅ 已发布 |
-| 05 | IPv6 Static Route | 准备中 |
+| 05 | [IPv6 Static Route](../05-IPv6-Static-Route/README/05-IPv6-Static-Route.zh-CN.md) | ✅ 已发布 |
 | 06 | Introduction to Administrative Distance (AD) | 准备中 |
 | 07 | AD Configuration | 准备中 |
 | 08 | Static Route Configuration | 准备中 |
