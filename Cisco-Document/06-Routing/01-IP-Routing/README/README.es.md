@@ -11,7 +11,7 @@ Las notas de enrutamiento IP, en el mismo orden que las páginas de Notion. Las 
 | 03 | [Floating Static Route](../03-Floating-Static-Route/README/03-Floating-Static-Route.es.md) | ✅ Publicada |
 | 04 | [Policy Based Routing (PBR)](../04-Policy-Based-Routing-PBR/README/04-Policy-Based-Routing-PBR.es.md) | ✅ Publicada |
 | 05 | [IPv6 Static Route](../05-IPv6-Static-Route/README/05-IPv6-Static-Route.es.md) | ✅ Publicada |
-| 06 | Introduction to Administrative Distance (AD) | Próximamente |
+| 06 | [Introduction to Administrative Distance (AD)](../06-Introduction-to-Administrative-Distance-AD/README/06-Introduction-to-Administrative-Distance-AD.es.md) | ✅ Publicada |
 | 07 | AD Configuration | Próximamente |
 | 08 | Static Route Configuration | Próximamente |
 | 09 | Prefix-List Configuration | Próximamente |
