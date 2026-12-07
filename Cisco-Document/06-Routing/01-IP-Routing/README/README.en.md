@@ -11,7 +11,7 @@ The IP routing notes, in the same order as the Notion pages. Notes that are not 
 | 03 | [Floating Static Route](../03-Floating-Static-Route/README/03-Floating-Static-Route.en.md) | ✅ Published |
 | 04 | [Policy Based Routing (PBR)](../04-Policy-Based-Routing-PBR/README/04-Policy-Based-Routing-PBR.en.md) | ✅ Published |
 | 05 | [IPv6 Static Route](../05-IPv6-Static-Route/README/05-IPv6-Static-Route.en.md) | ✅ Published |
-| 06 | Introduction to Administrative Distance (AD) | Coming soon |
+| 06 | [Introduction to Administrative Distance (AD)](../06-Introduction-to-Administrative-Distance-AD/README/06-Introduction-to-Administrative-Distance-AD.en.md) | ✅ Published |
 | 07 | AD Configuration | Coming soon |
 | 08 | Static Route Configuration | Coming soon |
 | 09 | Prefix-List Configuration | Coming soon |
