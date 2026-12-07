@@ -11,7 +11,7 @@ IP 라우팅 문서를 노션 순서대로 정리합니다. 아직 올리지 않
 | 03 | [Floating Static Route](03-Floating-Static-Route/03-Floating-Static-Route.md) | ✅ 공개 |
 | 04 | [Policy Based Routing (PBR)](04-Policy-Based-Routing-PBR/04-Policy-Based-Routing-PBR.md) | ✅ 공개 |
 | 05 | [IPv6 Static Route](05-IPv6-Static-Route/05-IPv6-Static-Route.md) | ✅ 공개 |
-| 06 | Introduction to Administrative Distance (AD) | 준비 중 |
+| 06 | [Introduction to Administrative Distance (AD)](06-Introduction-to-Administrative-Distance-AD/06-Introduction-to-Administrative-Distance-AD.md) | ✅ 공개 |
 | 07 | AD Configuration | 준비 중 |
 | 08 | Static Route Configuration | 준비 중 |
 | 09 | Prefix-List Configuration | 준비 중 |
