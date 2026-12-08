@@ -12,7 +12,7 @@ Les notes sur le routage IP, dans le même ordre que les pages Notion. Celles qu
 | 04 | [Policy Based Routing (PBR)](../04-Policy-Based-Routing-PBR/README/04-Policy-Based-Routing-PBR.fr.md) | ✅ Publiée |
 | 05 | [IPv6 Static Route](../05-IPv6-Static-Route/README/05-IPv6-Static-Route.fr.md) | ✅ Publiée |
 | 06 | [Introduction to Administrative Distance (AD)](../06-Introduction-to-Administrative-Distance-AD/README/06-Introduction-to-Administrative-Distance-AD.fr.md) | ✅ Publiée |
-| 07 | AD Configuration | À venir |
+| 07 | [AD Configuration](../07-AD-Configuration/README/07-AD-Configuration.fr.md) | ✅ Publiée |
 | 08 | Static Route Configuration | À venir |
 | 09 | Prefix-List Configuration | À venir |
 | 10 | Introduction to Route-Maps | À venir |
