@@ -12,7 +12,7 @@ IP ルーティングの資料を Notion の順番どおりにまとめます。
 | 04 | [Policy Based Routing (PBR)](../04-Policy-Based-Routing-PBR/README/04-Policy-Based-Routing-PBR.ja.md) | ✅ 公開 |
 | 05 | [IPv6 Static Route](../05-IPv6-Static-Route/README/05-IPv6-Static-Route.ja.md) | ✅ 公開 |
 | 06 | [Introduction to Administrative Distance (AD)](../06-Introduction-to-Administrative-Distance-AD/README/06-Introduction-to-Administrative-Distance-AD.ja.md) | ✅ 公開 |
-| 07 | AD Configuration | 準備中 |
+| 07 | [AD Configuration](../07-AD-Configuration/README/07-AD-Configuration.ja.md) | ✅ 公開 |
 | 08 | Static Route Configuration | 準備中 |
 | 09 | Prefix-List Configuration | 準備中 |
 | 10 | Introduction to Route-Maps | 準備中 |
