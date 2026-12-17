@@ -1,26 +1,26 @@
 # IP Routing Explained
 
-**한국어** | [English](README/02-IP-Routing-Explained.en.md) | [日本語](README/02-IP-Routing-Explained.ja.md) | [简体中文](README/02-IP-Routing-Explained.zh-CN.md) | [Español](README/02-IP-Routing-Explained.es.md) | [Français](README/02-IP-Routing-Explained.fr.md)
+**English** | [한국어](README/02-IP-Routing-Explained.ko.md) | [日本語](README/02-IP-Routing-Explained.ja.md) | [简体中文](README/02-IP-Routing-Explained.zh-CN.md) | [Español](README/02-IP-Routing-Explained.es.md) | [Français](README/02-IP-Routing-Explained.fr.md)
 
-라우터가 IP 패킷을 실제로 전달하는 것을 **IP 라우팅** 이라고 합니다. 이것은 정적 경로나 동적 라우팅 프로토콜로 네트워크 경로를 "배우는" 과정과는 관계가 없고, 라우터가 IP 패킷을 한 인터페이스에서 다른 인터페이스로 **전달할 때 거치는 단계** 에 관한 이야기입니다. 이번 글에서는 예시 하나로 그 단계를 모두 따라가 보겠습니다. 라우터와 라우팅의 기초는 [Introduction to Routers and Routing](../01-Introduction-to-Routers-and-Routing/01-Introduction-to-Routers-and-Routing.md)을 참고하세요.
+The actual forwarding of IP packets by routers is called **IP routing**. It has nothing to do with "learning" network routes through static routes or dynamic routing protocols; it is all about **the steps a router takes when it forwards** an IP packet from one interface to another. In this lesson, I'll walk you through an example and show you every step. For the basics of routers and routing, see [Introduction to Routers and Routing](../01-Introduction-to-Routers-and-Routing/01-Introduction-to-Routers-and-Routing.md).
 
-## 장비별로 하는 일 한눈에 보기
+## What each device does at a glance
 
-| 장비 | 하는 일 |
+| Device | What it does |
 | --- | --- |
-| H1(출발지) | 목적지가 로컬인지 원격인지 판단 → 기본 게이트웨이의 MAC 주소를 ARP 테이블에서 찾음 → 프레임 전송 |
-| R1, R2(라우터) | FCS 확인 → 목적지 MAC 확인 → IP 패킷 꺼내기 → 헤더 체크섬 확인 → 라우팅 테이블 조회 → TTL 1 감소·체크섬 재계산 → ARP 조회 → 새 프레임으로 전송 |
-| H2(목적지) | FCS 확인 → 목적지 MAC·IP가 자기 것인지 확인 → Protocol 필드를 보고 전송 계층으로 넘김 |
+| H1 (source) | Decide whether the destination is local or remote → find the default gateway's MAC in the ARP table → send the frame |
+| R1, R2 (routers) | Check the FCS → check the destination MAC → extract the IP packet → check the header checksum → routing table lookup → decrease TTL by one, recalculate the checksum → ARP lookup → send in a new frame |
+| H2 (destination) | Check the FCS → check that the destination MAC and IP are its own → hand off to the transport layer based on the Protocol field |
 
 ---
 
-## 1. 실습 토폴로지
+## 1. Lab topology
 
-다음 토폴로지를 사용합니다. 호스트 두 대와 라우터 두 대가 있고, H1이 H2에게 보내는 IP 패킷을 R1과 R2가 라우팅해야 합니다.
+I'll use the following topology. There are two hosts and two routers; H1 sends an IP packet to H2 that has to be routed by R1 and R2.
 
 ![Lab topology: H1 - R1 - R2 - H2 with IP and MAC addresses](images/ip-routing/00-lab-topology.png)
 
-| 장비 | 인터페이스 | IP 주소 | MAC 주소 |
+| Device | Interface | IP address | MAC address |
 | --- | --- | --- | --- |
 | H1 | Fa0 | 192.168.1.1 | 0030.A31C.B34A |
 | R1 | Gi0/0 | 192.168.1.254 | 000D.BD08.6801 |
@@ -29,65 +29,65 @@
 | R2 | Gi0/0 | 192.168.2.254 | 0001.63CE.8E01 |
 | H2 | Fa0 | 192.168.2.2 | 0003.E459.E0B6 |
 
-> 원문 PDF의 첫 그림과 프레임 주소 그림은 교재 토폴로지의 MAC 주소(fa16.3e…)와 인터페이스(Gi0/1, Gi0/2)를 쓰지만, 설명과 캡처는 이 실습 토폴로지 기준입니다. 이 문서는 실습 토폴로지의 주소로 통일했습니다.
+> The first picture and the frame address pictures in the original PDF use the textbook topology's MAC addresses (fa16.3e…) and interfaces (Gi0/1, Gi0/2), while the text and captures follow this lab topology. This note uses the lab topology's addresses throughout.
 
 ---
 
-## 2. H1: 목적지는 로컬인가, 원격인가?
+## 2. H1: is the destination local or remote?
 
-장비별로 한 단계씩 보겠습니다. 먼저 H1입니다. H1은 출발지 IP 주소가 자신(192.168.1.1)이고 목적지가 H2(192.168.2.2)인 IP 패킷을 만듭니다. H1이 스스로에게 던지는 첫 번째 질문은 다음과 같습니다.
+Let's go step by step, device by device. We start with H1. This host creates an IP packet with its own IP address (192.168.1.1) as the source and H2 (192.168.2.2) as the destination. The first question H1 asks itself is:
 
-> **목적지가 로컬인가, 원격인가?**
+> **Is the destination local or remote?**
 
-H1은 자신의 IP 주소, 서브넷 마스크, 목적지 IP 주소를 보고 이 질문에 답합니다.
+It answers this question by looking at its own IP address, its subnet mask and the destination IP address.
 
 ![ipconfig on H1](images/ip-routing/01-h1-ipconfig.png)
 
-H1은 192.168.1.0/24 네트워크에 있으므로 192.168.1.1~254 범위의 IP 주소가 모두 로컬입니다. 목적지(192.168.2.2)는 로컬 서브넷 밖에 있으므로 **기본 게이트웨이** 를 써야 합니다.
+H1 is in network 192.168.1.0/24, so all IP addresses in the 192.168.1.1–254 range are local. Our destination (192.168.2.2) is outside the local subnet, which means we have to use the **default gateway**.
 
-이제 H1은 이더넷 프레임을 만들고 출발지 MAC 주소를 넣은 뒤, 두 번째 질문을 합니다. **기본 게이트웨이의 목적지 MAC 주소를 알고 있는가?** 답을 찾으려고 ARP 테이블을 확인합니다.
+H1 now builds an Ethernet frame, enters its source MAC address and asks itself the second question: **do I know the destination MAC address of the default gateway?** It checks its ARP table to find the answer.
 
 ![arp -a on H1](images/ip-routing/02-h1-arp.png)
 
-H1에는 192.168.1.254의 ARP 항목이 있습니다. 없었다면 ARP 요청을 보냈을 것입니다. 이제 다음 주소를 담은, IP 패킷을 실은 이더넷 프레임이 만들어졌습니다.
+H1 has an ARP entry for 192.168.1.254. If not, it would have sent an ARP request. We now have an Ethernet frame that carries an IP packet with the following addresses:
 
 ![Frame from H1 to R1](images/ipr-addr-h1.svg)
 
-이 프레임은 R1으로 향합니다.
+The frame is on its way to R1.
 
 ---
 
-## 3. R1: 프레임 확인과 패킷 꺼내기
+## 3. R1: checking the frame and extracting the packet
 
-이더넷 프레임이 R1에 도착합니다. R1은 호스트보다 할 일이 많습니다. 가장 먼저 이더넷 프레임의 **FCS(Frame Check Sequence)** 가 올바른지 확인합니다.
+The Ethernet frame makes it to R1, which has more work to do than our host. The first thing it does is check whether the **FCS (Frame Check Sequence)** of the Ethernet frame is correct.
 
 ![Step 1 on the router: check the FCS](images/ipr-frame-fcs.svg)
 
-FCS가 틀리면 프레임은 바로 버려집니다. 이더넷에는 오류 복구가 없고, 오류 복구는 전송 계층의 TCP 같은 상위 계층 프로토콜이 맡습니다.
+If the FCS is incorrect, the frame is dropped right away. There is no error recovery for Ethernet; that is done by protocols on upper layers, like TCP on the transport layer.
 
-FCS가 올바르면, 다음 중 하나에 해당할 때 프레임을 처리합니다.
+If the FCS is correct, the router processes the frame when:
 
-- 목적지 MAC 주소가 라우터 인터페이스의 주소인 경우
-- 목적지 MAC 주소가 라우터 인터페이스가 연결된 서브넷의 브로드캐스트 주소인 경우
-- 목적지 MAC 주소가 라우터가 수신하는 멀티캐스트 주소인 경우
+- The destination MAC address is the address of the router's interface.
+- The destination MAC address is the broadcast address of the subnet the router interface is connected to.
+- The destination MAC address is a multicast address the router listens to.
 
-이 예에서는 목적지 MAC 주소가 R1 GigabitEthernet 0/0 인터페이스의 MAC 주소와 같으므로 프레임을 처리합니다. 이더넷 프레임에서 IP 패킷을 **꺼내고(de-encapsulate)**, 프레임은 버립니다.
+In this case, the destination MAC address matches the MAC address of R1's GigabitEthernet 0/0 interface, so we process it. We **de-encapsulate** (extract) the IP packet from the Ethernet frame, and the frame is discarded.
 
 ![Extract the IP packet, discard the frame](images/ipr-frame-decap.svg)
 
-라우터는 이제 IP 패킷을 봅니다. 가장 먼저 **헤더 체크섬** 이 맞는지 확인합니다.
+The router now looks at the IP packet. The first thing it does is check whether the **header checksum** is OK.
 
 ![IP header: check the header checksum](images/ipr-ip-checksum.svg)
 
-헤더 체크섬이 틀리면 IP 패킷은 바로 버려집니다. 네트워크 계층에도 오류 복구가 없으며, 이 역시 상위 계층에 맡깁니다. 헤더 체크섬이 맞으면 **목적지 IP 주소** 를 봅니다.
+If the header checksum is not correct, the IP packet is dropped right away. There is no error recovery on the network layer either; we rely on upper layers for this. If the header checksum is correct, we continue by looking at the **destination IP address**.
 
 ![IP header: look at the destination address](images/ipr-ip-destination.svg)
 
 ---
 
-## 4. R1: 라우팅 테이블 조회와 TTL
+## 4. R1: routing table lookup and TTL
 
-R1은 라우팅 테이블에 일치하는 항목이 있는지 확인합니다.
+R1 now checks its routing table to see if there is a match.
 
 ```
 R1#sh ip route
@@ -110,17 +110,17 @@ C       192.168.12.0/24 is directly connected, GigabitEthernet0/1
 L       192.168.12.1/32 is directly connected, GigabitEthernet0/1
 ```
 
-R1은 `S 192.168.2.0/24 [1/0] via 192.168.12.2` 항목으로 192.168.2.0/24 네트워크에 가는 방법을 알고 있고, 다음 홉(next hop) IP 주소는 192.168.12.2입니다. 이제 192.168.12.2에 가는 방법을 알고 있는지 라우팅 테이블을 **한 번 더 조회** 합니다. 이것을 **재귀 라우팅(recursive routing)** 이라고 합니다. `C 192.168.12.0/24` 항목이 있으므로 나갈 인터페이스는 GigabitEthernet 0/1입니다.
+The `S 192.168.2.0/24 [1/0] via 192.168.12.2` entry shows that R1 knows how to reach the 192.168.2.0/24 network; the next hop IP address is 192.168.12.2. It now does **a second routing table lookup** to see if it knows how to reach 192.168.12.2. We call this **recursive routing**. There is a `C 192.168.12.0/24` entry, so the interface to use is GigabitEthernet 0/1.
 
-IP 패킷을 전달하기 전에 할 일이 하나 남았습니다. 라우팅을 하고 있으므로 **TTL(Time to Live) 필드를 1 줄여야** 합니다. R1이 TTL을 줄이면 IP 헤더가 바뀌므로 **헤더 체크섬을 새로 계산** 해야 합니다.
+There is one thing left to do with the IP packet before we can forward it. Since we are routing it, we have to **decrease the TTL (Time to Live) field by one**. R1 does this, and since this changes the IP header, we have to **calculate a new header checksum**.
 
 ![IP header after R1: TTL decreased, new checksum](images/ipr-ip-ttl.svg)
 
 ---
 
-## 5. R1: ARP 조회와 새 프레임
+## 5. R1: ARP lookup and a new frame
 
-이 작업이 끝나면 R1은 ARP 테이블에 192.168.12.2 항목이 있는지 확인합니다.
+Once this is done, R1 checks its ARP table to see if there is an entry for 192.168.12.2.
 
 ```
 R1#sh ip arp
@@ -131,24 +131,24 @@ Internet  192.168.12.1            -   000D.BD08.6802  ARPA   GigabitEthernet0/1
 Internet  192.168.12.2            0   0001.63CE.8E02  ARPA   GigabitEthernet0/1
 ```
 
-문제없이 ARP 테이블에 항목이 있습니다(`192.168.12.2 → 0001.63CE.8E02`). 없었다면 R1은 192.168.12.2의 MAC 주소를 찾으려고 ARP 요청을 보냈을 것입니다. R1은 출발지에 자신의 GigabitEthernet 0/1 MAC 주소, 목적지에 R2의 MAC 주소를 넣은 **새 이더넷 프레임** 을 만들고, IP 패킷을 이 프레임에 담습니다.
+No problem there, we have an entry in the ARP table (`192.168.12.2 → 0001.63CE.8E02`). If not, R1 would send an ARP request to find the MAC address of 192.168.12.2. R1 builds a **new Ethernet frame** with the MAC address of its own GigabitEthernet 0/1 interface as the source and R2 as the destination, and the IP packet is encapsulated in this new frame.
 
 ![Frame from R1 to R2](images/ipr-addr-r1.svg)
 
-이 프레임은 R2로 향합니다.
+The frame is on its way to R2.
 
 ---
 
-## 6. R2: 같은 과정 반복
+## 6. R2: the same steps again
 
-이더넷 프레임이 R2에 도착합니다. R2도 R1처럼 다음을 먼저 합니다.
+The Ethernet frame makes it to R2. Like R1, it first does this:
 
-- 이더넷 프레임의 FCS를 확인합니다.
-- IP 패킷을 꺼내고 프레임은 버립니다.
-- IP 헤더 체크섬을 확인합니다.
-- 목적지 IP 주소를 확인합니다.
+- Check the FCS of the Ethernet frame.
+- De-encapsulate the IP packet and discard the frame.
+- Check the IP header checksum.
+- Check the destination IP address.
 
-라우팅 테이블에서는 다음 항목을 찾습니다.
+In the routing table, we find this:
 
 ```
 R2#sh ip route
@@ -171,7 +171,7 @@ C       192.168.12.0/24 is directly connected, GigabitEthernet0/1
 L       192.168.12.2/32 is directly connected, GigabitEthernet0/1
 ```
 
-192.168.2.0/24 네트워크는 R2의 GigabitEthernet 0/0에 **직접 연결** 되어 있습니다. R2는 IP 패킷의 TTL을 254에서 253으로 줄이고, IP 헤더 체크섬을 다시 계산한 뒤, 192.168.2.2에 가는 방법을 알고 있는지 ARP 테이블을 확인합니다.
+Network 192.168.2.0/24 is **directly connected** to R2's GigabitEthernet 0/0 interface. R2 now reduces the TTL of the IP packet from 254 to 253, recalculates the IP header checksum and checks its ARP table to see if it knows how to reach 192.168.2.2.
 
 ```
 R2#sh ip arp
@@ -183,31 +183,31 @@ Internet  192.168.12.2            -   0001.63CE.8E02  ARPA   GigabitEthernet0/1
 R2#
 ```
 
-ARP 항목이 있습니다. 새 이더넷 프레임을 만들고 IP 패킷을 담습니다. 주소는 다음과 같습니다.
+There is an ARP entry. A new Ethernet frame is created and the IP packet is encapsulated, with the following addresses:
 
 ![Frame from R2 to H2](images/ipr-addr-r2.svg)
 
-이 프레임이 H2로 전달됩니다.
+The frame is then forwarded to H2.
 
 ---
 
-## 7. H2: 패킷 받기
+## 7. H2: receiving the packet
 
-H2는 이더넷 프레임을 받고 다음을 합니다.
+H2 receives the Ethernet frame and will:
 
-- FCS를 확인합니다.
-- 목적지 MAC 주소가 자신의 MAC 주소인지 확인합니다.
-- 프레임에서 IP 패킷을 꺼냅니다.
-- IP 패킷의 목적지가 자신의 IP 주소인지 확인합니다.
+- Check the FCS.
+- Find its own MAC address as the destination MAC address.
+- De-encapsulate the IP packet from the frame.
+- Find its own IP address as the destination in the IP packet.
 
-그다음 H2는 **Protocol 필드** 를 보고 어떤 전송 계층 프로토콜인지 알아냅니다. 이후에 일어나는 일은 전송 계층 프로토콜에 따라 다릅니다.
+H2 then looks at the **Protocol field** to figure out which transport layer protocol we are dealing with. What happens next depends on the transport layer protocol.
 
 ---
 
-## 핵심 정리
+## Key points
 
-- **IP 라우팅** 은 경로를 배우는 과정이 아니라, 라우터가 IP 패킷을 한 인터페이스에서 다른 인터페이스로 **전달하는 과정** 입니다.
-- 호스트는 먼저 목적지가 **로컬 서브넷** 인지 봅니다. 로컬이면 ARP 테이블에서 목적지 IP의 MAC 주소를, **원격** 이면 **기본 게이트웨이** 의 MAC 주소를 찾아 이더넷 프레임의 목적지에 넣습니다.
-- 라우터는 프레임을 받으면 **FCS를 확인** 하고(틀리면 버림), 목적지 MAC이 자기 MAC·서브넷 브로드캐스트·수신 중인 멀티캐스트인지 확인한 뒤 **IP 패킷을 꺼내고 프레임은 버립니다.**
-- 라우팅 테이블에서 목적지 IP와 일치하는 항목으로 **나갈 인터페이스와 다음 홉** 을 찾고(필요하면 재귀 조회), **TTL을 1 줄이고 헤더 체크섬을 다시 계산** 합니다.
-- 목적지 IP나 다음 홉 IP의 MAC 주소를 **ARP 테이블** 에서 찾아 **새 이더넷 프레임** 에 패킷을 담아 보냅니다. MAC 주소는 홉마다 바뀌고, IP 주소는 그대로입니다.
+- **IP routing** is not about learning routes; it is the process of a router **forwarding** an IP packet from one interface to another.
+- A host first checks whether the destination is on the **local subnet**. If it is, it looks up the destination IP's MAC address in its ARP table; if it is **remote**, it looks up the **default gateway's** MAC address, and puts that MAC in the destination field of the Ethernet frame.
+- When a router receives a frame, it **checks the FCS** (drops the frame if wrong), checks that the destination MAC is its own MAC, the subnet broadcast or a multicast it listens to, and then **extracts the IP packet and discards the frame**.
+- It finds the **outgoing interface and next hop** in the routing table entry that matches the destination IP (with a recursive lookup if needed), then **decreases the TTL by one and recalculates the header checksum**.
+- It looks up the MAC address of the destination IP or next hop IP in the **ARP table** and sends the packet in a **new Ethernet frame**. MAC addresses change on every hop; IP addresses stay the same.
