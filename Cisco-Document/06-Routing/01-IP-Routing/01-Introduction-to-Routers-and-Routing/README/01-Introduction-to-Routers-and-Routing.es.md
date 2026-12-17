@@ -1,6 +1,6 @@
 # Introduction to Routers and Routing
 
-[한국어](../01-Introduction-to-Routers-and-Routing.md) | [English](01-Introduction-to-Routers-and-Routing.en.md) | [日本語](01-Introduction-to-Routers-and-Routing.ja.md) | [简体中文](01-Introduction-to-Routers-and-Routing.zh-CN.md) | **Español** | [Français](01-Introduction-to-Routers-and-Routing.fr.md)
+[English](../01-Introduction-to-Routers-and-Routing.md) | [한국어](01-Introduction-to-Routers-and-Routing.ko.md) | [日本語](01-Introduction-to-Routers-and-Routing.ja.md) | [简体中文](01-Introduction-to-Routers-and-Routing.zh-CN.md) | **Español** | [Français](01-Introduction-to-Routers-and-Routing.fr.md)
 
 En esta lección veremos la diferencia entre switches y routers, y explicaré **los fundamentos del enrutamiento**. ¿Qué es un router y qué es exactamente el enrutamiento? Se dice que un switch "conmuta" y un router "enruta", pero ¿qué significa eso en realidad? Empecemos por ahí.
 
