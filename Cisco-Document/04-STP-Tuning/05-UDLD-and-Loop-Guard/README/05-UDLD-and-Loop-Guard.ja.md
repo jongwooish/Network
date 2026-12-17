@@ -1,6 +1,6 @@
 # Spanning-Tree UDLD and Loop Guard
 
-[한국어](../05-UDLD-and-Loop-Guard.md) | [English](05-UDLD-and-Loop-Guard.en.md) | **日本語** | [简体中文](05-UDLD-and-Loop-Guard.zh-CN.md) | [Español](05-UDLD-and-Loop-Guard.es.md) | [Français](05-UDLD-and-Loop-Guard.fr.md)
+[English](../05-UDLD-and-Loop-Guard.md) | [한국어](05-UDLD-and-Loop-Guard.ko.md) | **日本語** | [简体中文](05-UDLD-and-Loop-Guard.zh-CN.md) | [Español](05-UDLD-and-Loop-Guard.es.md) | [Français](05-UDLD-and-Loop-Guard.fr.md)
 
 光ファイバーケーブルを使ったことがあれば、送信（transmit）と受信（receive）でコネクターが別々なことに気づいたかもしれません。このうち片方（送信か受信）だけが故障すると**単方向リンク障害（unidirectional link failure）** が起き、これが spanning-tree の**ループ**の原因になることがあります。この問題は 2 つのプロトコルで解決できます。
 
