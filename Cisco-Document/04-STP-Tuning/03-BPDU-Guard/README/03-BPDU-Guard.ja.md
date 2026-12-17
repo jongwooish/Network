@@ -1,6 +1,6 @@
 # Spanning-Tree BPDU Guard
 
-[한국어](../03-BPDU-Guard.md) | [English](03-BPDU-Guard.en.md) | **日本語** | [简体中文](03-BPDU-Guard.zh-CN.md) | [Español](03-BPDU-Guard.es.md) | [Français](03-BPDU-Guard.fr.md)
+[English](../03-BPDU-Guard.md) | [한국어](03-BPDU-Guard.ko.md) | **日本語** | [简体中文](03-BPDU-Guard.zh-CN.md) | [Español](03-BPDU-Guard.es.md) | [Français](03-BPDU-Guard.fr.md)
 
 **BPDU Guard** は spanning-tree のトポロジーを守る機能の 1 つです。BPDU Guard を有効にしたインターフェイスに **BPDU が入ってくると、そのインターフェイスを err-disable 状態**にします。なぜ必要なのか、例で見てみましょう。
 
