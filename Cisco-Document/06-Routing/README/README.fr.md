@@ -1,9 +1,11 @@
 # Routing
 
-[한국어](../README.md) | [English](README.en.md) | [日本語](README.ja.md) | [简体中文](README.zh-CN.md) | [Español](README.es.md) | **Français**
+[English](../README.md) | [한국어](README.ko.md) | [日本語](README.ja.md) | [简体中文](README.zh-CN.md) | [Español](README.es.md) | **Français**
 
-Ce dossier regroupe par thème les notes de routage Cisco.
+Notes techniques de ce dossier et leur état.
 
-| N° | Thème | Contenu |
-| --- | --- | --- |
-| 01 | [IP Routing](../01-IP-Routing/README/README.fr.md) | Routeurs et routage, routes statiques, PBR, AD, prefix-lists, route-maps, BFD |
+## État des notes techniques
+
+| N° | Thème | Notes | Statut |
+| --- | --- | --- | --- |
+| 01 | [IP Routing](../01-IP-Routing/README/README.fr.md) | 11 notes | 8 / 11 publiées |
