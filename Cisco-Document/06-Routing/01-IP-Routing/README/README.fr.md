@@ -1,8 +1,10 @@
 # IP Routing
 
-[한국어](../README.md) | [English](README.en.md) | [日本語](README.ja.md) | [简体中文](README.zh-CN.md) | [Español](README.es.md) | **Français**
+[English](../README.md) | [한국어](README.ko.md) | [日本語](README.ja.md) | [简体中文](README.zh-CN.md) | [Español](README.es.md) | **Français**
 
-Les notes sur le routage IP, dans le même ordre que les pages Notion. Celles qui ne sont pas encore publiées sont indiquées comme à venir.
+Notes techniques de ce dossier et leur état. Les notes qui ne sont pas encore publiées sont indiquées comme à venir.
+
+## État des notes techniques
 
 | N° | Note | Statut |
 | --- | --- | --- |
@@ -13,7 +15,7 @@ Les notes sur le routage IP, dans le même ordre que les pages Notion. Celles qu
 | 05 | [IPv6 Static Route](../05-IPv6-Static-Route/README/05-IPv6-Static-Route.fr.md) | ✅ Publiée |
 | 06 | [Introduction to Administrative Distance (AD)](../06-Introduction-to-Administrative-Distance-AD/README/06-Introduction-to-Administrative-Distance-AD.fr.md) | ✅ Publiée |
 | 07 | [AD Configuration](../07-AD-Configuration/README/07-AD-Configuration.fr.md) | ✅ Publiée |
-| 08 | Static Route Configuration | À venir |
+| 08 | [Static Route Configuration](../08-Static-Route-Configuration/README/08-Static-Route-Configuration.fr.md) | ✅ Publiée |
 | 09 | Prefix-List Configuration | À venir |
 | 10 | Introduction to Route-Maps | À venir |
 | 11 | Bidirectional Forwarding Detection (BFD) | À venir |
