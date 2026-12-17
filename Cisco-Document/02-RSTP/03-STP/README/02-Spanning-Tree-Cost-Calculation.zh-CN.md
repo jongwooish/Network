@@ -1,6 +1,6 @@
 # Spanning-Tree Cost Calculation
 
-[한국어](../02-Spanning-Tree-Cost-Calculation.md) | [English](02-Spanning-Tree-Cost-Calculation.en.md) | [日本語](02-Spanning-Tree-Cost-Calculation.ja.md) | **简体中文** | [Español](02-Spanning-Tree-Cost-Calculation.es.md) | [Français](02-Spanning-Tree-Cost-Calculation.fr.md)
+[English](../02-Spanning-Tree-Cost-Calculation.md) | [한국어](02-Spanning-Tree-Cost-Calculation.ko.md) | [日本語](02-Spanning-Tree-Cost-Calculation.ja.md) | **简体中文** | [Español](02-Spanning-Tree-Cost-Calculation.es.md) | [Français](02-Spanning-Tree-Cost-Calculation.fr.md)
 
 Non-root 交换机需要找到到达 Root Bridge 的**最短路径**。如果 Ethernet、FastEthernet、Gigabit 这些不同类型的接口混在一起,会怎么样?本笔记来实际算一算。
 
