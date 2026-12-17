@@ -1,6 +1,6 @@
 # Introduction to EtherChannel
 
-[한국어](../01-Introduction-to-EtherChannel.md) | [English](01-Introduction-to-EtherChannel.en.md) | [日本語](01-Introduction-to-EtherChannel.ja.md) | [简体中文](01-Introduction-to-EtherChannel.zh-CN.md) | [Español](01-Introduction-to-EtherChannel.es.md) | **Français**
+[English](../01-Introduction-to-EtherChannel.md) | [한국어](01-Introduction-to-EtherChannel.ko.md) | [日本語](01-Introduction-to-EtherChannel.ja.md) | [简体中文](01-Introduction-to-EtherChannel.zh-CN.md) | [Español](01-Introduction-to-EtherChannel.es.md) | **Français**
 
 Dans cette leçon, nous allons voir **EtherChannel**, aussi appelé **agrégation de liens (link aggregation)**. EtherChannel est une technologie qui permet de **regrouper plusieurs liens physiques en un seul lien logique**. Nous verrons comment il fonctionne et quels sont ses avantages, en commençant par l'exemple d'un petit réseau.
 
