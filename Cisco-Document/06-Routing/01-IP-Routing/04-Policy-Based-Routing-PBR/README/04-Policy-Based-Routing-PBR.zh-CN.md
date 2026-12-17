@@ -1,6 +1,6 @@
 # Policy Based Routing (PBR)
 
-[한국어](../04-Policy-Based-Routing-PBR.md) | [English](04-Policy-Based-Routing-PBR.en.md) | [日本語](04-Policy-Based-Routing-PBR.ja.md) | **简体中文** | [Español](04-Policy-Based-Routing-PBR.es.md) | [Français](04-Policy-Based-Routing-PBR.fr.md)
+[English](../04-Policy-Based-Routing-PBR.md) | [한국어](04-Policy-Based-Routing-PBR.ko.md) | [日本語](04-Policy-Based-Routing-PBR.ja.md) | **简体中文** | [Español](04-Policy-Based-Routing-PBR.es.md) | [Français](04-Policy-Based-Routing-PBR.fr.md)
 
 使用 **策略路由（Policy Based Routing，PBR）** 可以 **更改** 符合特定条件的流量的 **下一跳 IP 地址**。当你只想让某类流量不按路由表转发时，这非常有用。本文介绍 PBR 的配置方法。路由的管理距离和备份路由请参考 [Floating Static Route](../../03-Floating-Static-Route/README/03-Floating-Static-Route.zh-CN.md)。
 
