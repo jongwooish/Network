@@ -1,6 +1,6 @@
 # Introduction to Administrative Distance (AD)
 
-[한국어](../06-Introduction-to-Administrative-Distance-AD.md) | [English](06-Introduction-to-Administrative-Distance-AD.en.md) | [日本語](06-Introduction-to-Administrative-Distance-AD.ja.md) | [简体中文](06-Introduction-to-Administrative-Distance-AD.zh-CN.md) | **Español** | [Français](06-Introduction-to-Administrative-Distance-AD.fr.md)
+[English](../06-Introduction-to-Administrative-Distance-AD.md) | [한국어](06-Introduction-to-Administrative-Distance-AD.ko.md) | [日本語](06-Introduction-to-Administrative-Distance-AD.ja.md) | [简体中文](06-Introduction-to-Administrative-Distance-AD.zh-CN.md) | **Español** | [Français](06-Introduction-to-Administrative-Distance-AD.fr.md)
 
 La **distancia administrativa (Administrative Distance, AD)** es un concepto de enrutamiento que a muchos estudiantes de CCNA les cuesta entender. En esta breve lección explicaré qué es la distancia administrativa y cómo funciona. El valor de AD que dimos a la ruta estática flotante en la lección anterior, [IPv6 Static Route](../../05-IPv6-Static-Route/README/05-IPv6-Static-Route.es.md), es precisamente esta distancia administrativa.
 
