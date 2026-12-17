@@ -1,12 +1,14 @@
 # How to Configure Trunk
 
-스위치 사이로 VLAN 트래픽을 전달하려면 **Trunk**가 필요하다. Cisco Catalyst 스위치 두 대 사이에 Trunk를 설정하고, 스위치포트 모드(Access / Trunk / Dynamic)별 동작을 확인한다.
+**English** | [한국어](README/04-How-to-Configure-Trunk.ko.md) | [日本語](README/04-How-to-Configure-Trunk.ja.md) | [简体中文](README/04-How-to-Configure-Trunk.zh-CN.md) | [Español](README/04-How-to-Configure-Trunk.es.md) | [Français](README/04-How-to-Configure-Trunk.fr.md)
 
-## 토폴로지
+Carrying VLAN traffic between switches requires a **trunk**. In this lab we configure a trunk between two Cisco Catalyst switches and check how each switchport mode (Access / Trunk / Dynamic) behaves.
 
-![Trunk 설정 실습 토폴로지](images/trunk-config-topology.svg)
+## Topology
 
-| 장비 | 연결 | IP / 역할 |
+![Trunk configuration lab topology](images/trunk-config-topology.svg)
+
+| Device | Connection | IP / role |
 |---|---|---|
 | VPC3 | eth0 ↔ SW1 Gi0/0 | 192.168.1.1/24 (VLAN 50) |
 | VPC4 | eth0 ↔ SW2 Gi0/1 | 192.168.1.2/24 (VLAN 50) |
@@ -14,7 +16,7 @@
 
 ---
 
-## 1. VLAN 생성 (양쪽 스위치)
+## 1. Creating the VLAN (on both switches)
 
 ```
 SW1(config)#vlan 50
@@ -27,7 +29,7 @@ SW2(config-vlan)#name Computers
 SW2(config-vlan)#exit
 ```
 
-## 2. PC 연결 포트를 VLAN 50에 할당
+## 2. Assigning the PC ports to VLAN 50
 
 ```
 SW1(config)#interface g0/0
@@ -38,11 +40,11 @@ SW2(config)#interface g0/1
 SW2(config-if)#switchport access vlan 50
 ```
 
-> 지금은 VLAN이 50 하나뿐이라 스위치 간 링크를 access로 둬도 통신은 된다. 하지만 VLAN이 여러 개가 되면 Trunk가 반드시 필요하다.
+> With only VLAN 50 for now, the link between the switches would still work as an access link. Once there are several VLANs, though, a trunk is a must.
 
-## 3. Trunk 설정
+## 3. Configuring the trunk
 
-### 3-1. 캡슐화 방식을 먼저 정해야 하는 경우
+### 3-1. When the encapsulation has to be set first
 
 ```
 SW1(config)#interface g0/1
@@ -50,7 +52,7 @@ SW1(config-if)#switchport mode trunk
 Command rejected: An interface whose trunk encapsulation is "Auto" can not be configured to "trunk" mode.
 ```
 
-802.1Q와 ISL을 **둘 다 지원하는 스위치**는 기본 캡슐화가 `negotiate(Auto)` 라서, 바로 `mode trunk`를 넣으면 거부된다. 먼저 캡슐화를 지정한다.
+On a switch that **supports both 802.1Q and ISL**, the default encapsulation is `negotiate (Auto)`, so entering `mode trunk` straight away is rejected. Set the encapsulation first.
 
 ```
 SW1(config-if)#switchport trunk encapsulation ?
@@ -59,11 +61,11 @@ SW1(config-if)#switchport trunk encapsulation ?
   negotiate  Device will negotiate trunking encapsulation with peer on interface
 ```
 
-| 옵션 | 의미 |
+| Option | Meaning |
 |---|---|
-| `dot1q` | 802.1Q만 사용 (표준) |
-| `isl` | ISL만 사용 (Cisco 전용) |
-| `negotiate` | 상대와 협상 (기본값) |
+| `dot1q` | Use 802.1Q only (standard) |
+| `isl` | Use ISL only (Cisco proprietary) |
+| `negotiate` | Negotiate with the peer (default) |
 
 ```
 SW1(config-if)#switchport trunk encapsulation dot1q
@@ -80,11 +82,11 @@ Administrative Trunking Encapsulation: dot1q
 Operational Trunking Encapsulation: native
 ```
 
-캡슐화는 `dot1q`로 바뀌었지만, 아직 모드가 `dynamic auto`라서 실제로는 access로 동작 중이다.
+The encapsulation is now `dot1q`, but the mode is still `dynamic auto`, so the port is actually running as access.
 
-> 802.1Q만 지원하는 스위치(예: Catalyst 2960)에는 `switchport trunk encapsulation` 명령 자체가 없다. 바로 `switchport mode trunk`를 쓰면 된다.
+> Switches that support only 802.1Q (e.g. Catalyst 2960) don't have the `switchport trunk encapsulation` command at all. Just use `switchport mode trunk` directly.
 
-### 3-2. Trunk 모드로 변경
+### 3-2. Changing to trunk mode
 
 ```
 SW1(config)#interface g0/1
@@ -105,9 +107,9 @@ Administrative Trunking Encapsulation: dot1q
 Operational Trunking Encapsulation: dot1q
 ```
 
-`Operational Mode: trunk`, `Operational Trunking Encapsulation: dot1q` → Trunk 정상 동작.
+`Operational Mode: trunk`, `Operational Trunking Encapsulation: dot1q` → the trunk is working.
 
-## 4. 검증
+## 4. Verification
 
 ### 4-1. Ping
 
@@ -119,7 +121,7 @@ VPC3> ping 192.168.1.2
 84 bytes from 192.168.1.2 icmp_seq=3 ttl=64 time=2.015 ms
 ```
 
-### 4-2. `show vlan` 에는 Trunk 포트가 안 보인다
+### 4-2. Trunk ports don't appear in `show vlan`
 
 ```
 SW2#show vlan
@@ -131,7 +133,7 @@ VLAN Name                             Status    Ports
 50   Computers                        active    Gi0/1
 ```
 
-Gi0/0(Trunk)이 목록에 없다. **`show vlan`은 Access 포트만 보여주기 때문**이고, 정상이다.
+Gi0/0 (the trunk) is missing from the list. That's normal, **because `show vlan` only shows access ports**.
 
 ### 4-3. `show interfaces trunk`
 
@@ -151,18 +153,18 @@ Port        Vlans in spanning tree forwarding state and not pruned
 Gi0/0       1,50
 ```
 
-| 항목 | 의미 |
+| Item | Meaning |
 |---|---|
-| `Mode: on` / `Status: trunking` | Trunk로 동작 중 |
-| `Encapsulation: 802.1q` | 사용 중인 Trunk 프로토콜 |
-| `Native vlan: 1` | 태그 없이 전달되는 Native VLAN |
-| `Vlans allowed on trunk: 1-4094` | 이 Trunk로 허용된 VLAN (기본: 전부) |
-| `allowed and active` | 허용되면서 스위치에 실제로 존재하는 VLAN → 1, 50 |
-| `spanning tree forwarding state` | STP에서 forwarding 상태인 VLAN |
+| `Mode: on` / `Status: trunking` | Running as a trunk |
+| `Encapsulation: 802.1q` | The trunk protocol in use |
+| `Native vlan: 1` | The native VLAN, sent untagged |
+| `Vlans allowed on trunk: 1-4094` | VLANs allowed on this trunk (default: all) |
+| `allowed and active` | VLANs that are allowed and actually exist on the switch → 1, 50 |
+| `spanning tree forwarding state` | VLANs in the STP forwarding state |
 
 ---
 
-## 5. Switchport 모드
+## 5. Switchport modes
 
 ```
 SW2(config-if)#switchport mode ?
@@ -178,30 +180,30 @@ SW2(config-if)#switchport mode dynamic ?
   desirable  Set trunking mode dynamic negotiation parameter to DESIRABLE
 ```
 
-| 모드 | 동작 |
+| Mode | Behavior |
 |---|---|
-| `access` | 무조건 Access |
-| `trunk` | 무조건 Trunk |
-| `dynamic auto` | **수동적**. 상대가 Trunk를 원하면 Trunk, 아니면 Access |
-| `dynamic desirable` | **능동적**. 먼저 Trunk가 되자고 요청 |
+| `access` | Always access |
+| `trunk` | Always trunk |
+| `dynamic auto` | **Passive**. Becomes a trunk if the peer wants one, otherwise access |
+| `dynamic desirable` | **Active**. Asks the peer to become a trunk |
 
-`dynamic` 모드는 **DTP (Dynamic Trunking Protocol)** 로 상대 스위치와 협상해 Access/Trunk를 자동 결정한다. 실습 스위치의 기본값은 `dynamic auto`였다.
+`dynamic` modes use **DTP (Dynamic Trunking Protocol)** to negotiate with the neighboring switch and decide access or trunk automatically. The lab switch's default was `dynamic auto`.
 
-## 6. 모드 조합별 결과 (SW1 Gi0/0 ↔ SW2 Gi0/0)
+## 6. Results by mode combination (SW1 Gi0/0 ↔ SW2 Gi0/0)
 
-실습에서 확인한 조합:
+Combinations tested in the lab:
 
-| SW1 | SW2 | 결과 (Operational Mode) |
+| SW1 | SW2 | Result (Operational Mode) |
 |---|---|---|
-| dynamic auto | dynamic auto | **Access** — 둘 다 기다리기만 함 |
+| dynamic auto | dynamic auto | **Access**: both sides just wait |
 | dynamic desirable | dynamic desirable | **Trunk** |
-| dynamic desirable | dynamic auto | **Trunk** — desirable이 요청, auto가 수락 |
+| dynamic desirable | dynamic auto | **Trunk**: desirable asks, auto accepts |
 | dynamic auto | trunk | **Trunk** |
 | dynamic auto | access | **Access** |
 | dynamic desirable | trunk | **Trunk** |
-| access | trunk | ⚠️ 불일치 — SW1은 access, SW2는 trunk |
+| access | trunk | ⚠️ Mismatch: SW1 is access, SW2 is trunk |
 
-### 전체 조합표
+### Full combination table
 
 | | **Trunk** | **Access** | **Dynamic Auto** | **Dynamic Desirable** |
 |---|---|---|---|---|
@@ -210,15 +212,15 @@ SW2(config-if)#switchport mode dynamic ?
 | **Dynamic Auto** | Trunk | Access | Access | Trunk |
 | **Dynamic Desirable** | Trunk | Access | Trunk | Trunk |
 
-> **Limited** = 한쪽은 Access, 한쪽은 Trunk인 **설정 불일치** 상태. 태그 있는 프레임과 없는 프레임이 섞여 정상 통신이 안 되고, 루프 방지 프로토콜인 **Spanning Tree**가 이를 감지해 포트를 막을 수 있다. 실무에선 절대 이렇게 두지 않는다.
+> **Limited** = a **configuration mismatch** where one side is access and the other is trunk. Tagged and untagged frames get mixed so normal communication fails, and **Spanning Tree**, the loop-prevention protocol, may detect it and block the port. Never leave a link like this in production.
 
 ---
 
-## 핵심 정리
+## Key points
 
-- 스위치 간 여러 VLAN 전달 → **Trunk**
-- 캡슐화 자동인 스위치는 `switchport trunk encapsulation dot1q` 먼저, 그다음 `switchport mode trunk`
-- `show vlan` 에는 Trunk 포트가 안 나옴 → **`show interfaces trunk`** 로 확인
-- `dynamic auto` + `dynamic auto` = **Access**, 한쪽이라도 `desirable`/`trunk`면 **Trunk**
-- Access ↔ Trunk 혼합은 **불일치** → 반드시 양쪽 모드를 맞춘다
-- 실무에선 DTP에 맡기지 말고 **`switchport mode trunk` / `access`로 명시**하는 게 안전하다
+- Carrying several VLANs between switches → **trunk**
+- On switches with automatic encapsulation, `switchport trunk encapsulation dot1q` first, then `switchport mode trunk`
+- Trunk ports don't appear in `show vlan` → check with **`show interfaces trunk`**
+- `dynamic auto` + `dynamic auto` = **Access**; if either side is `desirable`/`trunk`, it becomes a **Trunk**
+- Mixing access ↔ trunk is a **mismatch** → always make both sides match
+- In production it's safer to **set `switchport mode trunk` / `access` explicitly** than to leave it to DTP
