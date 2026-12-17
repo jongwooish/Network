@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 320" font-family="Segoe UI, Helvetica, Arial, sans-serif">
   <rect width="820" height="320" fill="#ffffff"/>
   <g font-size="15" font-weight="700" fill="#1a202c" text-anchor="middle">
-    <text x="410" y="28">일반 Ethernet 프레임</text>
-    <text x="410" y="122">고객이 보낸 802.1Q 프레임</text>
-    <text x="410" y="216">Provider 스위치 사이 Trunk 위의 프레임 (Q-in-Q)</text>
+    <text x="410" y="28">Ordinary Ethernet frame</text>
+    <text x="410" y="122">802.1Q frame sent by the customer</text>
+    <text x="410" y="216">Frame on the trunk between provider switches (Q-in-Q)</text>
   </g>
   <g font-size="13" font-weight="600" fill="#ffffff" text-anchor="middle">
     <!-- row 1 -->
