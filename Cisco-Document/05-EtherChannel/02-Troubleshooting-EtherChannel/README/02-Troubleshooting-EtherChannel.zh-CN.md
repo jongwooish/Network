@@ -1,6 +1,6 @@
 # Troubleshooting EtherChannel
 
-[한국어](../02-Troubleshooting-EtherChannel.md) | [English](02-Troubleshooting-EtherChannel.en.md) | [日本語](02-Troubleshooting-EtherChannel.ja.md) | **简体中文** | [Español](02-Troubleshooting-EtherChannel.es.md) | [Français](02-Troubleshooting-EtherChannel.fr.md)
+[English](../02-Troubleshooting-EtherChannel.md) | [한국어](02-Troubleshooting-EtherChannel.ko.md) | [日本語](02-Troubleshooting-EtherChannel.ja.md) | **简体中文** | [Español](02-Troubleshooting-EtherChannel.es.md) | [Français](02-Troubleshooting-EtherChannel.fr.md)
 
 EtherChannel（链路聚合）的问题大多是 **配置错误** 造成的。请记住，**所有物理接口的配置必须一致**。本文介绍 EtherChannel 中常见的几个问题。EtherChannel 的配置请参考 [Introduction to EtherChannel](../../01-Introduction-to-EtherChannel/README/01-Introduction-to-EtherChannel.zh-CN.md)。
 
