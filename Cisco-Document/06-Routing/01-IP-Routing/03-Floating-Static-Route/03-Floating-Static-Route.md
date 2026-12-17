@@ -1,35 +1,35 @@
 # Floating Static Route
 
-**한국어** | [English](README/03-Floating-Static-Route.en.md) | [日本語](README/03-Floating-Static-Route.ja.md) | [简体中文](README/03-Floating-Static-Route.zh-CN.md) | [Español](README/03-Floating-Static-Route.es.md) | [Français](README/03-Floating-Static-Route.fr.md)
+**English** | [한국어](README/03-Floating-Static-Route.ko.md) | [日本語](README/03-Floating-Static-Route.ja.md) | [简体中文](README/03-Floating-Static-Route.zh-CN.md) | [Español](README/03-Floating-Static-Route.es.md) | [Français](README/03-Floating-Static-Route.fr.md)
 
-정적 경로(static route)는 **관리 거리(administrative distance, AD)가 1** 로 매우 낮습니다. 그래서 라우터는 동적 라우팅 프로토콜로 배운 경로보다 정적 경로를 더 좋아합니다. 정적 경로를 **백업 경로** 로 쓰고 싶다면 관리 거리를 바꿔야 합니다. 이것을 **플로팅 정적 경로(floating static route)** 라고 합니다. 이번 글에서는 설정 방법을 보여 드리겠습니다. 라우터가 패킷을 전달하는 과정은 [IP Routing Explained](../02-IP-Routing-Explained/02-IP-Routing-Explained.md)를 참고하세요.
+Static routes have a very low **administrative distance (AD) of 1**, which means your router prefers a static route over any route learned through a dynamic routing protocol. If we want to use a static route as a **backup route**, we have to change its administrative distance. This is called a **floating static route**. In this lesson, I'll show you how to configure it. For how a router forwards packets, see [IP Routing Explained](../02-IP-Routing-Explained/02-IP-Routing-Explained.md).
 
-## 관리 거리 한눈에 보기
+## Administrative distance at a glance
 
-| 경로 | 관리 거리(AD) | 이 실습에서의 역할 |
+| Route | Administrative distance (AD) | Role in this lab |
 | --- | --- | --- |
-| 직접 연결(connected) | 0 | — |
-| 정적 경로(기본값) | 1 | RIP 경로를 밀어내 버림 |
-| RIP | 120 | 기본 경로(R2 경유) |
-| 정적 경로(AD 121로 설정) | 121 | 백업 경로(R3 경유) |
+| Connected | 0 | — |
+| Static route (default) | 1 | Pushes the RIP route out |
+| RIP | 120 | Primary route (through R2) |
+| Static route (AD set to 121) | 121 | Backup route (through R3) |
 
 ---
 
-## 1. 실습 토폴로지
+## 1. Lab topology
 
-다음 토폴로지를 사용합니다. R1은 R2나 R3를 거쳐 192.168.23.0/24 네트워크에 갈 수 있습니다.
+We'll use the following topology. R1 can use R2 or R3 to get to the 192.168.23.0/24 network.
 
 ![Lab topology: R1, R2, R3 in a triangle](images/floating-static/00-lab-topology.png)
 
-이번 실습의 목표는 아래와 같습니다. 평소에는 RIP로 배운 R2 경유 경로를 쓰고, 그 경로가 사라지면 R3 경유 정적 경로가 대신 쓰이게 합니다.
+Here is the goal of this lab: normally R1 uses the route through R2 learned by RIP, and when that route disappears, a static route through R3 takes over.
 
 ![Floating static route as a backup](images/fsr-backup.svg)
 
 ---
 
-## 2. RIP 설정
+## 2. Configuring RIP
 
-R1과 R2에 RIP를 설정해서 R1이 이 네트워크에 갈 수 있게 하겠습니다.
+Let's configure R1 and R2 to use RIP so that R1 can reach this network.
 
 ```
 R1(config)#router rip
@@ -48,34 +48,34 @@ R2(config-router)#network 192.168.23.0
 R2(config-router)#
 ```
 
-이제 R1은 R2를 거쳐 이 네트워크에 갈 수 있어야 합니다.
+R1 should now be able to reach this network through R2.
 
 ```
 R1#sh ip route | begin 192.168.23.0
 R    192.168.23.0/24 [120/1] via 192.168.12.2, 00:00:08, GigabitEthernet0/0
 ```
 
-됐습니다. R1에 경로가 생겼습니다(`R`, AD 120). R3를 백업으로 쓰고 싶다면 어떻게 할까요? R3는 라우팅 프로토콜을 돌리지 않으므로 **정적 경로** 를 써야 합니다. 라우터가 내가 관리할 수 없는 장비일 때 이런 상황이 생길 수 있습니다.
+There we go, R1 has a route (`R`, AD 120). What if we want to use R3 as a backup? R3 is not running any routing protocols, so we have to use a **static route**. This can happen when the router is outside of your control.
 
 ---
 
-## 3. 기본 AD로 정적 경로를 넣으면?
+## 3. What happens with a static route at the default AD?
 
-R3를 거쳐 192.168.23.0/24로 가는 정적 경로를 만들어 보겠습니다.
+Let's create a static route for 192.168.23.0/24 through R3.
 
 ```
 R1(config)#ip route 192.168.23.0 255.255.255.0 192.168.13.3
 R1(config)#
 ```
 
-이 정적 경로는 동작하지만 문제가 하나 있습니다. 라우팅 테이블을 보세요.
+This static route works, but there's one catch. Check the routing table:
 
 ```
 R1#sh ip route | begin 192.168.23.0
 S    192.168.23.0/24 [1/0] via 192.168.13.3
 ```
 
-관리 거리가 더 낮기 때문에(정적 경로는 1) **RIP 경로가 사라졌습니다.** 이 정적 경로를 지우겠습니다.
+Because of the lower administrative distance (1 for a static route), **our RIP route is now gone**. Let's remove this static route.
 
 ```
 R1(config)#no ip route 192.168.23.0 255.255.255.0 192.168.13.3
@@ -84,9 +84,9 @@ R1(config)#
 
 ---
 
-## 4. AD를 지정한 플로팅 정적 경로
+## 4. A floating static route with its own AD
 
-비결은 정적 경로를 설정할 때 **AD를 함께 지정** 하는 것입니다. 방법은 다음과 같습니다.
+The trick is to **configure an AD together with** the static route. Here's how:
 
 ```
 R1(config)#ip route 192.168.23.0 255.255.255.0 192.168.13.3 ?
@@ -94,48 +94,48 @@ R1(config)#ip route 192.168.23.0 255.255.255.0 192.168.13.3 ?
   <cr>
 ```
 
-RIP의 관리 거리는 120이므로 이보다 큰 숫자를 고르면 정적 경로가 백업으로 쓰입니다. **121** 로 해 보겠습니다.
+The administrative distance of RIP is 120, so if we pick a higher number, our static route will be used as a backup. Let's try **121**.
 
 ```
 R1(config)#ip route 192.168.23.0 255.255.255.0 192.168.13.3 121
 R1(config)#
 ```
 
-이제 라우팅 테이블을 확인하면 다음과 같습니다.
+When we now check the routing table:
 
 ```
 R1#sh ip route | begin 192.168.23.0
 R    192.168.23.0/24 [120/1] via 192.168.12.2, 00:00:14, GigabitEthernet0/0
 ```
 
-다시 **RIP 항목이 쓰이고** 있습니다. 정적 경로는 보이지 않는 곳에서 여전히 대기하고 있습니다.
+The **RIP entry is used again**. The static route is still there, waiting behind the scenes.
 
 ---
 
-## 5. 백업 경로 동작 확인
+## 5. Testing the backup route
 
-정말 그런지 확인해 보겠습니다. 테스트를 위해 R2의 인터페이스(g0/0)를 shut합니다.
+Let's see if that is true. To test this, I'll shut R2's interface (g0/0).
 
 ```
 R2(config)#int g0/0
 R2(config-if)#shut
 ```
 
-RIP는 꽤 느린 라우팅 프로토콜이라 경로가 사라질 때까지 한동안 기다려야 합니다. 잠시 뒤 R1의 라우팅 테이블이 바뀐 것을 볼 수 있습니다.
+RIP is a pretty slow routing protocol, so you have to wait a while for the route to disappear. After a while, you'll see the changes in R1's routing table.
 
 ```
 R1#sh ip route | begin 192.168.23.0
 S    192.168.23.0/24 [121/0] via 192.168.13.3
 ```
 
-드디어 **플로팅 정적 경로가 라우팅 테이블에 설치** 되었습니다. AD가 121로 표시됩니다. R2의 인터페이스를 다시 no shut하면 RIP 경로가 다시 설치됩니다.
+There it is: **the floating static route is now installed in the routing table**. It shows an AD of 121. If you no shut R2's interface, the RIP route is installed again.
 
 ---
 
-## 핵심 정리
+## Key points
 
-- 정적 경로의 기본 **AD는 1** 이라서, 그냥 넣으면 동적 라우팅 프로토콜(RIP AD 120 등)로 배운 경로를 밀어냅니다.
-- **플로팅 정적 경로** 는 AD를 기본 경로보다 **높게** 지정한 정적 경로입니다: `ip route <네트워크> <마스크> <다음 홉> <AD>` (예: `... 192.168.13.3 121`).
-- 평소에는 AD가 낮은 경로(RIP)가 라우팅 테이블에 있고, 그 경로가 사라지면 플로팅 정적 경로가 `S ... [121/0]` 으로 설치됩니다. 원래 경로가 돌아오면 다시 뒤로 물러납니다.
-- 동적 라우팅 경로나, AD가 더 낮은 다른 정적 경로의 **백업** 으로 쓸 수 있습니다.
-- 확인 명령: `show ip route | begin <네트워크>`. RIP처럼 느린 프로토콜은 경로가 바뀌기까지 시간이 걸립니다.
+- A static route has a default **AD of 1**, so adding one as-is pushes out routes learned by dynamic routing protocols (such as RIP with AD 120).
+- A **floating static route** is a static route with an AD **higher** than the primary route: `ip route <network> <mask> <next hop> <AD>` (for example `... 192.168.13.3 121`).
+- Normally the route with the lower AD (RIP) is in the routing table; when it disappears, the floating static route is installed as `S ... [121/0]`. When the original route returns, it steps back again.
+- You can use it as a **backup** for routes learned through dynamic routing protocols, or for other static routes with a lower AD.
+- Verify with `show ip route | begin <network>`. With a slow protocol like RIP, it takes a while for the route to change.
