@@ -11,7 +11,7 @@
     </g>
   </defs>
   <rect width="800" height="480" fill="#ffffff"/>
-  <text x="400" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#1a202c">부서별 스위치로 나눈 네트워크 (Physical)</text>
+  <text x="400" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#1a202c">Network split into one switch per department (Physical)</text>
 
   <!-- Internet -->
   <g transform="translate(400,78)">
@@ -61,5 +61,5 @@
 
   <!-- annotations -->
   <rect x="20" y="446" width="760" height="26" rx="5" fill="#fff5f5" stroke="#feb2b2"/>
-  <text x="400" y="464" text-anchor="middle" font-size="13" fill="#c53030">라우터 아래는 전부 하나의 브로드캐스트 도메인 · Helpdesk 스위치 = 단일 장애점(SPOF)</text>
+  <text x="400" y="464" text-anchor="middle" font-size="13" fill="#c53030">Everything below the router is one broadcast domain · Helpdesk switch = single point of failure (SPOF)</text>
 </svg>
