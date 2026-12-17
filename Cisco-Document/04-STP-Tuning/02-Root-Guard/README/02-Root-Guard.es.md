@@ -1,6 +1,6 @@
 # Spanning-Tree Root Guard
 
-[한국어](../02-Root-Guard.md) | [English](02-Root-Guard.en.md) | [日本語](02-Root-Guard.ja.md) | [简体中文](02-Root-Guard.zh-CN.md) | **Español** | [Français](02-Root-Guard.fr.md)
+[English](../02-Root-Guard.md) | [한국어](02-Root-Guard.ko.md) | [日本語](02-Root-Guard.ja.md) | [简体中文](02-Root-Guard.zh-CN.md) | **Español** | [Français](02-Root-Guard.fr.md)
 
 **Root Guard** se asegura de que no aceptes a cierto switch como root bridge. Las BPDU se envían y procesan con normalidad, pero si un switch envía de repente una BPDU con un **bridge ID superior**, no lo aceptarás como root bridge. Normalmente el switch con el mejor bridge ID se convertiría en root bridge, pero eso no ocurre en un puerto con Root Guard.
 
