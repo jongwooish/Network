@@ -1,6 +1,6 @@
 # Spanning-Tree BPDU Guard
 
-[한국어](../03-BPDU-Guard.md) | [English](03-BPDU-Guard.en.md) | [日本語](03-BPDU-Guard.ja.md) | [简体中文](03-BPDU-Guard.zh-CN.md) | [Español](03-BPDU-Guard.es.md) | **Français**
+[English](../03-BPDU-Guard.md) | [한국어](03-BPDU-Guard.ko.md) | [日本語](03-BPDU-Guard.ja.md) | [简体中文](03-BPDU-Guard.zh-CN.md) | [Español](03-BPDU-Guard.es.md) | **Français**
 
 **BPDU Guard** fait partie des fonctions qui protègent la topologie spanning-tree. Quand une **BPDU arrive sur une interface avec BPDU Guard, l'interface passe en err-disable**. Voyons sur un exemple pourquoi c'est utile.
 
