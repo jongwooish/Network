@@ -1,6 +1,6 @@
 # IP Routing Explained
 
-[한국어](../02-IP-Routing-Explained.md) | [English](02-IP-Routing-Explained.en.md) | [日本語](02-IP-Routing-Explained.ja.md) | [简体中文](02-IP-Routing-Explained.zh-CN.md) | [Español](02-IP-Routing-Explained.es.md) | **Français**
+[English](../02-IP-Routing-Explained.md) | [한국어](02-IP-Routing-Explained.ko.md) | [日本語](02-IP-Routing-Explained.ja.md) | [简体中文](02-IP-Routing-Explained.zh-CN.md) | [Español](02-IP-Routing-Explained.es.md) | **Français**
 
 La transmission réelle des paquets IP par les routeurs s'appelle le **routage IP**. Cela n'a rien à voir avec « l'apprentissage » des routes par des routes statiques ou des protocoles de routage dynamique : il s'agit des **étapes que suit un routeur quand il transmet** un paquet IP d'une interface à une autre. Dans cette leçon, je vais vous guider à travers un exemple et vous montrer toutes les étapes. Pour les bases des routeurs et du routage, voir [Introduction to Routers and Routing](../../01-Introduction-to-Routers-and-Routing/README/01-Introduction-to-Routers-and-Routing.fr.md).
 
