@@ -1,25 +1,25 @@
 # AD Configuration
 
-**한국어** | [English](README/07-AD-Configuration.en.md) | [日本語](README/07-AD-Configuration.ja.md) | [简体中文](README/07-AD-Configuration.zh-CN.md) | [Español](README/07-AD-Configuration.es.md) | [Français](README/07-AD-Configuration.fr.md)
+**English** | [한국어](README/07-AD-Configuration.ko.md) | [日本語](README/07-AD-Configuration.ja.md) | [简体中文](README/07-AD-Configuration.zh-CN.md) | [Español](README/07-AD-Configuration.es.md) | [Français](README/07-AD-Configuration.fr.md)
 
-이전 글 [Introduction to Administrative Distance (AD)](../06-Introduction-to-Administrative-Distance-AD/06-Introduction-to-Administrative-Distance-AD.md)에서 관리 거리가 무엇인지 알아봤습니다. 관리 거리는 고정된 값이 아니라 **바꿀 수 있는 값** 입니다. 이번 글에서는 `distance` 명령으로 EIGRP, OSPF, RIP의 관리 거리를 바꾸는 방법을 알아보겠습니다.
+In the previous lesson, [Introduction to Administrative Distance (AD)](../06-Introduction-to-Administrative-Distance-AD/06-Introduction-to-Administrative-Distance-AD.md), we saw what administrative distance is. Administrative distance is not a fixed value: **it can be changed**. In this lesson we'll use the `distance` command to change the administrative distance of EIGRP, OSPF and RIP.
 
-## AD 설정 한눈에 보기
+## AD configuration at a glance
 
-| 바꾸는 범위 | 명령 (라우터 설정 모드) | 예시 결과 |
+| Scope of the change | Command (router configuration mode) | Example result |
 | --- | --- | --- |
-| EIGRP 내부/외부 전체 | `distance eigrp <내부> <외부>` | `distance eigrp 90 160` → 외부 EIGRP 170 → 160 |
-| 특정 이웃에게서 배운 경로 | `distance <AD> <출처 주소> <와일드카드>` | `distance 160 192.168.13.3 0.0.0.255` |
-| OSPF 경로 종류별 | `distance ospf external <AD> inter-area <AD> intra-area <AD>` | 외부 150, 영역 간 80, 영역 내 80 |
-| 특정 프리픽스만 | `distance <AD> <출처> <와일드카드> <ACL>` | `MY_PREFIXES` 에 맞는 1.1.1.0/24 → 70 |
+| All internal/external EIGRP | `distance eigrp <internal> <external>` | `distance eigrp 90 160` → external EIGRP 170 → 160 |
+| Routes learned from a specific neighbor | `distance <AD> <source address> <wildcard>` | `distance 160 192.168.13.3 0.0.0.255` |
+| Per OSPF route type | `distance ospf external <AD> inter-area <AD> intra-area <AD>` | External 150, inter-area 80, intra-area 80 |
+| Specific prefixes only | `distance <AD> <source> <wildcard> <ACL>` | 1.1.1.0/24 matching `MY_PREFIXES` → 70 |
 
 ---
 
-## 1. 관리 거리 다시 보기
+## 1. Administrative distance revisited
 
-같은 프리픽스에 대해 두 곳 이상이 정보를 알려 주면 어느 정보를 쓸지 골라야 합니다. 예를 들어 네트워크 X에 가려면 OSPF는 "왼쪽", EIGRP는 "오른쪽"으로 가라고 할 수 있습니다. 네트워크 X에 대한 경로를 라우팅 테이블에 둘 다 넣을 수는 없습니다.
+When two or more sources give you information about the same prefix, you have to choose which information to use. For example, to reach network X, OSPF might tell you to go "left" while EIGRP tells you to go "right". You can't put both routes for network X in the routing table.
 
-이 문제를 해결하는 것이 관리 거리입니다. 두 출처가 완전히 같은 네트워크를 알려 주면 관리 거리를 보고 결정합니다. 출처별 기본값은 다음과 같습니다.
+Administrative distance solves this. When two sources give us information about exactly the same network, we decide by looking at the administrative distance. These are the default values per source:
 
 | Source | Administrative Distance |
 | --- | --- |
@@ -37,70 +37,70 @@
 | Internal BGP | 200 |
 | Unknown | 255 |
 
-**낮을수록 좋습니다.** EIGRP(90)가 OSPF(110)보다 관리 거리가 낮으므로, 위 예에서는 EIGRP를 씁니다.
+**Lower is better.** EIGRP (90) has a lower administrative distance than OSPF (110), so in the example above we use EIGRP.
 
-기억해 둘 점이 두 가지 있습니다.
+Keep two things in mind:
 
-- 관리 거리는 **그 라우터에서만 유효** 하며, 라우터마다 다를 수 있습니다.
-- 관리 거리는 **바꿀 수 있습니다.**
+- The administrative distance is **only local** and can be different on each router.
+- The administrative distance **can be changed**.
 
-특히 재분배(redistribution)를 쓸 때 관리 거리를 바꿔야 하는 경우가 있습니다. 바꾸는 범위는 아래 세 가지로 나눌 수 있습니다.
+Especially when we use redistribution, we sometimes have to change the administrative distance. The scope of the change falls into the three groups below.
 
 ![Three ways to change administrative distance](images/adcfg-scopes.svg)
 
 ---
 
-## 2. EIGRP 관리 거리 바꾸기
+## 2. Changing the EIGRP administrative distance
 
-EIGRP 설정 모드에서 `distance eigrp` 명령으로 EIGRP의 관리 거리를 전체적으로 바꿀 수 있습니다.
+In EIGRP configuration mode, the `distance eigrp` command changes the administrative distance of EIGRP globally.
 
 ![distance eigrp 90 160](images/adcfg/01-eigrp-distance.png)
 
-첫 번째 값은 **내부 EIGRP**, 두 번째 값은 **외부 EIGRP** 입니다. 내부 EIGRP는 AD 90을 그대로 두고, 외부 EIGRP는 기본값 170 대신 **160** 을 쓰게 됩니다.
+The first value is for **internal EIGRP** and the second for **external EIGRP**. Internal EIGRP keeps its AD of 90, and external EIGRP uses **160** instead of the default 170.
 
-또는 출처 주소를 지정해, **특정 이웃에게서 배운 경로** 의 관리 거리만 바꿀 수도 있습니다.
+Alternatively, you can give a source address and change the administrative distance only for **routes learned from a specific neighbor**.
 
 ![distance 160 192.168.13.3 0.0.0.255](images/adcfg/02-eigrp-distance-source.png)
 
-라우팅 테이블에서 바뀐 값을 확인할 수 있습니다.
+You can see the change in the routing table:
 
 ![show ip route eigrp: AD 160](images/adcfg/03-eigrp-route-160.png)
 
-R1의 라우팅 테이블에서 192.168.13.3을 통해 배운 경로의 AD가 **160** 으로 바뀐 것을 볼 수 있습니다.
+In R1's routing table, the routes learned through 192.168.13.3 now have an AD of **160**.
 
-> 원문은 "R1의 외부 네트워크가 AD 160이 되었다"고 설명하지만, 캡처의 두 경로는 외부(`D EX`)가 아니라 내부 EIGRP(`D`)입니다. 이 결과는 `distance 160 192.168.13.3 0.0.0.255` 명령으로 이 이웃에게서 배운 경로 전체의 AD가 바뀐 것으로 볼 수 있습니다.
+> The original text says that "the external networks on R1 now have an AD of 160", but both routes in the capture are internal EIGRP (`D`), not external (`D EX`). The result fits the `distance 160 192.168.13.3 0.0.0.255` command, which changes the AD of every route learned from that neighbor.
 
 ---
 
-## 3. OSPF 관리 거리 바꾸기
+## 3. Changing the OSPF administrative distance
 
-다른 라우팅 프로토콜의 관리 거리도 바꿀 수 있습니다. OSPF는 **외부, 영역 간(inter-area), 영역 내(intra-area)** 관리 거리를 따로 바꿀 수 있습니다.
+You can change the administrative distance of other routing protocols as well. For OSPF, you can change the **external, inter-area and intra-area** administrative distance separately.
 
 ![distance ospf external 150 inter-area 80 intra-area 80](images/adcfg/04-ospf-distance.png)
 
-이 예에서는 외부 거리(type 5, type 7 외부 LSA)를 **150**, 영역 간 거리를 **80**, 영역 내 거리를 **80** 으로 설정했습니다. 이제 이 라우터는 OSPF 정보를 EIGRP(AD 90)보다 우선합니다.
+In this example the external distance (type 5 and type 7 external LSAs) is set to **150**, the inter-area distance to **80** and the intra-area distance to **80**. This router will now prefer OSPF information over EIGRP (AD 90).
 
 ---
 
-## 4. 특정 프리픽스만 바꾸기
+## 4. Changing specific prefixes only
 
-앞의 두 예는 **모든 프리픽스** 에 적용된다는 단점이 있습니다. 특정 프리픽스의 관리 거리만 바꿀 수도 있습니다.
+The downside of the two examples above is that they apply to **all prefixes**. You can also change the administrative distance for certain prefixes only.
 
 ![distance 70 ... MY_PREFIXES + standard ACL](images/adcfg/05-rip-distance-acl.png)
 
-`distance` 명령에 **MY_PREFIXES** 라는 표준 액세스 리스트를 함께 지정했습니다. 출처 `0.0.0.0 255.255.255.255` 는 모든 이웃을 뜻하고, 이 액세스 리스트에 맞는 네트워크(1.1.1.0/24)만 AD가 **70** 으로 바뀝니다. 라우팅 테이블을 확인해 보겠습니다.
+The `distance` command is combined with a standard access-list called **MY_PREFIXES**. The source `0.0.0.0 255.255.255.255` means any neighbor, and only networks that match this access-list (1.1.1.0/24) have their AD changed to **70**. Let's check the routing table:
 
 ![show ip route rip: AD 70](images/adcfg/06-rip-route-70.png)
 
-네트워크 1.1.1.0/24의 관리 거리가 **70** 으로 바뀐 것을 볼 수 있습니다.
+The administrative distance of network 1.1.1.0/24 is now **70**.
 
 ---
 
-## 핵심 정리
+## Key points
 
-- 관리 거리는 **라우터마다 따로 적용되는 값** 이며, `distance` 명령으로 바꿀 수 있습니다. 재분배를 쓸 때 특히 필요합니다.
-- EIGRP: `distance eigrp <내부> <외부>` 로 내부(기본 90)와 외부(기본 170) 값을 바꿉니다.
-- `distance <AD> <출처> <와일드카드>` 는 그 출처(이웃)에게서 배운 경로의 AD만 바꿉니다.
-- OSPF: `distance ospf external/inter-area/intra-area` 로 경로 종류별 AD를 바꿉니다. 80으로 낮추면 EIGRP(90)보다 우선합니다.
-- 액세스 리스트를 붙이면(`distance 70 0.0.0.0 255.255.255.255 MY_PREFIXES`) **특정 프리픽스만** AD를 바꿀 수 있습니다.
-- 결과는 `show ip route` 의 `[AD/메트릭]` 앞쪽 숫자로 확인합니다.
+- Administrative distance is a **local value on each router** and can be changed with the `distance` command. This is especially needed with redistribution.
+- EIGRP: `distance eigrp <internal> <external>` changes the internal (default 90) and external (default 170) values.
+- `distance <AD> <source> <wildcard>` changes the AD only for routes learned from that source (neighbor).
+- OSPF: `distance ospf external/inter-area/intra-area` changes the AD per route type. Lowered to 80, OSPF wins over EIGRP (90).
+- Adding an access-list (`distance 70 0.0.0.0 255.255.255.255 MY_PREFIXES`) changes the AD of **specific prefixes only**.
+- Check the result with the first number in `[AD/metric]` in `show ip route`.
