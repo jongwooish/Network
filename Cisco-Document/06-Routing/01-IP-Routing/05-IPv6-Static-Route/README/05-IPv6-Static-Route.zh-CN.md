@@ -1,6 +1,6 @@
 # IPv6 Static Route
 
-[한국어](../05-IPv6-Static-Route.md) | [English](05-IPv6-Static-Route.en.md) | [日本語](05-IPv6-Static-Route.ja.md) | **简体中文** | [Español](05-IPv6-Static-Route.es.md) | [Français](05-IPv6-Static-Route.fr.md)
+[English](../05-IPv6-Static-Route.md) | [한국어](05-IPv6-Static-Route.ko.md) | [日本語](05-IPv6-Static-Route.ja.md) | **简体中文** | [Español](05-IPv6-Static-Route.es.md) | [Français](05-IPv6-Static-Route.fr.md)
 
 如果你会配置 IPv4 静态路由，那么 **IPv6 静态路由** 也不难。命令和语法几乎相同，只有少数几处不同。本文将实际配置所有类型的 IPv6 静态路由。只把特定流量发往不同下一跳的方法，请参阅上一篇 [Policy Based Routing (PBR)](../../04-Policy-Based-Routing-PBR/README/04-Policy-Based-Routing-PBR.zh-CN.md)。
 
