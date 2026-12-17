@@ -1,6 +1,6 @@
 # Introduction to VLAN Trunking Protocol (VTP)
 
-[한국어](../06-Introduction-to-VTP.md) | [English](06-Introduction-to-VTP.en.md) | [日本語](06-Introduction-to-VTP.ja.md) | [简体中文](06-Introduction-to-VTP.zh-CN.md) | **Español** | [Français](06-Introduction-to-VTP.fr.md)
+[English](../06-Introduction-to-VTP.md) | [한국어](06-Introduction-to-VTP.ko.md) | [日本語](06-Introduction-to-VTP.ja.md) | [简体中文](06-Introduction-to-VTP.zh-CN.md) | **Español** | [Français](06-Introduction-to-VTP.fr.md)
 
 Si tienes 20 switches y 50 VLAN, crear cada VLAN a mano en cada switch lleva demasiado tiempo. Con **VTP (VLAN Trunking Protocol)**, creas las VLAN en un switch y los demás reciben esa información y **se sincronizan automáticamente**.
 
