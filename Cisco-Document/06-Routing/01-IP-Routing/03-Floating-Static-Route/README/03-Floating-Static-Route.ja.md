@@ -1,6 +1,6 @@
 # Floating Static Route
 
-[한국어](../03-Floating-Static-Route.md) | [English](03-Floating-Static-Route.en.md) | **日本語** | [简体中文](03-Floating-Static-Route.zh-CN.md) | [Español](03-Floating-Static-Route.es.md) | [Français](03-Floating-Static-Route.fr.md)
+[English](../03-Floating-Static-Route.md) | [한국어](03-Floating-Static-Route.ko.md) | **日本語** | [简体中文](03-Floating-Static-Route.zh-CN.md) | [Español](03-Floating-Static-Route.es.md) | [Français](03-Floating-Static-Route.fr.md)
 
 スタティックルート（static route）は **アドミニストレーティブディスタンス（administrative distance、AD）が 1** と非常に低いです。そのためルータは、ダイナミックルーティングプロトコルで学習した経路よりもスタティックルートを優先します。スタティックルートを **バックアップ経路** として使いたい場合は、AD を変更する必要があります。これを **フローティングスタティックルート（floating static route）** と呼びます。この記事では設定方法を紹介します。ルータがパケットを転送する流れは [IP Routing Explained](../../02-IP-Routing-Explained/README/02-IP-Routing-Explained.ja.md) を参照してください。
 
