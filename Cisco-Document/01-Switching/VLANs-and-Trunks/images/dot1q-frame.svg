@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 270" font-family="Segoe UI, Helvetica, Arial, sans-serif">
   <rect width="800" height="270" fill="#ffffff"/>
-  <text x="400" y="26" text-anchor="middle" font-size="17" font-weight="700" fill="#1a202c">802.1Q 프레임 — Source MAC 뒤에 4바이트 Tag 삽입</text>
+  <text x="400" y="26" text-anchor="middle" font-size="17" font-weight="700" fill="#1a202c">802.1Q frame: a 4-byte tag is inserted after the source MAC</text>
   <g font-size="13" font-weight="600" fill="#ffffff" text-anchor="middle">
     <rect x="20"  y="48" width="100" height="46" rx="4" fill="#718096"/><text x="70"  y="76">Preamble</text>
     <rect x="124" y="48" width="110" height="46" rx="4" fill="#718096"/><text x="179" y="76">Dest MAC</text>
@@ -20,5 +20,5 @@
   <g font-size="12" fill="#4a5568" text-anchor="middle">
     <text x="170" y="222">16 bit</text><text x="379" y="222">3 bit</text><text x="473" y="222">1 bit</text><text x="646" y="222">12 bit (0~4095)</text>
   </g>
-  <text x="400" y="254" text-anchor="middle" font-size="12" fill="#718096">Tag 전체 = 4바이트(32bit) · 스위치는 VID를 보고 프레임의 VLAN을 구분</text>
+  <text x="400" y="254" text-anchor="middle" font-size="12" fill="#718096">Whole tag = 4 bytes (32 bits) · switches read the VID to tell which VLAN a frame belongs to</text>
 </svg>
