@@ -1,6 +1,6 @@
 # Spanning-Tree Port States
 
-[한국어](../03-Spanning-Tree-Port-States.md) | [English](03-Spanning-Tree-Port-States.en.md) | [日本語](03-Spanning-Tree-Port-States.ja.md) | [简体中文](03-Spanning-Tree-Port-States.zh-CN.md) | [Español](03-Spanning-Tree-Port-States.es.md) | **Français**
+[English](../03-Spanning-Tree-Port-States.md) | [한국어](03-Spanning-Tree-Port-States.ko.md) | [日本語](03-Spanning-Tree-Port-States.ja.md) | [简体中文](03-Spanning-Tree-Port-States.zh-CN.md) | [Español](03-Spanning-Tree-Port-States.es.md) | **Français**
 
 Quand on branche un câble sur un switch Cisco, la LED au-dessus de l'interface est d'abord **orange**, puis devient **verte** au bout d'un moment. Pendant ce temps, le spanning-tree décide de l'état de l'interface. Cette note présente chaque état de port et montre les changements d'état sur un vrai switch.
 
