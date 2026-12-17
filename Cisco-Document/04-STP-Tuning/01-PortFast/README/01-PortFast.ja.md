@@ -1,6 +1,6 @@
 # Spanning-Tree PortFast
 
-[한국어](../01-PortFast.md) | [English](01-PortFast.en.md) | **日本語** | [简体中文](01-PortFast.zh-CN.md) | [Español](01-PortFast.es.md) | [Français](01-PortFast.fr.md)
+[English](../01-PortFast.md) | [한국어](01-PortFast.ko.md) | **日本語** | [简体中文](01-PortFast.zh-CN.md) | [Español](01-PortFast.es.md) | [Français](01-PortFast.fr.md)
 
 **PortFast** は、spanning-tree のトポロジー変更の問題に対処する Cisco 独自の機能です。spanning-tree がトポロジー変更にどう反応するかを知らない場合は、先に [Spanning-Tree Topology Change Notification](../../../02-RSTP/03-STP/README/05-Spanning-Tree-Topology-Change-Notification.ja.md) を読んでください。なぜ PortFast が必要なのかを理解するのに役立ちます。
 
