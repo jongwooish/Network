@@ -1,6 +1,6 @@
 # AD Configuration
 
-[한국어](../07-AD-Configuration.md) | [English](07-AD-Configuration.en.md) | **日本語** | [简体中文](07-AD-Configuration.zh-CN.md) | [Español](07-AD-Configuration.es.md) | [Français](07-AD-Configuration.fr.md)
+[English](../07-AD-Configuration.md) | [한국어](07-AD-Configuration.ko.md) | **日本語** | [简体中文](07-AD-Configuration.zh-CN.md) | [Español](07-AD-Configuration.es.md) | [Français](07-AD-Configuration.fr.md)
 
 前回の記事 [Introduction to Administrative Distance (AD)](../../06-Introduction-to-Administrative-Distance-AD/README/06-Introduction-to-Administrative-Distance-AD.ja.md) では、アドミニストレーティブディスタンスとは何かを学びました。アドミニストレーティブディスタンスは固定された値ではなく、**変更できる値** です。この記事では `distance` コマンドで EIGRP、OSPF、RIP のアドミニストレーティブディスタンスを変更する方法を見ていきます。
 
