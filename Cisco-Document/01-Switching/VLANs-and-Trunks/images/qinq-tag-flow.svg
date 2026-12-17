@@ -3,7 +3,7 @@
   <defs>
     <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e53e3e"/></marker>
   </defs>
-  <text x="450" y="26" text-anchor="middle" font-size="17" font-weight="700" fill="#1a202c">Q-in-Q — 고객 Tag(12) 위에 Provider Tag(123)를 하나 더</text>
+  <text x="450" y="26" text-anchor="middle" font-size="17" font-weight="700" fill="#1a202c">Q-in-Q: one more provider tag (123) on top of the customer tag (12)</text>
   <!-- links -->
   <g stroke="#2d3748" stroke-width="2">
     <line x1="110" y1="270" x2="250" y2="270"/>
@@ -43,10 +43,10 @@
     <rect x="700" y="184" width="50" height="34" rx="4" fill="#2b6cb0"/><text x="725" y="206">12</text>
   </g>
   <g font-size="12" fill="#4a5568" text-anchor="middle">
-    <text x="175" y="176">고객 Tag</text>
-    <text x="270" y="114">SW1이 123 추가</text>
-    <text x="630" y="114">SW2가 123 제거</text>
-    <text x="725" y="176">원래 프레임</text>
+    <text x="175" y="176">Customer tag</text>
+    <text x="270" y="114">SW1 adds 123</text>
+    <text x="630" y="114">SW2 removes 123</text>
+    <text x="725" y="176">Original frame</text>
   </g>
   <g font-size="12" text-anchor="start">
     <rect x="330" y="300" width="14" height="14" fill="#2b6cb0"/><text x="350" y="312" fill="#2d3748">Customer VLAN 12</text>
