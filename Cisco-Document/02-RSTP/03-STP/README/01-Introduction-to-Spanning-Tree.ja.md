@@ -1,6 +1,6 @@
 # Introduction to Spanning-Tree
 
-[한국어](../01-Introduction-to-Spanning-Tree.md) | [English](01-Introduction-to-Spanning-Tree.en.md) | **日本語** | [简体中文](01-Introduction-to-Spanning-Tree.zh-CN.md) | [Español](01-Introduction-to-Spanning-Tree.es.md) | [Français](01-Introduction-to-Spanning-Tree.fr.md)
+[English](../01-Introduction-to-Spanning-Tree.md) | [한국어](01-Introduction-to-Spanning-Tree.ko.md) | **日本語** | [简体中文](01-Introduction-to-Spanning-Tree.zh-CN.md) | [Español](01-Introduction-to-Spanning-Tree.es.md) | [Français](01-Introduction-to-Spanning-Tree.fr.md)
 
 Spanning-tree はスイッチ上で動作し、**ループの問題を解決**するプロトコルです。ネットワークエンジニアなら必ず理解すべきプロトコルで、CCNA 試験でも必ず出てきます。このノートでは、spanning-tree がなぜ必要か、どう動作するか、そして Cisco スイッチで spanning-tree トポロジーをどう確認するかをまとめます。
 
