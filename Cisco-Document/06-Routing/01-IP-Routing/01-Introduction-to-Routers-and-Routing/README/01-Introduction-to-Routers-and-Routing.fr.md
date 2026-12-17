@@ -1,6 +1,6 @@
 # Introduction to Routers and Routing
 
-[한국어](../01-Introduction-to-Routers-and-Routing.md) | [English](01-Introduction-to-Routers-and-Routing.en.md) | [日本語](01-Introduction-to-Routers-and-Routing.ja.md) | [简体中文](01-Introduction-to-Routers-and-Routing.zh-CN.md) | [Español](01-Introduction-to-Routers-and-Routing.es.md) | **Français**
+[English](../01-Introduction-to-Routers-and-Routing.md) | [한국어](01-Introduction-to-Routers-and-Routing.ko.md) | [日本語](01-Introduction-to-Routers-and-Routing.ja.md) | [简体中文](01-Introduction-to-Routers-and-Routing.zh-CN.md) | [Español](01-Introduction-to-Routers-and-Routing.es.md) | **Français**
 
 Dans cette leçon, nous allons voir la différence entre les switchs et les routeurs, et j'expliquerai **les bases du routage**. Qu'est-ce qu'un routeur, et qu'est-ce que le routage exactement ? On dit qu'un switch « commute » et qu'un routeur « route », mais qu'est-ce que cela veut dire ? Commençons par là.
 
