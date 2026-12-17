@@ -1,6 +1,6 @@
 # Spanning-Tree Topology Change Notification (TCN)
 
-[한국어](../05-Spanning-Tree-Topology-Change-Notification.md) | [English](05-Spanning-Tree-Topology-Change-Notification.en.md) | **日本語** | [简体中文](05-Spanning-Tree-Topology-Change-Notification.zh-CN.md) | [Español](05-Spanning-Tree-Topology-Change-Notification.es.md) | [Français](05-Spanning-Tree-Topology-Change-Notification.fr.md)
+[English](../05-Spanning-Tree-Topology-Change-Notification.md) | [한국어](05-Spanning-Tree-Topology-Change-Notification.ko.md) | **日本語** | [简体中文](05-Spanning-Tree-Topology-Change-Notification.zh-CN.md) | [Español](05-Spanning-Tree-Topology-Change-Notification.es.md) | [Français](05-Spanning-Tree-Topology-Change-Notification.fr.md)
 
 Spanning-tree はトポロジーの変化をどう扱うのでしょうか?スイッチの多いネットワークを扱うなら、必ず理解しておくべき内容です。例を使っていくつか説明します。
 
