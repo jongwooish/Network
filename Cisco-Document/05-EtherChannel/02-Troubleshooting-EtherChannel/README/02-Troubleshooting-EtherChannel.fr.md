@@ -1,6 +1,6 @@
 # Troubleshooting EtherChannel
 
-[한국어](../02-Troubleshooting-EtherChannel.md) | [English](02-Troubleshooting-EtherChannel.en.md) | [日本語](02-Troubleshooting-EtherChannel.ja.md) | [简体中文](02-Troubleshooting-EtherChannel.zh-CN.md) | [Español](02-Troubleshooting-EtherChannel.es.md) | **Français**
+[English](../02-Troubleshooting-EtherChannel.md) | [한국어](02-Troubleshooting-EtherChannel.ko.md) | [日本語](02-Troubleshooting-EtherChannel.ja.md) | [简体中文](02-Troubleshooting-EtherChannel.zh-CN.md) | [Español](02-Troubleshooting-EtherChannel.es.md) | **Français**
 
 La plupart des problèmes d'EtherChannel (agrégation de liens) viennent **d'erreurs de configuration**. N'oubliez pas que **la configuration de toutes les interfaces physiques doit être identique**. Dans cette leçon, nous allons voir quelques problèmes courants d'EtherChannel. Pour la configuration d'EtherChannel, voir [Introduction to EtherChannel](../../01-Introduction-to-EtherChannel/README/01-Introduction-to-EtherChannel.fr.md).
 
