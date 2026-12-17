@@ -1,6 +1,6 @@
 # Introduction to Routers and Routing
 
-[한국어](../01-Introduction-to-Routers-and-Routing.md) | [English](01-Introduction-to-Routers-and-Routing.en.md) | [日本語](01-Introduction-to-Routers-and-Routing.ja.md) | **简体中文** | [Español](01-Introduction-to-Routers-and-Routing.es.md) | [Français](01-Introduction-to-Routers-and-Routing.fr.md)
+[English](../01-Introduction-to-Routers-and-Routing.md) | [한국어](01-Introduction-to-Routers-and-Routing.ko.md) | [日本語](01-Introduction-to-Routers-and-Routing.ja.md) | **简体中文** | [Español](01-Introduction-to-Routers-and-Routing.es.md) | [Français](01-Introduction-to-Routers-and-Routing.fr.md)
 
 本文介绍交换机和路由器的区别，并讲解 **路由的基础**。路由器是什么？路由到底是什么？人们说交换机做“交换”、路由器做“路由”，我们先来看看这到底是什么意思。
 
