@@ -1,6 +1,6 @@
 # Spanning-Tree Topology Change Notification (TCN)
 
-[한국어](../05-Spanning-Tree-Topology-Change-Notification.md) | [English](05-Spanning-Tree-Topology-Change-Notification.en.md) | [日本語](05-Spanning-Tree-Topology-Change-Notification.ja.md) | **简体中文** | [Español](05-Spanning-Tree-Topology-Change-Notification.es.md) | [Français](05-Spanning-Tree-Topology-Change-Notification.fr.md)
+[English](../05-Spanning-Tree-Topology-Change-Notification.md) | [한국어](05-Spanning-Tree-Topology-Change-Notification.ko.md) | [日本語](05-Spanning-Tree-Topology-Change-Notification.ja.md) | **简体中文** | [Español](05-Spanning-Tree-Topology-Change-Notification.es.md) | [Français](05-Spanning-Tree-Topology-Change-Notification.fr.md)
 
 Spanning-tree 如何处理拓扑变化?如果你管理的网络里有很多交换机,这是必须理解的内容。下面用一个例子来说明几点。
 
