@@ -1,6 +1,6 @@
 # Troubleshooting Spanning-Tree
 
-[한국어](../04-Troubleshooting-Spanning-Tree.md) | [English](04-Troubleshooting-Spanning-Tree.en.md) | **日本語** | [简体中文](04-Troubleshooting-Spanning-Tree.zh-CN.md) | [Español](04-Troubleshooting-Spanning-Tree.es.md) | [Français](04-Troubleshooting-Spanning-Tree.fr.md)
+[English](../04-Troubleshooting-Spanning-Tree.md) | [한국어](04-Troubleshooting-Spanning-Tree.ko.md) | **日本語** | [简体中文](04-Troubleshooting-Spanning-Tree.zh-CN.md) | [Español](04-Troubleshooting-Spanning-Tree.es.md) | [Français](04-Troubleshooting-Spanning-Tree.fr.md)
 
 Spanning-tree はデフォルト設定のままでも、ループのないトポロジーをうまく作ってくれます。しかし、期待した結果とスイッチが示す結果が違ったり、設定ミスでおかしなことが起きたりします。このノートでは 4 つの障害シナリオを見ていきます。
 
