@@ -1,6 +1,6 @@
 # AD Configuration
 
-[한국어](../07-AD-Configuration.md) | [English](07-AD-Configuration.en.md) | [日本語](07-AD-Configuration.ja.md) | [简体中文](07-AD-Configuration.zh-CN.md) | **Español** | [Français](07-AD-Configuration.fr.md)
+[English](../07-AD-Configuration.md) | [한국어](07-AD-Configuration.ko.md) | [日本語](07-AD-Configuration.ja.md) | [简体中文](07-AD-Configuration.zh-CN.md) | **Español** | [Français](07-AD-Configuration.fr.md)
 
 En la lección anterior, [Introduction to Administrative Distance (AD)](../../06-Introduction-to-Administrative-Distance-AD/README/06-Introduction-to-Administrative-Distance-AD.es.md), vimos qué es la distancia administrativa. La distancia administrativa no es un valor fijo: **se puede cambiar**. En esta lección usaremos el comando `distance` para cambiar la distancia administrativa de EIGRP, OSPF y RIP.
 
