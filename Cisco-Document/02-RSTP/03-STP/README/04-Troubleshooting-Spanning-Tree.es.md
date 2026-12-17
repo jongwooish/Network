@@ -1,6 +1,6 @@
 # Troubleshooting Spanning-Tree
 
-[한국어](../04-Troubleshooting-Spanning-Tree.md) | [English](04-Troubleshooting-Spanning-Tree.en.md) | [日本語](04-Troubleshooting-Spanning-Tree.ja.md) | [简体中文](04-Troubleshooting-Spanning-Tree.zh-CN.md) | **Español** | [Français](04-Troubleshooting-Spanning-Tree.fr.md)
+[English](../04-Troubleshooting-Spanning-Tree.md) | [한국어](04-Troubleshooting-Spanning-Tree.ko.md) | [日本語](04-Troubleshooting-Spanning-Tree.ja.md) | [简体中文](04-Troubleshooting-Spanning-Tree.zh-CN.md) | **Español** | [Français](04-Troubleshooting-Spanning-Tree.fr.md)
 
 Con la configuración por defecto, spanning-tree crea bastante bien una topología sin bucles. Pero puede que la salida no sea la que esperas, o que un error de configuración provoque cosas raras. Esta nota repasa cuatro escenarios de resolución de problemas.
 
