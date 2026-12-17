@@ -1,6 +1,6 @@
 # IP Routing Explained
 
-[한국어](../02-IP-Routing-Explained.md) | [English](02-IP-Routing-Explained.en.md) | **日本語** | [简体中文](02-IP-Routing-Explained.zh-CN.md) | [Español](02-IP-Routing-Explained.es.md) | [Français](02-IP-Routing-Explained.fr.md)
+[English](../02-IP-Routing-Explained.md) | [한국어](02-IP-Routing-Explained.ko.md) | **日本語** | [简体中文](02-IP-Routing-Explained.zh-CN.md) | [Español](02-IP-Routing-Explained.es.md) | [Français](02-IP-Routing-Explained.fr.md)
 
 ルータが IP パケットを実際に転送することを **IP ルーティング** と呼びます。これはスタティックルートやダイナミックルーティングプロトコルでネットワーク経路を「学習する」こととは関係がなく、ルータが IP パケットをあるインターフェイスから別のインターフェイスへ **転送するときにたどる手順** の話です。この記事では 1 つの例ですべての手順を追っていきます。ルータとルーティングの基本は [Introduction to Routers and Routing](../../01-Introduction-to-Routers-and-Routing/README/01-Introduction-to-Routers-and-Routing.ja.md) を参照してください。
 
