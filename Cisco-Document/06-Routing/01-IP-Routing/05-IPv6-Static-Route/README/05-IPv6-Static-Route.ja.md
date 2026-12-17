@@ -1,6 +1,6 @@
 # IPv6 Static Route
 
-[한국어](../05-IPv6-Static-Route.md) | [English](05-IPv6-Static-Route.en.md) | **日本語** | [简体中文](05-IPv6-Static-Route.zh-CN.md) | [Español](05-IPv6-Static-Route.es.md) | [Français](05-IPv6-Static-Route.fr.md)
+[English](../05-IPv6-Static-Route.md) | [한국어](05-IPv6-Static-Route.ko.md) | **日本語** | [简体中文](05-IPv6-Static-Route.zh-CN.md) | [Español](05-IPv6-Static-Route.es.md) | [Français](05-IPv6-Static-Route.fr.md)
 
 IPv4 のスタティックルートを設定できれば、**IPv6 スタティックルート** も難しくありません。コマンドと構文はほぼ同じで、違いはわずかです。この記事では IPv6 スタティックルートのすべての種類を実際に設定してみます。特定のトラフィックだけを別のネクストホップに送る方法は、前回の記事 [Policy Based Routing (PBR)](../../04-Policy-Based-Routing-PBR/README/04-Policy-Based-Routing-PBR.ja.md) を参照してください。
 
