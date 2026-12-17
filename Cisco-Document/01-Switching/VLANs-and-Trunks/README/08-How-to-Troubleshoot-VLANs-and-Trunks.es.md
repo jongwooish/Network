@@ -1,6 +1,6 @@
 # How to Troubleshoot VLANs and Trunks
 
-[한국어](../08-How-to-Troubleshoot-VLANs-and-Trunks.md) | [English](08-How-to-Troubleshoot-VLANs-and-Trunks.en.md) | [日本語](08-How-to-Troubleshoot-VLANs-and-Trunks.ja.md) | [简体中文](08-How-to-Troubleshoot-VLANs-and-Trunks.zh-CN.md) | **Español** | [Français](08-How-to-Troubleshoot-VLANs-and-Trunks.fr.md)
+[English](../08-How-to-Troubleshoot-VLANs-and-Trunks.md) | [한국어](08-How-to-Troubleshoot-VLANs-and-Trunks.ko.md) | [日本語](08-How-to-Troubleshoot-VLANs-and-Trunks.ja.md) | [简体中文](08-How-to-Troubleshoot-VLANs-and-Trunks.zh-CN.md) | **Español** | [Français](08-How-to-Troubleshoot-VLANs-and-Trunks.fr.md)
 
 Si ya revisaste la configuración de las interfaces (speed / duplex, errores, etc.) y los equipos siguen sin comunicarse, el problema puede estar en las **VLAN o los trunks**. Aquí tienes 5 situaciones habituales con capturas de la práctica.
 
@@ -153,7 +153,7 @@ Los dos son trunks, pero **SW1 usa ISL y SW2 usa 802.1Q**. Con encapsulaciones d
 ![El ping funciona](../images/troubleshooting/c4-ping-ok.png)
 
 > **Lección**: Los dos extremos de un trunk deben usar la **misma encapsulación**.
-> Además, según el modelo de switch, el modo por defecto puede ser `dynamic auto`, y **si ambos extremos están en `dynamic auto`, el enlace queda en access**. Lo más seguro es configurar los trunks de forma explícita con `switchport mode trunk`. ([05. DTP](../05-Dynamic-Trunking-Protocol.md))
+> Además, según el modelo de switch, el modo por defecto puede ser `dynamic auto`, y **si ambos extremos están en `dynamic auto`, el enlace queda en access**. Lo más seguro es configurar los trunks de forma explícita con `switchport mode trunk`. ([05. DTP](05-Dynamic-Trunking-Protocol.es.md))
 
 ---
 
