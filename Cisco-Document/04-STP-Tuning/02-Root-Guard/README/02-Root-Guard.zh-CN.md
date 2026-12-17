@@ -1,6 +1,6 @@
 # Spanning-Tree Root Guard
 
-[한국어](../02-Root-Guard.md) | [English](02-Root-Guard.en.md) | [日本語](02-Root-Guard.ja.md) | **简体中文** | [Español](02-Root-Guard.es.md) | [Français](02-Root-Guard.fr.md)
+[English](../02-Root-Guard.md) | [한국어](02-Root-Guard.ko.md) | [日本語](02-Root-Guard.ja.md) | **简体中文** | [Español](02-Root-Guard.es.md) | [Français](02-Root-Guard.fr.md)
 
 **Root Guard** 用来确保你不会把某台交换机接受为 root bridge。BPDU 照常发送和处理，但如果某台交换机突然发来带有**更优（superior）bridge ID** 的 BPDU，你不会承认它是 root bridge。正常情况下，bridge ID 最好的交换机会成为 root bridge，但在启用了 Root Guard 的端口上这不会发生。
 
