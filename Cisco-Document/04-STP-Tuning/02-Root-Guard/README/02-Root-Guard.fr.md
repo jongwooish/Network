@@ -1,6 +1,6 @@
 # Spanning-Tree Root Guard
 
-[한국어](../02-Root-Guard.md) | [English](02-Root-Guard.en.md) | [日本語](02-Root-Guard.ja.md) | [简体中文](02-Root-Guard.zh-CN.md) | [Español](02-Root-Guard.es.md) | **Français**
+[English](../02-Root-Guard.md) | [한국어](02-Root-Guard.ko.md) | [日本語](02-Root-Guard.ja.md) | [简体中文](02-Root-Guard.zh-CN.md) | [Español](02-Root-Guard.es.md) | **Français**
 
 **Root Guard** garantit qu'un certain commutateur ne sera pas accepté comme root bridge. Les BPDU sont envoyées et traitées normalement, mais si un commutateur envoie soudain une BPDU avec un **bridge ID supérieur**, il ne sera pas accepté comme root bridge. Normalement, le commutateur ayant le meilleur bridge ID deviendrait root bridge, mais cela n'arrive pas sur un port avec Root Guard.
 
