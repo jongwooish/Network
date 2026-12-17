@@ -1,6 +1,6 @@
 # Policy Based Routing (PBR)
 
-[한국어](../04-Policy-Based-Routing-PBR.md) | [English](04-Policy-Based-Routing-PBR.en.md) | [日本語](04-Policy-Based-Routing-PBR.ja.md) | [简体中文](04-Policy-Based-Routing-PBR.zh-CN.md) | [Español](04-Policy-Based-Routing-PBR.es.md) | **Français**
+[English](../04-Policy-Based-Routing-PBR.md) | [한국어](04-Policy-Based-Routing-PBR.ko.md) | [日本語](04-Policy-Based-Routing-PBR.ja.md) | [简体中文](04-Policy-Based-Routing-PBR.zh-CN.md) | [Español](04-Policy-Based-Routing-PBR.es.md) | **Français**
 
 Le **routage basé sur des politiques (Policy Based Routing, PBR)** permet de **changer l'adresse IP du prochain saut** pour le trafic qui répond à certains critères. C'est utile quand on veut passer outre la table de routage pour certains types de trafic. Dans cette leçon, je vais vous montrer comment configurer le PBR. Pour la distance administrative et les routes de secours, voir [Floating Static Route](../../03-Floating-Static-Route/README/03-Floating-Static-Route.fr.md).
 
