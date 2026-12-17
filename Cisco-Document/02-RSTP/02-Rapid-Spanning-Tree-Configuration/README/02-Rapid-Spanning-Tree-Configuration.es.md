@@ -1,6 +1,6 @@
 # Rapid Spanning-Tree (RSTP) Configuration
 
-[한국어](../02-Rapid-Spanning-Tree-Configuration.md) | [English](02-Rapid-Spanning-Tree-Configuration.en.md) | [日本語](02-Rapid-Spanning-Tree-Configuration.ja.md) | [简体中文](02-Rapid-Spanning-Tree-Configuration.zh-CN.md) | **Español** | [Français](02-Rapid-Spanning-Tree-Configuration.fr.md)
+[English](../02-Rapid-Spanning-Tree-Configuration.md) | [한국어](02-Rapid-Spanning-Tree-Configuration.ko.md) | [日本語](02-Rapid-Spanning-Tree-Configuration.ja.md) | [简体中文](02-Rapid-Spanning-Tree-Configuration.zh-CN.md) | **Español** | [Français](02-Rapid-Spanning-Tree-Configuration.fr.md)
 
 En la nota anterior vimos las diferencias entre el spanning tree clásico y el rapid spanning tree, y cómo funciona RSTP. Esta vez configuramos RSTP de verdad y **observamos su funcionamiento con comandos debug y show**.
 
