@@ -1,6 +1,6 @@
 # Spanning-Tree Port States
 
-[한국어](../03-Spanning-Tree-Port-States.md) | [English](03-Spanning-Tree-Port-States.en.md) | [日本語](03-Spanning-Tree-Port-States.ja.md) | [简体中文](03-Spanning-Tree-Port-States.zh-CN.md) | **Español** | [Français](03-Spanning-Tree-Port-States.fr.md)
+[English](../03-Spanning-Tree-Port-States.md) | [한국어](03-Spanning-Tree-Port-States.ko.md) | [日本語](03-Spanning-Tree-Port-States.ja.md) | [简体中文](03-Spanning-Tree-Port-States.zh-CN.md) | **Español** | [Français](03-Spanning-Tree-Port-States.fr.md)
 
 Al conectar un cable a un switch Cisco, el LED encima de la interfaz es **naranja** al principio y se pone **verde** al rato. Durante ese tiempo, spanning-tree está decidiendo el estado de la interfaz. Esta nota explica cada estado de puerto y muestra cómo cambian en un switch real.
 
