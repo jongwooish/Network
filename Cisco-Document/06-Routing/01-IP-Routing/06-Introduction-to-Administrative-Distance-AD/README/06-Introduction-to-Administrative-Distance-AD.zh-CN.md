@@ -1,6 +1,6 @@
 # Introduction to Administrative Distance (AD)
 
-[한국어](../06-Introduction-to-Administrative-Distance-AD.md) | [English](06-Introduction-to-Administrative-Distance-AD.en.md) | [日本語](06-Introduction-to-Administrative-Distance-AD.ja.md) | **简体中文** | [Español](06-Introduction-to-Administrative-Distance-AD.es.md) | [Français](06-Introduction-to-Administrative-Distance-AD.fr.md)
+[English](../06-Introduction-to-Administrative-Distance-AD.md) | [한국어](06-Introduction-to-Administrative-Distance-AD.ko.md) | [日本語](06-Introduction-to-Administrative-Distance-AD.ja.md) | **简体中文** | [Español](06-Introduction-to-Administrative-Distance-AD.es.md) | [Français](06-Introduction-to-Administrative-Distance-AD.fr.md)
 
 **管理距离（Administrative Distance，AD）** 是很多学习 CCNA 的人觉得难以理解的路由概念。本文将简要说明管理距离是什么以及它如何工作。上一篇 [IPv6 Static Route](../../05-IPv6-Static-Route/README/05-IPv6-Static-Route.zh-CN.md) 中为浮动静态路由指定的 AD 值，正是这个管理距离。
 
