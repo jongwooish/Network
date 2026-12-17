@@ -1,53 +1,53 @@
 # IPv6 Static Route
 
-**한국어** | [English](README/05-IPv6-Static-Route.en.md) | [日本語](README/05-IPv6-Static-Route.ja.md) | [简体中文](README/05-IPv6-Static-Route.zh-CN.md) | [Español](README/05-IPv6-Static-Route.es.md) | [Français](README/05-IPv6-Static-Route.fr.md)
+**English** | [한국어](README/05-IPv6-Static-Route.ko.md) | [日本語](README/05-IPv6-Static-Route.ja.md) | [简体中文](README/05-IPv6-Static-Route.zh-CN.md) | [Español](README/05-IPv6-Static-Route.es.md) | [Français](README/05-IPv6-Static-Route.fr.md)
 
-IPv4 정적 경로를 설정할 줄 안다면 **IPv6 정적 경로** 도 어렵지 않습니다. 명령어와 문법이 거의 같고, 몇 가지만 다릅니다. 이번 글에서는 IPv6 정적 경로의 모든 종류를 직접 설정해 보겠습니다. 특정 트래픽만 다른 다음 홉으로 보내는 방법은 이전 글 [Policy Based Routing (PBR)](../04-Policy-Based-Routing-PBR/04-Policy-Based-Routing-PBR.md)를 참고하세요.
+If you know how to configure an IPv4 static route, **IPv6 static routes** will not be hard. The commands and syntax are almost the same, with only a few differences. In this lesson we will configure every type of IPv6 static route. To send only certain traffic to a different next hop, see the previous lesson, [Policy Based Routing (PBR)](../04-Policy-Based-Routing-PBR/04-Policy-Based-Routing-PBR.md).
 
-## IPv6 정적 경로 한눈에 보기
+## IPv6 static routes at a glance
 
-| 경로 종류 | 목적지 예시 | 명령 형식 |
+| Route type | Example destination | Command form |
 | --- | --- | --- |
-| 프리픽스 정적 경로 | `2001:DB8:2:2::/64` | `ipv6 route 2001:db8:2:2::/64 <다음 홉>` |
-| 정적 기본 경로 | `::/0` | `ipv6 route ::/0 <다음 홉>` |
-| 정적 호스트 경로 | `2001:DB8:2:2::2/128` | `ipv6 route 2001:db8:2:2::2/128 <다음 홉>` |
-| 플로팅 정적 경로 | `2001:DB8:23:23::/64` | `ipv6 route <프리픽스> <다음 홉> <AD>` |
+| Static route for a prefix | `2001:DB8:2:2::/64` | `ipv6 route 2001:db8:2:2::/64 <next hop>` |
+| Static default route | `::/0` | `ipv6 route ::/0 <next hop>` |
+| Static host route | `2001:DB8:2:2::2/128` | `ipv6 route 2001:db8:2:2::2/128 <next hop>` |
+| Floating static route | `2001:DB8:23:23::/64` | `ipv6 route <prefix> <next hop> <AD>` |
 
-| `<다음 홉>` 종류 | 예시 | 조건 |
+| `<next hop>` type | Example | Condition |
 | --- | --- | --- |
-| 출구 인터페이스 | `s0/0/0` | 점대점(point-to-point) 인터페이스에서만 동작 |
-| 글로벌 유니캐스트 주소 | `2001:db8:12:12::2` | 라우팅 테이블로 출구 인터페이스를 찾음 |
-| 링크 로컬 주소 | `s0/0/0 FE80::2E0:B0FF:FE0B:8801` | 출구 인터페이스를 반드시 함께 지정 |
+| Outgoing interface | `s0/0/0` | Works only on point-to-point interfaces |
+| Global unicast address | `2001:db8:12:12::2` | The router finds the exit interface in its routing table |
+| Link-local address | `s0/0/0 FE80::2E0:B0FF:FE0B:8801` | The outgoing interface must be given as well |
 
 ---
 
-## 1. 실습 토폴로지
+## 1. Lab topology
 
-다음 토폴로지를 사용합니다.
+We will use the following topology.
 
 ![IPv6 static route lab topology](images/ipv6-topology.svg)
 
-R1과 R2는 시리얼 링크로 연결되어 있습니다. R2에는 IPv6 주소 **2001:DB8:2:2::2/64** 를 가진 루프백 인터페이스가 있습니다. R1에서 이 주소에 갈 수 있는지 확인해 보겠습니다.
+R1 and R2 are connected with a serial link. R2 has a loopback interface with IPv6 address **2001:DB8:2:2::2/64**. Let's see whether R1 can reach this address.
 
-다음 홉은 아래 세 가지 방법으로 지정할 수 있습니다. 이 세 가지는 이어지는 모든 경로 종류에 똑같이 쓰입니다.
+The next hop can be given in the three ways below. All three work the same way for every route type that follows.
 
 ![Three ways to point an IPv6 static route at R2](images/ipv6-next-hop-types.svg)
 
 ---
 
-## 2. 프리픽스 정적 경로
+## 2. Static route for a prefix
 
-가장 간단한 예부터 시작하겠습니다. 가고 싶은 프리픽스 **2001:DB8:2:2::/64** 에 대한 정적 경로를 만듭니다.
+Let's start with the simplest example: a static route for the prefix we want to reach, **2001:DB8:2:2::/64**.
 
-### 2-1. 출구 인터페이스
+### 2-1. Outgoing interface
 
-IPv4처럼 인터페이스를 다음 홉으로 쓸 수 있습니다. 단, **점대점 인터페이스** 에서만 동작합니다.
+As with IPv4, you can use an interface as the next hop. This works only on **point-to-point interfaces**.
 
 ```
 R1(config)#ipv6 route 2001:db8:2:2::/64 s0/0/0
 ```
 
-라우팅 테이블은 다음과 같습니다.
+The routing table looks like this:
 
 ```
 R1#sh ipv6 route
@@ -63,7 +63,7 @@ S   2001:DB8:2:2::/64 [1/0]
      via Serial0/0/0, directly connected
 ```
 
-동작하는지 확인해 보겠습니다.
+Let's see if it works:
 
 ```
 R1#ping 2001:db8:2:2::2
@@ -74,20 +74,20 @@ Sending 5, 100-byte ICMP Echos to 2001:db8:2:2::2, timeout is 2 seconds:
 Success rate is 100 percent (5/5), round-trip min/avg/max = 6/7/8 ms
 ```
 
-핑이 성공합니다.
+The ping works.
 
-FastEthernet 인터페이스로 같은 설정을 하면 라우터가 명령은 받아들이지만 핑은 실패합니다. **멀티액세스 인터페이스에서는 이 방법을 쓸 수 없습니다.**
+If you try the same thing with a FastEthernet interface, the router accepts the command but the ping fails. **You can't use this on multi-access interfaces.**
 
-### 2-2. 글로벌 유니캐스트 다음 홉
+### 2-2. Global unicast next hop
 
-출구 인터페이스 대신 **글로벌 유니캐스트 주소** 를 다음 홉으로 지정할 수도 있습니다.
+Instead of an outgoing interface, you can also give a **global unicast address** as the next hop.
 
 ```
 R1(config)#ipv6 route 2001:db8:2:2::/64 2001:db8:12:12::2
 R1(config)#
 ```
 
-라우팅 테이블은 다음과 같습니다.
+The routing table looks like this:
 
 ```
 R1#sh ipv6 route
@@ -97,7 +97,7 @@ S   2001:DB8:2:2::/64 [1/0]
      via 2001:DB8:12:12::2
 ```
 
-동작하는지 확인해 보겠습니다.
+Let's see if it works:
 
 ```
 R1#ping 2001:db8:2:2::2
@@ -110,13 +110,13 @@ Success rate is 100 percent (5/5), round-trip min/avg/max = 5/9/15 ms
 R1#
 ```
 
-전혀 문제가 없습니다.
+No problem at all.
 
-글로벌 유니캐스트 주소 대신 **고유 로컬 주소(unique local address)** 를 써도 됩니다. IPv4의 사설 주소에 해당하는 주소입니다.
+Instead of a global unicast address you can also use a **unique local address**, the IPv6 equivalent of an IPv4 private address.
 
-### 2-3. 링크 로컬 다음 홉
+### 2-3. Link-local next hop
 
-IPv4와 IPv6의 차이 중 하나는 IPv6가 **인터페이스마다 링크 로컬 주소를 만든다** 는 점입니다. RIPng, EIGRP, OSPFv3 같은 라우팅 프로토콜도 이 링크 로컬 주소를 다음 홉 주소로 씁니다. R2의 링크 로컬 주소를 확인해 보겠습니다.
+One difference between IPv4 and IPv6 is that IPv6 **creates a link-local address on every interface**. Routing protocols such as RIPng, EIGRP and OSPFv3 also use these link-local addresses as next-hop addresses. Let's check R2's link-local address.
 
 ```
 R2#sh ipv6 int serial 0/0/0
@@ -124,14 +124,14 @@ Serial0/0/0 is up, line protocol is up
   IPv6 is enabled, link-local address is FE80::2E0:B0FF:FE0B:8801
 ```
 
-이 주소를 다음 홉으로 써 보겠습니다. 글로벌 유니캐스트 주소를 다음 홉으로 쓰면 라우터는 라우팅 테이블을 보고 어느 출구 인터페이스로 보낼지 알아낼 수 있습니다. 하지만 링크 로컬 주소는 어느 인터페이스로 보내야 할지 알 수 없으므로, **출구 인터페이스와 링크 로컬 주소를 함께** 지정해야 합니다.
+Let's use it as the next hop. With a global unicast next hop, the router can look at its routing table to work out which outgoing interface to use. With a link-local address it has no way of knowing which interface to use, so you must give **both the outgoing interface and the link-local address**.
 
 ```
 R1(config)#ipv6 route 2001:db8:2:2::/64 s0/0/0 FE80::2E0:B0FF:FE0B:8801
 R1(config)#
 ```
 
-라우팅 테이블은 다음과 같습니다.
+The routing table looks like this:
 
 ```
 R1#sh ipv6 route
@@ -141,7 +141,7 @@ S   2001:DB8:2:2::/64 [1/0]
      via FE80::2E0:B0FF:FE0B:8801, Serial0/0/0
 ```
 
-확실히 하기 위해 핑을 해 보겠습니다.
+Just to be sure, let's try a ping:
 
 ```
 R1#ping 2001:db8:2:2::2
@@ -154,24 +154,24 @@ Success rate is 100 percent (5/5), round-trip min/avg/max = 5/9/15 ms
 R1#
 ```
 
-문제없습니다.
+No problems there.
 
 ---
 
-## 3. 정적 기본 경로
+## 3. Static default route
 
-IPv4처럼 **정적 기본 경로(static default route)** 도 만들 수 있습니다. 기본 경로는 주소가 모두 0(`::`)이고 프리픽스 길이가 `/0` 입니다. IPv4의 `0.0.0.0/0` 에 해당합니다. 출구 인터페이스, 글로벌 유니캐스트, 링크 로컬 주소 세 가지를 모두 써 보겠습니다.
+Just like IPv4, you can create a **static default route**. A default route is all zeros (`::`) with a prefix length of `/0`, the equivalent of `0.0.0.0/0` in IPv4. Let's try all three options: outgoing interface, global unicast and link-local address.
 
-### 3-1. 출구 인터페이스
+### 3-1. Outgoing interface
 
-먼저 출구 인터페이스입니다.
+First, the outgoing interface:
 
 ```
 R1(config)#ipv6 route ::/0 s0/0/0
 R1(config)#
 ```
 
-라우팅 테이블입니다.
+Here's the routing table:
 
 ```
 R1#sh ipv6 route
@@ -181,7 +181,7 @@ S   ::/0 [1/0]
      via Serial0/0/0, directly connected
 ```
 
-핑을 해 보겠습니다.
+Let's try a ping:
 
 ```
 R1#ping 2001:db8:2:2::2
@@ -194,16 +194,16 @@ Success rate is 100 percent (5/5), round-trip min/avg/max = 5/9/15 ms
 R1#
 ```
 
-### 3-2. 글로벌 유니캐스트 다음 홉
+### 3-2. Global unicast next hop
 
-이번에는 출구 인터페이스 대신 글로벌 유니캐스트 다음 홉 주소를 써 보겠습니다.
+This time let's use a global unicast next-hop address instead of the outgoing interface:
 
 ```
 R1(config)#ipv6 route ::/0 2001:db8:12:12::2
 R1(config)#
 ```
 
-라우팅 테이블입니다.
+Here's the routing table:
 
 ```
 R1#sh ipv6 route
@@ -213,7 +213,7 @@ S   ::/0 [1/0]
      via 2001:DB8:12:12::2
 ```
 
-핑을 해 보겠습니다.
+Let's try a ping:
 
 ```
 R1#ping 2001:db8:2:2::2
@@ -226,18 +226,18 @@ Success rate is 100 percent (5/5), round-trip min/avg/max = 5/9/15 ms
 R1#
 ```
 
-다음 방법으로 넘어가겠습니다.
+On to the next option.
 
-### 3-3. 링크 로컬 다음 홉
+### 3-3. Link-local next hop
 
-글로벌 유니캐스트 다음 홉 주소를 링크 로컬 주소로 바꿔 보겠습니다.
+Let's replace the global unicast next-hop address with a link-local address:
 
 ```
 R1(config)#ipv6 route ::/0 s0/0/0 FE80::2E0:B0FF:FE0B:8801
 R1(config)#
 ```
 
-라우팅 테이블입니다.
+Here's the routing table:
 
 ```
 R1#sh ipv6 route
@@ -247,7 +247,7 @@ S   ::/0 [1/0]
      via FE80::2E0:B0FF:FE0B:8801, Serial0/0/0
 ```
 
-핑을 해 보겠습니다.
+Let's try a ping:
 
 ```
 R1#ping 2001:db8:2:2::2
@@ -260,24 +260,24 @@ Success rate is 100 percent (5/5), round-trip min/avg/max = 5/9/15 ms
 R1#
 ```
 
-핑이 성공합니다.
+The ping works.
 
 ---
 
-## 4. 정적 호스트 경로
+## 4. Static host route
 
-IPv6 주소 하나에 대한 정적 경로도 만들 수 있습니다. 이것을 **정적 호스트 경로(static host route)** 라고 합니다. 앞의 예와 같지만, 이번에는 **2001:DB8:2:2::2/128** 항목을 만듭니다. IPv4에서 `/32` 서브넷 마스크를 쓰는 것과 비슷합니다.
+You can also create a static route for a single IPv6 address. This is called a **static host route**. The examples are the same as before, but this time we create an entry for **2001:DB8:2:2::2/128**, which is like using a `/32` subnet mask in IPv4.
 
-### 4-1. 출구 인터페이스
+### 4-1. Outgoing interface
 
-먼저 출구 인터페이스입니다.
+First, the outgoing interface:
 
 ```
 R1(config)#ipv6 route 2001:db8:2:2::2/128 s0/0/0
 R1(config)#
 ```
 
-라우팅 테이블입니다.
+Here's the routing table:
 
 ```
 R1#sh ipv6 route
@@ -287,7 +287,7 @@ S   2001:DB8:2:2::2/128 [1/0]
      via Serial0/0/0, directly connected
 ```
 
-핑을 해 보겠습니다.
+Let's try a ping:
 
 ```
 R1#ping 2001:db8:2:2::2
@@ -300,16 +300,16 @@ Success rate is 100 percent (5/5), round-trip min/avg/max = 5/9/15 ms
 R1#
 ```
 
-### 4-2. 글로벌 유니캐스트 다음 홉
+### 4-2. Global unicast next hop
 
-글로벌 유니캐스트 주소를 다음 홉으로 써 보겠습니다.
+Let's use a global unicast address as the next hop:
 
 ```
 R1(config)#ipv6 route 2001:db8:2:2::2/128 2001:db8:12:12::2
 R1(config)#
 ```
 
-라우팅 테이블입니다.
+Here's the routing table:
 
 ```
 R1#sh ipv6 route
@@ -319,7 +319,7 @@ S   2001:DB8:2:2::2/128 [1/0]
      via 2001:DB8:12:12::2
 ```
 
-핑을 해 보겠습니다.
+Let's try a ping:
 
 ```
 R1#ping 2001:db8:2:2::2
@@ -332,16 +332,16 @@ Success rate is 100 percent (5/5), round-trip min/avg/max = 5/9/15 ms
 R1#
 ```
 
-### 4-3. 링크 로컬 다음 홉
+### 4-3. Link-local next hop
 
-마지막으로 링크 로컬 주소를 다음 홉으로 써 보겠습니다.
+Finally, a link-local address as the next hop:
 
 ```
 R1(config)#ipv6 route 2001:db8:2:2::2/128 s0/0/0 FE80::2E0:B0FF:FE0B:8801
 R1(config)#
 ```
 
-R1의 라우팅 테이블입니다.
+Here's R1's routing table:
 
 ```
 R1#sh ipv6 route
@@ -351,7 +351,7 @@ S   2001:DB8:2:2::2/128 [1/0]
      via FE80::2E0:B0FF:FE0B:8801, Serial0/0/0
 ```
 
-다시 핑을 해 보겠습니다.
+Let's ping again:
 
 ```
 R1#ping 2001:db8:2:2::2
@@ -366,33 +366,33 @@ R1#
 
 ---
 
-## 5. 플로팅 정적 경로
+## 5. Floating static route
 
-**플로팅 정적 경로(floating static route)** 도 설정할 수 있습니다. 테스트하려면 라우터를 하나 더 추가해야 합니다.
+You can also configure a **floating static route**. To test it we need one more router.
 
 ![IPv6 floating static route: R3 primary, R2 backup](images/ipv6-floating.svg)
 
-토폴로지에 R3를 추가하고, R2와 R3 두 라우터에 같은 루프백 주소(2001:DB8:23:23::23)를 설정했습니다. 평소에는 **R3를 주 경로** 로 쓰고, 그 링크가 끊기면 **R2** 를 쓰게 하려고 합니다.
+R3 is added to the topology, and the same loopback address (2001:DB8:23:23::23) is configured on both R2 and R3. Normally **R3 is the primary path**; when that link goes down we want to use **R2**.
 
-> 원문은 루프백 주소를 `2001:DB8:23:23::23/128` 로 설명하지만, 캡처의 정적 경로와 라우팅 테이블은 `2001:DB8:23:23::/64` 프리픽스를 사용합니다. 이 글은 캡처를 따릅니다.
+> The original text describes the loopback address as `2001:DB8:23:23::23/128`, but the static routes and routing tables in the captures use the `2001:DB8:23:23::/64` prefix. This lesson follows the captures.
 
-R3를 주 경로로 쓰기 위한 정적 경로는 다음과 같습니다.
+This is the static route that makes R3 the primary path:
 
 ```
 R1(config)#ipv6 route 2001:db8:23:23::/64 2001:db8:13:13::3
 R1(config)#
 ```
 
-### 5-1. 출구 인터페이스
+### 5-1. Outgoing interface
 
-먼저 출구 인터페이스를 써 보겠습니다. 정적 경로는 다음과 같습니다.
+Let's try the outgoing interface first. The static route looks like this:
 
 ```
 R1(config)#ipv6 route 2001:db8:23:23::/64 s0/0/0 2
 R1(config)#
 ```
 
-명령 끝에 **관리 거리(AD) 2** 를 지정한 것을 보세요. 두 인터페이스가 모두 살아 있을 때는 R1이 모든 트래픽을 R3로 보냅니다.
+Note the **administrative distance (AD) of 2** at the end of the command. With both interfaces up, R1 sends all traffic to R3:
 
 ```
 R1#sh ipv6 route
@@ -410,14 +410,14 @@ S   2001:DB8:23:23::/64 [1/0]
      via 2001:DB8:13:13::3
 ```
 
-기본 관리 거리가 **1** 인 것을 볼 수 있습니다. 플로팅 정적 경로를 테스트하기 위해 FastEthernet 0/0 인터페이스를 shut하겠습니다.
+You can see that the default administrative distance is **1**. Let's shut the FastEthernet 0/0 interface to test the floating static route:
 
 ```
 R1(config)#int f0/0
 R1(config-if)#shut
 ```
 
-라우팅 테이블을 다시 보겠습니다.
+Let's look at the routing table again:
 
 ```
 R1#sh ipv6 route
@@ -431,17 +431,17 @@ S   2001:DB8:23:23::/64 [2/0]
      via Serial0/0/0, directly connected
 ```
 
-이제 **R2로 가는 항목이 설치** 되었습니다. 라우팅 테이블에 관리 거리 값 **2** 도 보입니다.
+The **entry towards R2 is now installed**. You can also see the administrative distance value of **2** in the routing table.
 
-### 5-2. 글로벌 유니캐스트 다음 홉
+### 5-2. Global unicast next hop
 
-출구 인터페이스 대신 글로벌 유니캐스트 주소를 다음 홉으로 쓸 수도 있습니다.
+Instead of the outgoing interface, you can also use a global unicast address as the next hop:
 
 ```
 R1(config)#ipv6 route 2001:db8:2:2::/64 2001:db8:12:12::2 2
 ```
 
-그러면 라우팅 테이블은 다음과 같습니다.
+The routing table then looks like this:
 
 ```
 R1#sh ipv6 route
@@ -451,16 +451,16 @@ S   2001:DB8:2:2::/64 [2/0]
      via 2001:DB8:12:12::2
 ```
 
-### 5-3. 링크 로컬 다음 홉
+### 5-3. Link-local next hop
 
-링크 로컬 주소를 다음 홉으로 쓸 수도 있습니다.
+Or use a link-local address as the next hop:
 
 ```
 R1(config)#ipv6 route 2001:db8:2:2::/64 s0/0/0 FE80::2E0:F7FF:FE41:3E01 2
 R1(config)#
 ```
 
-라우팅 테이블입니다.
+Here's the routing table:
 
 ```
 R1#sh ipv6 route
@@ -470,15 +470,15 @@ S   2001:DB8:2:2::/64 [2/0]
      via FE80::2E0:F7FF:FE41:3E01, Serial0/0/0
 ```
 
-> 원문은 5-2와 5-3 캡처의 목적지가 `2001:DB8:23:23::/64` 가 아니라 `2001:DB8:2:2::/64` 이고, 링크 로컬 주소도 2장에서 확인한 `FE80::2E0:B0FF:FE0B:8801` 이 아니라 `FE80::2E0:F7FF:FE41:3E01` 입니다. 명령 형식(다음 홉 뒤에 AD 2)은 같으므로 캡처를 그대로 실었습니다.
+> In the original, the 5-2 and 5-3 captures use `2001:DB8:2:2::/64` as the destination instead of `2001:DB8:23:23::/64`, and the link-local address is `FE80::2E0:F7FF:FE41:3E01` rather than the `FE80::2E0:B0FF:FE0B:8801` seen in section 2. The command form (AD 2 after the next hop) is the same, so the captures are shown as they are.
 
 ---
 
-## 핵심 정리
+## Key points
 
-- IPv6 정적 경로는 `ipv6 route <프리픽스>/<길이> <다음 홉> [AD]` 형식이며, IPv4 `ip route` 와 거의 같습니다.
-- 경로 종류: **프리픽스 경로**(`/64`), **기본 경로**(`::/0`, IPv4의 `0.0.0.0/0`), **호스트 경로**(`/128`, IPv4의 `/32`), **플로팅 경로**(끝에 AD 지정).
-- **출구 인터페이스** 만 지정하는 방법은 점대점 인터페이스에서만 동작합니다. FastEthernet 같은 멀티액세스 인터페이스에서는 명령은 들어가도 핑이 실패합니다.
-- **글로벌 유니캐스트**(또는 고유 로컬) 다음 홉은 라우팅 테이블로 출구 인터페이스를 찾습니다.
-- **링크 로컬** 다음 홉은 어느 링크의 주소인지 알 수 없으므로 `s0/0/0 FE80::...` 처럼 **출구 인터페이스를 함께** 지정해야 합니다. 링크 로컬 주소는 `show ipv6 interface` 로 확인합니다.
-- 플로팅 정적 경로는 AD를 주 경로(기본 1)보다 높게(예: `2`) 지정합니다. 주 경로가 사라지면 라우팅 테이블에 `[2/0]` 으로 설치됩니다.
+- An IPv6 static route has the form `ipv6 route <prefix>/<length> <next hop> [AD]`, almost the same as IPv4 `ip route`.
+- Route types: **prefix route** (`/64`), **default route** (`::/0`, IPv4 `0.0.0.0/0`), **host route** (`/128`, IPv4 `/32`) and **floating route** (AD at the end).
+- Giving only an **outgoing interface** works only on point-to-point interfaces. On multi-access interfaces such as FastEthernet the command is accepted but the ping fails.
+- With a **global unicast** (or unique local) next hop, the router finds the exit interface in its routing table.
+- A **link-local** next hop does not tell the router which link it is on, so you must give the **outgoing interface as well**, as in `s0/0/0 FE80::...`. Check link-local addresses with `show ipv6 interface`.
+- A floating static route has an AD higher than the primary route (default 1), for example `2`. When the primary route disappears it is installed as `[2/0]`.
