@@ -1,6 +1,6 @@
 # MST and PVST+ Interoperability
 
-[한국어](../02-MST-and-PVST-Interoperability.md) | [English](02-MST-and-PVST-Interoperability.en.md) | [日本語](02-MST-and-PVST-Interoperability.ja.md) | [简体中文](02-MST-and-PVST-Interoperability.zh-CN.md) | [Español](02-MST-and-PVST-Interoperability.es.md) | **Français**
+[English](../02-MST-and-PVST-Interoperability.md) | [한국어](02-MST-and-PVST-Interoperability.ko.md) | [日本語](02-MST-and-PVST-Interoperability.ja.md) | [简体中文](02-MST-and-PVST-Interoperability.zh-CN.md) | [Español](02-MST-and-PVST-Interoperability.es.md) | **Français**
 
 **MST** et **PVST+** construisent tous deux des topologies de couche 2 sans boucle, mais selon des approches différentes. MST associe plusieurs VLAN à une instance pour réduire le nombre d'instances de spanning-tree, tandis que PVST+ calcule une instance **par VLAN**. Les deux sont compatibles, mais comment doivent-ils se comporter sur le lien où ils se rencontrent ? Cette page explique la **PVST simulation** et les vérifications faites sur les ports de limite, puis les observe en labo.
 
