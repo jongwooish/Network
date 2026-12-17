@@ -1,6 +1,6 @@
 # Introduction to Routers and Routing
 
-[한국어](../01-Introduction-to-Routers-and-Routing.md) | [English](01-Introduction-to-Routers-and-Routing.en.md) | **日本語** | [简体中文](01-Introduction-to-Routers-and-Routing.zh-CN.md) | [Español](01-Introduction-to-Routers-and-Routing.es.md) | [Français](01-Introduction-to-Routers-and-Routing.fr.md)
+[English](../01-Introduction-to-Routers-and-Routing.md) | [한국어](01-Introduction-to-Routers-and-Routing.ko.md) | **日本語** | [简体中文](01-Introduction-to-Routers-and-Routing.zh-CN.md) | [Español](01-Introduction-to-Routers-and-Routing.es.md) | [Français](01-Introduction-to-Routers-and-Routing.fr.md)
 
 この記事では、スイッチとルータの違いを見ながら **ルーティングの基本** を説明します。ルータとは何で、ルーティングとは正確には何でしょうか？スイッチは「スイッチング」し、ルータは「ルーティング」すると言いますが、これが何を意味するのかから見ていきます。
 
