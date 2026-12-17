@@ -1,6 +1,6 @@
 # Policy Based Routing (PBR)
 
-[한국어](../04-Policy-Based-Routing-PBR.md) | [English](04-Policy-Based-Routing-PBR.en.md) | **日本語** | [简体中文](04-Policy-Based-Routing-PBR.zh-CN.md) | [Español](04-Policy-Based-Routing-PBR.es.md) | [Français](04-Policy-Based-Routing-PBR.fr.md)
+[English](../04-Policy-Based-Routing-PBR.md) | [한국어](04-Policy-Based-Routing-PBR.ko.md) | **日本語** | [简体中文](04-Policy-Based-Routing-PBR.zh-CN.md) | [Español](04-Policy-Based-Routing-PBR.es.md) | [Français](04-Policy-Based-Routing-PBR.fr.md)
 
 **ポリシーベースルーティング（Policy Based Routing、PBR）** を使うと、特定の条件に一致するトラフィックの **ネクストホップ IP アドレスを変更** できます。特定の種類のトラフィックだけルーティングテーブルと違う経路で送りたいときに便利です。この記事では PBR の設定方法を紹介します。経路の AD とバックアップ経路は [Floating Static Route](../../03-Floating-Static-Route/README/03-Floating-Static-Route.ja.md) を参照してください。
 
