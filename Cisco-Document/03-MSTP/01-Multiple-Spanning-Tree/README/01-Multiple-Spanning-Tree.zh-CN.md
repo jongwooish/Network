@@ -1,6 +1,6 @@
 # Multiple Spanning-Tree (MST)
 
-[한국어](../01-Multiple-Spanning-Tree.md) | [English](01-Multiple-Spanning-Tree.en.md) | [日本語](01-Multiple-Spanning-Tree.ja.md) | **简体中文** | [Español](01-Multiple-Spanning-Tree.es.md) | [Français](01-Multiple-Spanning-Tree.fr.md)
+[English](../01-Multiple-Spanning-Tree.md) | [한국어](01-Multiple-Spanning-Tree.ko.md) | [日本語](01-Multiple-Spanning-Tree.ja.md) | **简体中文** | [Español](01-Multiple-Spanning-Tree.es.md) | [Français](01-Multiple-Spanning-Tree.fr.md)
 
 Cisco Catalyst 交换机默认运行 **PVST+** 或 **Rapid PVST+**（Per VLAN Spanning Tree）。也就是说，**每个 VLAN 都有一个自己的 spanning-tree 实例**。有 20 个 VLAN，就有 20 个 spanning-tree 在运行。本文介绍把多个 VLAN 归入一个实例的 **MST（Multiple Spanning Tree）**，并通过实验确认它的配置和工作方式。
 
