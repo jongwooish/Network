@@ -1,6 +1,6 @@
 # Spanning-Tree PortFast
 
-[한국어](../01-PortFast.md) | [English](01-PortFast.en.md) | [日本語](01-PortFast.ja.md) | [简体中文](01-PortFast.zh-CN.md) | [Español](01-PortFast.es.md) | **Français**
+[English](../01-PortFast.md) | [한국어](01-PortFast.ko.md) | [日本語](01-PortFast.ja.md) | [简体中文](01-PortFast.zh-CN.md) | [Español](01-PortFast.es.md) | **Français**
 
 **PortFast** est une fonction propriétaire Cisco qui permet de gérer les changements de topologie spanning-tree. Si vous ne savez pas comment spanning tree réagit aux changements de topologie, lisez d'abord [Spanning-Tree Topology Change Notification](../../../02-RSTP/03-STP/README/05-Spanning-Tree-Topology-Change-Notification.fr.md). Cela aide à comprendre pourquoi PortFast est utile.
 
