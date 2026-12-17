@@ -31,5 +31,5 @@
     <rect x="444" y="98" width="52" height="20" rx="10" fill="#edf2f7" stroke="#a0aec0"/><text x="470" y="112">Gi0/0</text>
     <rect x="600" y="98" width="52" height="20" rx="10" fill="#edf2f7" stroke="#a0aec0"/><text x="626" y="112">Gi0/1</text>
   </g>
-  <text x="400" y="188" text-anchor="middle" font-size="12" fill="#718096">VPC3·VPC4 = VLAN 50 (Computers) Access 포트 · SW1 ↔ SW2 = Trunk</text>
+  <text x="400" y="188" text-anchor="middle" font-size="12" fill="#718096">VPC3 · VPC4 = VLAN 50 (Computers) access ports · SW1 ↔ SW2 = trunk</text>
 </svg>
