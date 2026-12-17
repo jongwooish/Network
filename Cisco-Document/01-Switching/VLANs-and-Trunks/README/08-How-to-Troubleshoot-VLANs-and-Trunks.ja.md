@@ -1,6 +1,6 @@
 # How to Troubleshoot VLANs and Trunks
 
-[한국어](../08-How-to-Troubleshoot-VLANs-and-Trunks.md) | [English](08-How-to-Troubleshoot-VLANs-and-Trunks.en.md) | **日本語** | [简体中文](08-How-to-Troubleshoot-VLANs-and-Trunks.zh-CN.md) | [Español](08-How-to-Troubleshoot-VLANs-and-Trunks.es.md) | [Français](08-How-to-Troubleshoot-VLANs-and-Trunks.fr.md)
+[English](../08-How-to-Troubleshoot-VLANs-and-Trunks.md) | [한국어](08-How-to-Troubleshoot-VLANs-and-Trunks.ko.md) | **日本語** | [简体中文](08-How-to-Troubleshoot-VLANs-and-Trunks.zh-CN.md) | [Español](08-How-to-Troubleshoot-VLANs-and-Trunks.es.md) | [Français](08-How-to-Troubleshoot-VLANs-and-Trunks.fr.md)
 
 インターフェースの設定(speed / duplex、エラーなど)を確認しても通信できない場合、問題は **VLAN や Trunk** 側にあるかもしれません。よくある5つの状況を、実習画面とあわせてまとめます。
 
@@ -153,7 +153,7 @@ PC 側のポートは両方とも正常です。ここでできることは2つ�
 ![ping 成功](../images/troubleshooting/c4-ping-ok.png)
 
 > **教訓**: Trunk の両端は**同じカプセル化**を使う必要があります。
-> また、スイッチのモデルによってはデフォルトのモードが `dynamic auto` で、**両端とも `dynamic auto` だと access** になります。Trunk は `switchport mode trunk` で明示するのが安全です。([05. DTP](../05-Dynamic-Trunking-Protocol.md))
+> また、スイッチのモデルによってはデフォルトのモードが `dynamic auto` で、**両端とも `dynamic auto` だと access** になります。Trunk は `switchport mode trunk` で明示するのが安全です。([05. DTP](05-Dynamic-Trunking-Protocol.ja.md))
 
 ---
 
