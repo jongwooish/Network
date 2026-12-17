@@ -1,6 +1,6 @@
 # Introduction to VLAN Trunking Protocol (VTP)
 
-[한국어](../06-Introduction-to-VTP.md) | [English](06-Introduction-to-VTP.en.md) | **日本語** | [简体中文](06-Introduction-to-VTP.zh-CN.md) | [Español](06-Introduction-to-VTP.es.md) | [Français](06-Introduction-to-VTP.fr.md)
+[English](../06-Introduction-to-VTP.md) | [한국어](06-Introduction-to-VTP.ko.md) | **日本語** | [简体中文](06-Introduction-to-VTP.zh-CN.md) | [Español](06-Introduction-to-VTP.es.md) | [Français](06-Introduction-to-VTP.fr.md)
 
 スイッチが20台、VLAN が50個あるなら、すべてのスイッチに VLAN を1つずつ手作業で作るのは時間がかかりすぎます。**VTP (VLAN Trunking Protocol)** を使えば、1台のスイッチで VLAN を作るだけで、残りのスイッチがその情報を受け取って**自動で同期**します。
 
