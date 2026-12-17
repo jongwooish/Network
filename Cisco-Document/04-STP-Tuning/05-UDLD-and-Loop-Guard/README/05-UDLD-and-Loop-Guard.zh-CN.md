@@ -1,6 +1,6 @@
 # Spanning-Tree UDLD and Loop Guard
 
-[한국어](../05-UDLD-and-Loop-Guard.md) | [English](05-UDLD-and-Loop-Guard.en.md) | [日本語](05-UDLD-and-Loop-Guard.ja.md) | **简体中文** | [Español](05-UDLD-and-Loop-Guard.es.md) | [Français](05-UDLD-and-Loop-Guard.fr.md)
+[English](../05-UDLD-and-Loop-Guard.md) | [한국어](05-UDLD-and-Loop-Guard.ko.md) | [日本語](05-UDLD-and-Loop-Guard.ja.md) | **简体中文** | [Español](05-UDLD-and-Loop-Guard.es.md) | [Français](05-UDLD-and-Loop-Guard.fr.md)
 
 如果用过光纤，你可能注意到发送（transmit）和接收（receive）各有一个连接器。如果其中一根（发送或接收）出故障，就会出现**单向链路故障（unidirectional link failure）**，这可能导致 spanning-tree **环路**。有两种协议可以解决这个问题：
 
