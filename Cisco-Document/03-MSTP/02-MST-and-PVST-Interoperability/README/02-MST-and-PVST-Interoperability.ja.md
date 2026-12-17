@@ -1,6 +1,6 @@
 # MST and PVST+ Interoperability
 
-[한국어](../02-MST-and-PVST-Interoperability.md) | [English](02-MST-and-PVST-Interoperability.en.md) | **日本語** | [简体中文](02-MST-and-PVST-Interoperability.zh-CN.md) | [Español](02-MST-and-PVST-Interoperability.es.md) | [Français](02-MST-and-PVST-Interoperability.fr.md)
+[English](../02-MST-and-PVST-Interoperability.md) | [한국어](02-MST-and-PVST-Interoperability.ko.md) | **日本語** | [简体中文](02-MST-and-PVST-Interoperability.zh-CN.md) | [Español](02-MST-and-PVST-Interoperability.es.md) | [Français](02-MST-and-PVST-Interoperability.fr.md)
 
 **MST** と **PVST+** はどちらもループのない L2 トポロジーを作りますが、アプローチが違います。MST は複数の VLAN を 1 つのインスタンスに対応付けて spanning-tree インスタンスの数を減らし、PVST+ は **VLAN ごと**にインスタンスを 1 つずつ計算します。両者は互換性がありますが、2 つのプロトコルが出会うリンクではどう動作すべきでしょうか？ このページでは **PVST simulation** と境界ポートのチェックを整理し、実習で確認します。
 
