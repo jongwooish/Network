@@ -1,6 +1,6 @@
 # Troubleshooting EtherChannel
 
-[한국어](../02-Troubleshooting-EtherChannel.md) | [English](02-Troubleshooting-EtherChannel.en.md) | **日本語** | [简体中文](02-Troubleshooting-EtherChannel.zh-CN.md) | [Español](02-Troubleshooting-EtherChannel.es.md) | [Français](02-Troubleshooting-EtherChannel.fr.md)
+[English](../02-Troubleshooting-EtherChannel.md) | [한국어](02-Troubleshooting-EtherChannel.ko.md) | **日本語** | [简体中文](02-Troubleshooting-EtherChannel.zh-CN.md) | [Español](02-Troubleshooting-EtherChannel.es.md) | [Français](02-Troubleshooting-EtherChannel.fr.md)
 
 EtherChannel（リンクアグリゲーション）の問題のほとんどは **設定ミス** が原因です。**すべての物理インターフェイスの設定が一致していなければならない** ことを覚えておいてください。この記事では、EtherChannel でよく起きる問題を見ていきます。EtherChannel の設定は [Introduction to EtherChannel](../../01-Introduction-to-EtherChannel/README/01-Introduction-to-EtherChannel.ja.md) を参照してください。
 
