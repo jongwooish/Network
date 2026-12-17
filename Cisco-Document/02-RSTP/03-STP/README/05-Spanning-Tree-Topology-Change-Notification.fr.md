@@ -1,6 +1,6 @@
 # Spanning-Tree Topology Change Notification (TCN)
 
-[한국어](../05-Spanning-Tree-Topology-Change-Notification.md) | [English](05-Spanning-Tree-Topology-Change-Notification.en.md) | [日本語](05-Spanning-Tree-Topology-Change-Notification.ja.md) | [简体中文](05-Spanning-Tree-Topology-Change-Notification.zh-CN.md) | [Español](05-Spanning-Tree-Topology-Change-Notification.es.md) | **Français**
+[English](../05-Spanning-Tree-Topology-Change-Notification.md) | [한국어](05-Spanning-Tree-Topology-Change-Notification.ko.md) | [日本語](05-Spanning-Tree-Topology-Change-Notification.ja.md) | [简体中文](05-Spanning-Tree-Topology-Change-Notification.zh-CN.md) | [Español](05-Spanning-Tree-Topology-Change-Notification.es.md) | **Français**
 
 Comment le spanning-tree gère-t-il les changements de topologie ? C'est très important à comprendre si vous travaillez sur un réseau avec beaucoup de switchs. Je vais utiliser un exemple pour expliquer plusieurs choses.
 
