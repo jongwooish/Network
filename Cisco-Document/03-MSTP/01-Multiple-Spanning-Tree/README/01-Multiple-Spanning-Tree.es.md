@@ -1,6 +1,6 @@
 # Multiple Spanning-Tree (MST)
 
-[한국어](../01-Multiple-Spanning-Tree.md) | [English](01-Multiple-Spanning-Tree.en.md) | [日本語](01-Multiple-Spanning-Tree.ja.md) | [简体中文](01-Multiple-Spanning-Tree.zh-CN.md) | **Español** | [Français](01-Multiple-Spanning-Tree.fr.md)
+[English](../01-Multiple-Spanning-Tree.md) | [한국어](01-Multiple-Spanning-Tree.ko.md) | [日本語](01-Multiple-Spanning-Tree.ja.md) | [简体中文](01-Multiple-Spanning-Tree.zh-CN.md) | **Español** | [Français](01-Multiple-Spanning-Tree.fr.md)
 
 Por defecto, los switches Cisco Catalyst ejecutan **PVST+** o **Rapid PVST+** (Per VLAN Spanning Tree). Esto significa que **cada VLAN tiene su propia instancia de spanning-tree**. Con 20 VLAN hay 20 spanning trees funcionando. Esta página explica **MST (Multiple Spanning Tree)**, que agrupa muchas VLAN en una sola instancia, y después comprueba su configuración y funcionamiento en un laboratorio.
 
