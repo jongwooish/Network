@@ -1,6 +1,6 @@
 # IP Routing Explained
 
-[한국어](../02-IP-Routing-Explained.md) | [English](02-IP-Routing-Explained.en.md) | [日本語](02-IP-Routing-Explained.ja.md) | [简体中文](02-IP-Routing-Explained.zh-CN.md) | **Español** | [Français](02-IP-Routing-Explained.fr.md)
+[English](../02-IP-Routing-Explained.md) | [한국어](02-IP-Routing-Explained.ko.md) | [日本語](02-IP-Routing-Explained.ja.md) | [简体中文](02-IP-Routing-Explained.zh-CN.md) | **Español** | [Français](02-IP-Routing-Explained.fr.md)
 
 El reenvío real de paquetes IP por parte de los routers se llama **enrutamiento IP**. No tiene nada que ver con "aprender" rutas de red mediante rutas estáticas o protocolos de enrutamiento dinámico; trata de **los pasos que sigue un router al reenviar** un paquete IP de una interfaz a otra. En esta lección te guiaré por un ejemplo y te mostraré todos los pasos. Para los fundamentos de routers y enrutamiento, consulta [Introduction to Routers and Routing](../../01-Introduction-to-Routers-and-Routing/README/01-Introduction-to-Routers-and-Routing.es.md).
 
