@@ -1,6 +1,6 @@
 # MST and PVST+ Interoperability
 
-[한국어](../02-MST-and-PVST-Interoperability.md) | [English](02-MST-and-PVST-Interoperability.en.md) | [日本語](02-MST-and-PVST-Interoperability.ja.md) | **简体中文** | [Español](02-MST-and-PVST-Interoperability.es.md) | [Français](02-MST-and-PVST-Interoperability.fr.md)
+[English](../02-MST-and-PVST-Interoperability.md) | [한국어](02-MST-and-PVST-Interoperability.ko.md) | [日本語](02-MST-and-PVST-Interoperability.ja.md) | **简体中文** | [Español](02-MST-and-PVST-Interoperability.es.md) | [Français](02-MST-and-PVST-Interoperability.fr.md)
 
 **MST** 和 **PVST+** 都能构建无环的二层拓扑，但方法不同。MST 把多个 VLAN 映射到一个实例，以减少 spanning-tree 实例的数量；PVST+ 则**为每个 VLAN** 计算一个实例。两者是兼容的，但在两种协议相遇的链路上应该怎样工作呢？本文介绍 **PVST simulation** 和边界端口上的检查规则，并通过实验进行确认。
 
