@@ -1,59 +1,61 @@
 # Introduction to VLANs
 
-## 1. 문제 상황: 부서별로 스위치를 물리적으로 나눈 네트워크
+**English** | [한국어](README/01-Introduction-to-VLANs.ko.md) | [日本語](README/01-Introduction-to-VLANs.ja.md) | [简体中文](README/01-Introduction-to-VLANs.zh-CN.md) | [Español](README/01-Introduction-to-VLANs.es.md) | [Français](README/01-Introduction-to-VLANs.fr.md)
 
-부서마다 스위치를 하나씩 두고, 사용자를 물리적 위치에 따라 해당 스위치에 연결한 구조를 생각해 보자.
+## 1. The problem: a network split into physical switches per department
 
-![부서별 스위치로 나눈 네트워크](images/physical-department-switches.svg)
+Picture a network where every department has its own switch, and users plug into the switch for their physical location.
 
-언뜻 깔끔해 보이지만, 다음 질문을 던져 보면 약점이 드러난다.
+![Network split into one switch per department](images/physical-department-switches.svg)
 
-| 질문 | 결과 |
+It looks tidy at first glance, but a few questions quickly show its weak spots.
+
+| Question | Result |
 |---|---|
-| Research 스위치의 PC가 ARP Request 같은 **브로드캐스트**를 보내면? | 모든 스위치가 프레임을 **flooding** → 네트워크 전체로 퍼짐 |
-| **Helpdesk 스위치가 장애**나면? | 다른 부서 스위치들이 고립됨 → 서로 통신 불가, 인터넷 불가 |
-| Human Resource 사용자의 **속도**는? | 모든 트래픽이 Helpdesk 스위치를 거침 → 대역폭 공유로 성능 저하 |
-| **보안**은 어떻게? | Port Security로 MAC 필터링 가능하지만, MAC은 쉽게 스푸핑됨 → 근본 해결책 아님 |
+| What if a PC on the Research switch sends a **broadcast** such as an ARP Request? | Every switch **floods** the frame → it spreads across the whole network |
+| What if the **Helpdesk switch fails**? | The other department switches are isolated → they can't talk to each other or reach the Internet |
+| How **fast** is it for Human Resource users? | All traffic passes through the Helpdesk switch → shared bandwidth hurts performance |
+| What about **security**? | Port Security can filter by MAC, but MAC addresses are easy to spoof → not a real fix |
 
-> 목적지 MAC을 아직 학습하지 못한 **Unknown Unicast** 프레임도 브로드캐스트와 똑같이 flooding된다.
+> **Unknown unicast** frames, whose destination MAC hasn't been learned yet, are flooded exactly like broadcasts.
 
-## 2. 브로드캐스트 도메인은 몇 개일까?
+## 2. How many broadcast domains are there?
 
-- 스위치는 브로드캐스트를 **전달(flood)** 한다.
-- 라우터는 브로드캐스트를 **전달하지 않는다** → 라우터가 브로드캐스트 도메인의 **경계**가 된다.
+- A switch **forwards (floods)** broadcasts.
+- A router **does not forward** broadcasts → the router becomes the **boundary** of a broadcast domain.
 
-따라서 위 구조의 브로드캐스트 도메인은 **2개**다.
+So the network above has **2** broadcast domains.
 
-1. 라우터 아래쪽 — 모든 부서 스위치 전체
-2. 라우터 위쪽 — 인터넷 연결 구간
+1. Below the router: all of the department switches
+2. Above the router: the link towards the Internet
 
-즉, 부서가 아무리 많아도 내부는 **하나의 거대한 브로드캐스트 도메인**이다. 이걸 해결하는 방법 중 하나가 VLAN이다.
+In other words, no matter how many departments there are, the inside is **one huge broadcast domain**. VLANs are one way to fix that.
 
-## 3. Physical Topology vs Logical Topology
+## 3. Physical topology vs logical topology
 
-| 구분 | 의미 |
+| Type | Meaning |
 |---|---|
-| **Physical Topology** | 케이블이 실제로 어떻게 연결되어 있는가 |
-| **Logical Topology** | 설정으로 '가상으로' 어떻게 나눠져 있는가 |
+| **Physical topology** | How the cables are actually connected |
+| **Logical topology** | How the network is divided 'virtually' by configuration |
 
-**VLAN (Virtual LAN)** 은 하나의 물리 스위치를 논리적으로 여러 개로 나누는 기술이다. 쉽게 말해 **"스위치 안의 스위치"**.
+**VLAN (Virtual LAN)** is a technology that splits one physical switch into several logical ones. Put simply, it is **"a switch inside a switch"**.
 
-![층별 스위치 위의 VLAN](images/logical-vlans-across-floors.svg)
+![VLANs on top of per-floor switches](images/logical-vlans-across-floors.svg)
 
-물리적으로는 층별 스위치에 섞여 연결되어 있어도, 논리적으로는 `Research`, `Engineering`, `Sales` 3개의 VLAN으로 묶을 수 있다.
+Even when users are mixed across the switches on each floor, they can be grouped logically into three VLANs: `Research`, `Engineering` and `Sales`.
 
-## 4. VLAN의 장점
+## 4. Benefits of VLANs
 
-- **VLAN 1개 = 브로드캐스트 도메인 1개**
-  같은 VLAN에 속한 장비만 브로드캐스트를 받는다.
-- **VLAN 간 통신은 라우터(L3 장비)가 필요하다**
-  기본적으로 같은 VLAN 안에서만 통신 가능 → 부서 간 트래픽을 분리하고 통제할 수 있다.
-- **물리적 위치에 묶이지 않는다**
-  Engineering 사용자가 1층·2층·3층에 흩어져 있어도 같은 VLAN에 속할 수 있다.
+- **1 VLAN = 1 broadcast domain**
+  Only devices in the same VLAN receive its broadcasts.
+- **Traffic between VLANs needs a router (a Layer 3 device)**
+  By default, devices can only talk within the same VLAN → traffic between departments can be separated and controlled.
+- **Not tied to physical location**
+  Engineering users spread over the 1st, 2nd and 3rd floors can still belong to the same VLAN.
 
-## 5. 핵심 정리
+## 5. Key points
 
-- 스위치만으로 구성된 네트워크는 **하나의 브로드캐스트 도메인** → 불필요한 flooding, 장애 전파, 보안 취약
-- **라우터**는 브로드캐스트를 막아 도메인을 나눈다.
-- **VLAN**은 물리 구조와 상관없이 스위치를 논리적으로 분할해 **브로드캐스트 도메인을 나눈다.**
-- VLAN 간 통신에는 **라우팅**이 필요하다. → 다음 주제: Trunk, Inter-VLAN Routing
+- A network built only from switches is **one broadcast domain** → needless flooding, failures that spread, weak security
+- A **router** blocks broadcasts and so divides the domains.
+- A **VLAN** splits a switch logically, regardless of the physical layout, and so **divides broadcast domains.**
+- Traffic between VLANs needs **routing**. → Next topics: Trunk, Inter-VLAN Routing
