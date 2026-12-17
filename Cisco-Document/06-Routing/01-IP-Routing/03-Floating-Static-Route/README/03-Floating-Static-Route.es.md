@@ -1,6 +1,6 @@
 # Floating Static Route
 
-[한국어](../03-Floating-Static-Route.md) | [English](03-Floating-Static-Route.en.md) | [日本語](03-Floating-Static-Route.ja.md) | [简体中文](03-Floating-Static-Route.zh-CN.md) | **Español** | [Français](03-Floating-Static-Route.fr.md)
+[English](../03-Floating-Static-Route.md) | [한국어](03-Floating-Static-Route.ko.md) | [日本語](03-Floating-Static-Route.ja.md) | [简体中文](03-Floating-Static-Route.zh-CN.md) | **Español** | [Français](03-Floating-Static-Route.fr.md)
 
 Las rutas estáticas tienen una **distancia administrativa (AD) muy baja, de 1**, lo que significa que el router prefiere una ruta estática a cualquier ruta aprendida mediante un protocolo de enrutamiento dinámico. Si queremos usar una ruta estática como **ruta de respaldo**, tenemos que cambiar su distancia administrativa. Esto se llama **ruta estática flotante (floating static route)**. En esta lección te mostraré cómo configurarla. Para ver cómo reenvía paquetes un router, consulta [IP Routing Explained](../../02-IP-Routing-Explained/README/02-IP-Routing-Explained.es.md).
 
