@@ -1,6 +1,6 @@
 # Introduction to Administrative Distance (AD)
 
-[한국어](../06-Introduction-to-Administrative-Distance-AD.md) | [English](06-Introduction-to-Administrative-Distance-AD.en.md) | **日本語** | [简体中文](06-Introduction-to-Administrative-Distance-AD.zh-CN.md) | [Español](06-Introduction-to-Administrative-Distance-AD.es.md) | [Français](06-Introduction-to-Administrative-Distance-AD.fr.md)
+[English](../06-Introduction-to-Administrative-Distance-AD.md) | [한국어](06-Introduction-to-Administrative-Distance-AD.ko.md) | **日本語** | [简体中文](06-Introduction-to-Administrative-Distance-AD.zh-CN.md) | [Español](06-Introduction-to-Administrative-Distance-AD.es.md) | [Français](06-Introduction-to-Administrative-Distance-AD.fr.md)
 
 **アドミニストレーティブディスタンス(Administrative Distance、AD)** は、CCNA を学ぶ多くの人がつまずくルーティングの概念です。この記事では、アドミニストレーティブディスタンスとは何か、どう動作するのかを簡単に説明します。前回の記事 [IPv6 Static Route](../../05-IPv6-Static-Route/README/05-IPv6-Static-Route.ja.md) でフローティングスタティックルートに指定した AD の値も、このアドミニストレーティブディスタンスです。
 
