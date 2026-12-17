@@ -1,8 +1,10 @@
 # IP Routing
 
-[한국어](../README.md) | [English](README.en.md) | **日本語** | [简体中文](README.zh-CN.md) | [Español](README.es.md) | [Français](README.fr.md)
+[English](../README.md) | [한국어](README.ko.md) | **日本語** | [简体中文](README.zh-CN.md) | [Español](README.es.md) | [Français](README.fr.md)
 
-IP ルーティングの資料を Notion の順番どおりにまとめます。まだアップロードしていない資料は「準備中」と表示します。
+このフォルダの技術資料と公開状況です。 まだアップロードしていない資料は「準備中」と表示します。
+
+## 技術資料の状況
 
 | 番号 | 資料 | 状態 |
 | --- | --- | --- |
@@ -13,7 +15,7 @@ IP ルーティングの資料を Notion の順番どおりにまとめます。
 | 05 | [IPv6 Static Route](../05-IPv6-Static-Route/README/05-IPv6-Static-Route.ja.md) | ✅ 公開 |
 | 06 | [Introduction to Administrative Distance (AD)](../06-Introduction-to-Administrative-Distance-AD/README/06-Introduction-to-Administrative-Distance-AD.ja.md) | ✅ 公開 |
 | 07 | [AD Configuration](../07-AD-Configuration/README/07-AD-Configuration.ja.md) | ✅ 公開 |
-| 08 | Static Route Configuration | 準備中 |
+| 08 | [Static Route Configuration](../08-Static-Route-Configuration/README/08-Static-Route-Configuration.ja.md) | ✅ 公開 |
 | 09 | Prefix-List Configuration | 準備中 |
 | 10 | Introduction to Route-Maps | 準備中 |
 | 11 | Bidirectional Forwarding Detection (BFD) | 準備中 |
