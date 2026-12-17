@@ -1,129 +1,129 @@
 # Policy Based Routing (PBR)
 
-**한국어** | [English](README/04-Policy-Based-Routing-PBR.en.md) | [日本語](README/04-Policy-Based-Routing-PBR.ja.md) | [简体中文](README/04-Policy-Based-Routing-PBR.zh-CN.md) | [Español](README/04-Policy-Based-Routing-PBR.es.md) | [Français](README/04-Policy-Based-Routing-PBR.fr.md)
+**English** | [한국어](README/04-Policy-Based-Routing-PBR.ko.md) | [日本語](README/04-Policy-Based-Routing-PBR.ja.md) | [简体中文](README/04-Policy-Based-Routing-PBR.zh-CN.md) | [Español](README/04-Policy-Based-Routing-PBR.es.md) | [Français](README/04-Policy-Based-Routing-PBR.fr.md)
 
-**정책 기반 라우팅(Policy Based Routing, PBR)** 을 쓰면 특정 조건에 맞는 트래픽의 **다음 홉(next hop) IP 주소를 바꿀** 수 있습니다. 특정 종류의 트래픽만 라우팅 테이블과 다르게 보내고 싶을 때 유용합니다. 이번 글에서는 PBR 설정 방법을 보여 드리겠습니다. 경로의 관리 거리와 백업 경로는 [Floating Static Route](../03-Floating-Static-Route/03-Floating-Static-Route.md)를 참고하세요.
+**Policy Based Routing (PBR)** lets you **change the next hop IP address** for traffic that matches certain criteria. This is useful when you want to overrule your routing table for certain traffic types. In this lesson, I'll show you how to configure policy-based routing. For administrative distance and backup routes, see [Floating Static Route](../03-Floating-Static-Route/03-Floating-Static-Route.md).
 
-## PBR 설정 요소 한눈에 보기
+## PBR building blocks at a glance
 
-| 단계 | 명령어 | 역할 |
+| Step | Command | What it does |
 | --- | --- | --- |
-| 1. 트래픽 고르기 | `ip access-list extended <이름>` | 정책을 적용할 트래픽을 ACL로 지정 |
-| 2. 정책 만들기 | `route-map <이름> permit <순번>` + `match ip address` + `set ip next-hop` | ACL에 맞는 트래픽의 다음 홉을 바꿈 |
-| 3-a. 지나가는 트래픽에 적용 | `ip policy route-map <이름>` (인터페이스) | 그 인터페이스로 들어오는 트래픽에 적용 |
-| 3-b. 라우터가 만든 트래픽에 적용 | `ip local policy route-map <이름>` (전역) | 라우터 자신이 보내는 트래픽에 적용 |
-| 확인 | `debug ip policy`, `show route-map` | 정책 라우팅 여부와 일치 횟수 확인 |
+| 1. Select the traffic | `ip access-list extended <name>` | Defines with an ACL the traffic the policy applies to |
+| 2. Build the policy | `route-map <name> permit <seq>` + `match ip address` + `set ip next-hop` | Changes the next hop for traffic that matches the ACL |
+| 3-a. Apply to transit traffic | `ip policy route-map <name>` (interface) | Applies to traffic coming in on that interface |
+| 3-b. Apply to router traffic | `ip local policy route-map <name>` (global) | Applies to traffic the router itself sends |
+| Verify | `debug ip policy`, `show route-map` | Shows whether traffic is policy routed and how many packets match |
 
 ---
 
-## 1. 실습 토폴로지
+## 1. Lab topology
 
-사용할 토폴로지는 다음과 같습니다.
+Here's the topology we will use:
 
 ![PBR lab topology (OSPF on all routers)](images/pbr-topology.svg)
 
-모든 라우터에는 OSPF가 설정되어 있습니다. 모든 인터페이스가 기가비트이므로, R1에서 4.4.4.4로 가는 트래픽은 원래 R2와 R3로 **로드 밸런싱** 됩니다. 하지만 R1의 GigabitEthernet 0/3 인터페이스의 비용(cost)을 바꿔서 모든 트래픽이 **R1 → R2 → R4** 로 가도록 했습니다. 이렇게 하려면 R1의 Gi0/3 인터페이스에 `ip ospf cost 1000` 을 설정합니다.
+OSPF is configured on all routers. Since we use Gigabit interfaces everywhere, traffic from R1 to 4.4.4.4 would normally be **load balanced** between R2 and R3. However, I changed the cost on R1's GigabitEthernet 0/3 interface so that all traffic goes **R1 → R2 → R4**. To do this, configure `ip ospf cost 1000` on R1's Gi0/3 interface.
 
-확인해 보겠습니다.
+Let's verify this:
 
 ![show ip ospf interface Gi0/2 and Gi0/3 cost](images/pbr/01-ospf-cost.png)
 
-Gi0/2는 Cost 1, Gi0/3는 Cost 1000으로 늘어난 것을 볼 수 있습니다. H1에서 traceroute를 해 보겠습니다.
+Gi0/2 has cost 1, and you can see the increased cost of 1000 on Gi0/3. Let's try a quick traceroute from H1:
 
 ![trace 4.4.4.4 from H1](images/pbr/02-h1-trace.png)
 
-두 번째 홉이 192.168.12.2(R2)입니다.
+The second hop is 192.168.12.2 (R2).
 
 ---
 
-## 2. 왜 PBR이 필요한가?
+## 2. Why do we need PBR?
 
-이제 R1과 R3 사이의 링크로 4.4.4.4에 가고 싶다고 해 보겠습니다. OSPF 메트릭을 바꿀 수도 있지만, 그러면 **모든 트래픽** 에 적용됩니다. 이 링크를 **특정 트래픽에만** 쓰고 싶다면 어떻게 할까요?
+Now let's say I want to use the link between R1 and R3 to reach 4.4.4.4. I could influence the OSPF metric, but that applies to **all traffic**. What if I want to use this link **for certain traffic only**?
 
-대부분의 트래픽은 R1/R2 링크로 보내고, 특정 트래픽만 R1/R3 링크로 보낼 수 있습니다. 이건 꽤 유용합니다. 예를 들어 R1/R3 링크가 VoIP 트래픽용으로 QoS를 제공하는 전용 링크라고 생각해 보세요.
+We could use the R1/R2 link for most of our traffic and the R1/R3 link only for certain traffic. This can be very useful. For example, imagine that the R1/R3 link is a dedicated link that offers QoS for VoIP traffic.
 
 ![Normal routing vs policy-based routing](images/pbr-paths.svg)
 
-이것이 바로 **PBR(Policy Based Routing)** 로 할 수 있는 일입니다. 어떻게 하는지 보여 드리겠습니다.
+This is something we can achieve with **PBR (Policy Based Routing)**. Let me show you how!
 
 ---
 
-## 3. 지나가는 트래픽에 PBR 적용하기
+## 3. Applying PBR to transit traffic
 
-지금은 모든 트래픽이 R2로 갑니다.
+Right now, all traffic is sent toward R2:
 
 ![show ip route | inc 4.4.4.4](images/pbr/03-route-4444.png)
 
-이제 H1에서 4.4.4.4로 가는 **ICMP 트래픽만** R1/R3 링크로 보내고 싶다고 해 보겠습니다. 방법은 다음과 같습니다.
+Now let's say we want **only ICMP traffic** from H1 to 4.4.4.4 to cross the R1/R3 link. Here's how to do this:
 
 ![ip access-list extended ICMP_H1](images/pbr/04-acl-icmp-h1.png)
 
-먼저 이 트래픽에 맞는 **액세스 리스트** 를 만듭니다. 다음으로 **route-map** 을 만듭니다.
+First, I create an **access-list** that matches the traffic. Next, we create a **route-map**:
 
 ![route-map PBR_H1 permit 10](images/pbr/05-route-map-pbr-h1.png)
 
-트래픽이 액세스 리스트와 일치하면 다음 홉을 **192.168.13.3(R3)** 으로 바꿉니다.
+Whenever traffic matches the access-list, we change the next hop to **192.168.13.3 (R3)**.
 
-마지막으로 이것을 활성화합니다. 트래픽이 들어오는 인터페이스(H1 쪽 Gi0/1)에 적용합니다.
+Last but not least, let's activate it on the interface where the traffic comes in (Gi0/1, facing H1):
 
 ![ip policy route-map PBR_H1 on g0/1](images/pbr/06-ip-policy.png)
 
 ---
 
-## 4. 동작 확인
+## 4. Verifying
 
-잘 되는지 보겠습니다. 동작을 보기 위해 R1에서 debug를 켭니다.
+Let's see if it works. To see it in action, I'll enable a debug on R1:
 
 ![debug ip policy](images/pbr/07-debug-ip-policy.png)
 
-이제 H1에서 ping을 보냅니다.
+Now let's send a ping from H1:
 
 ![FIB policy match, PBR Counted, FIB policy routed](images/pbr/08-debug-policy-routed.png)
 
-위에서 보듯이 `FIB policy match` → `PBR Counted` → `FIB policy routed` 순서로, 패킷이 **192.168.13.3으로 정책 라우팅** 되었습니다. route-map을 보고 확인할 수도 있습니다.
+Above, you can see `FIB policy match` → `PBR Counted` → `FIB policy routed`: the packet has been **policy routed toward 192.168.13.3**. We can also verify this by looking at the route-map:
 
 ![show route-map PBR_H1](images/pbr/09-show-route-map.png)
 
-`Policy routing matches: 7 packets, 686 bytes` 로 일치한 패킷 수를 알 수 있습니다.
+`Policy routing matches: 7 packets, 686 bytes` shows how many packets matched.
 
-액세스 리스트와 일치하지 않는 트래픽도 보내 보겠습니다. 예를 들어 telnet입니다.
+Let's try some traffic that doesn't match our access-list, telnet for example:
 
 ![telnet 4.4.4.4 from H1](images/pbr/10-telnet.png)
 
-H1은 접속은 되지만 정책 라우팅은 되지 않습니다.
+H1 can connect, but the traffic is not policy routed:
 
 ![FIB policy rejected(no match) - normal forwarding](images/pbr/11-debug-normal-forwarding.png)
 
-위에서 보듯이 이 telnet 트래픽은 `FIB policy rejected(no match) - normal forwarding`, 즉 **일반 경로** 로 라우팅됩니다.
+As you can see above, this telnet traffic gets `FIB policy rejected(no match) - normal forwarding`: it is routed using the **normal path**.
 
 ---
 
-## 5. 라우터가 만든 트래픽에 PBR 적용하기
+## 5. Applying PBR to traffic from the router
 
-하나 더 보여 드릴 것이 있습니다. PBR에서는 **라우터를 지나가는 트래픽** 과 **라우터가 직접 만든 트래픽** 이 다르게 처리됩니다.
+There is one more thing I'd like to show you. With policy-based routing, there is a difference between **traffic going through the router** and **traffic originating from the router**.
 
-위 예시는 라우터를 지나간 트래픽이었습니다. R1이 만든 트래픽을 정책 라우팅하려면 어떻게 할까요? 활성화할 때 **다른 명령어** 를 써야 합니다. 먼저 액세스 리스트와 route-map을 하나 더 만듭니다.
+The example above was for traffic that went through our router. What if we want to policy route traffic that originates from R1? We have to use **another command** to activate it. First, we create another access-list and route-map:
 
 ![ip access-list extended ICMP_R1](images/pbr/12-acl-icmp-r1.png)
 
 ![route-map PBR_R1 permit 10](images/pbr/13-route-map-pbr-r1.png)
 
-위 route-map은 R1에서 4.4.4.4로 가는 트래픽(출발지 192.168.12.1, 192.168.13.1의 ICMP)을 모두 R3로 보냅니다. 이것을 활성화하려면 다른 명령어가 필요합니다.
+The route-map above redirects all traffic from R1 to 4.4.4.4 (ICMP from 192.168.12.1 and 192.168.13.1) toward R3. To activate it, we need another command:
 
 ![ip local policy route-map PBR_R1](images/pbr/14-ip-local-policy.png)
 
-이번에는 **`ip local policy`** 명령어를 써야 합니다. 테스트해 보겠습니다.
+This time, we need the **`ip local policy`** command. Let's test it:
 
 ![ping 4.4.4.4 from R1: local policy routed to Gi0/3](images/pbr/15-r1-ping-local-policy.png)
 
-`s=192.168.12.1 (local)` 트래픽이 `policy match` 되고 GigabitEthernet0/3(192.168.13.3)으로 나갔습니다. R1의 트래픽이 정책 라우팅되었습니다.
+Traffic from `s=192.168.12.1 (local)` gets a `policy match` and goes out GigabitEthernet0/3 (192.168.13.3). Great, our traffic from R1 is policy routed.
 
 ---
 
-## 핵심 정리
+## Key points
 
-- **PBR** 은 액세스 리스트와 일치하는 트래픽에 대해 **전역 라우팅 테이블을 무시** 하고 다음 홉을 바꿉니다. 특정 애플리케이션의 트래픽만 다른 경로로 보낼 때 좋습니다.
-- 설정 순서: **ACL** 로 트래픽 지정 → **route-map** 에서 `match ip address` + `set ip next-hop` → 활성화.
-- **라우터를 지나가는 트래픽** 은 트래픽이 들어오는 인터페이스에서 **`ip policy route-map`** 으로 활성화합니다.
-- **라우터가 만든 트래픽** 은 전역 설정 **`ip local policy route-map`** 으로 활성화합니다.
-- 확인: `debug ip policy`(policy match / policy routed / rejected(no match) - normal forwarding), `show route-map`(Policy routing matches). 일치하지 않는 트래픽은 일반 라우팅을 따릅니다.
+- **PBR** lets you **overrule the global routing table** and change the next hop for traffic that matches an access-list. It's a great way to send traffic for certain applications along another path.
+- Configuration order: select the traffic with an **ACL** → `match ip address` + `set ip next-hop` in a **route-map** → activate it.
+- For **traffic going through the router**, activate it with **`ip policy route-map`** on the interface where the traffic comes in.
+- For **traffic originating from the router**, activate it with the global **`ip local policy route-map`** command.
+- Verify with `debug ip policy` (policy match / policy routed / rejected(no match) - normal forwarding) and `show route-map` (Policy routing matches). Traffic that doesn't match follows normal routing.
