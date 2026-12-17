@@ -1,64 +1,64 @@
 # Introduction to Administrative Distance (AD)
 
-**한국어** | [English](README/06-Introduction-to-Administrative-Distance-AD.en.md) | [日本語](README/06-Introduction-to-Administrative-Distance-AD.ja.md) | [简体中文](README/06-Introduction-to-Administrative-Distance-AD.zh-CN.md) | [Español](README/06-Introduction-to-Administrative-Distance-AD.es.md) | [Français](README/06-Introduction-to-Administrative-Distance-AD.fr.md)
+**English** | [한국어](README/06-Introduction-to-Administrative-Distance-AD.ko.md) | [日本語](README/06-Introduction-to-Administrative-Distance-AD.ja.md) | [简体中文](README/06-Introduction-to-Administrative-Distance-AD.zh-CN.md) | [Español](README/06-Introduction-to-Administrative-Distance-AD.es.md) | [Français](README/06-Introduction-to-Administrative-Distance-AD.fr.md)
 
-**관리 거리(Administrative Distance, AD)** 는 CCNA를 공부할 때 많은 분이 어려워하는 라우팅 개념입니다. 이번 글에서는 관리 거리가 무엇이고 어떻게 동작하는지 짧게 설명하겠습니다. 이전 글 [IPv6 Static Route](../05-IPv6-Static-Route/05-IPv6-Static-Route.md)에서 플로팅 정적 경로에 지정한 AD 값도 바로 이 관리 거리입니다.
+**Administrative distance (AD)** is a routing concept that many CCNA students find hard to grasp. In this short lesson I'll explain what administrative distance is and how it works. The AD value we gave the floating static route in the previous lesson, [IPv6 Static Route](../05-IPv6-Static-Route/05-IPv6-Static-Route.md), is exactly this administrative distance.
 
-## 관리 거리 한눈에 보기
+## Administrative distance at a glance
 
-| 항목 | 내용 |
+| Item | Details |
 | --- | --- |
-| 무엇인가 | 같은 목적지에 대해 여러 출처(라우팅 프로토콜, 정적 경로 등)가 경로를 알려 줄 때 어느 것을 믿을지 정하는 값 |
-| 비교 규칙 | **낮을수록 좋습니다.** 가장 낮은 AD의 경로가 라우팅 테이블에 들어갑니다 |
-| 대표 값 | 직접 연결 0, 정적 경로 1, EIGRP 90, OSPF 110, RIP 120 |
-| 확인 위치 | `show ip route` 의 대괄호 `[AD/메트릭]` 앞쪽 숫자 |
+| What it is | A value that decides which source to trust when several sources (routing protocols, static routes, …) offer a route to the same destination |
+| Comparison rule | **Lower is better.** The route with the lowest AD goes into the routing table |
+| Typical values | Directly connected 0, static route 1, EIGRP 90, OSPF 110, RIP 120 |
+| Where to see it | The first number in the brackets `[AD/metric]` of `show ip route` |
 
 ---
 
-## 1. 왜 관리 거리가 필요한가
+## 1. Why we need administrative distance
 
-예를 들어 보겠습니다. 네트워크에서 **OSPF와 EIGRP** 두 라우팅 프로토콜이 동시에 동작하고 있고, 두 프로토콜 모두 R1에 경로 정보를 알려 줍니다.
+Here's an example. A network runs two routing protocols at the same time, **OSPF and EIGRP**, and both give routing information to R1.
 
 ![Two routing protocols, one destination: which path?](images/ad-two-protocols.svg)
 
-- EIGRP는 위쪽 경로로 IP 패킷을 보내라고 알려 줍니다.
-- OSPF는 아래쪽 경로로 IP 패킷을 보내라고 알려 줍니다.
+- EIGRP tells R1 to send IP packets along the top path.
+- OSPF tells R1 to send IP packets along the bottom path.
 
-어느 라우팅 정보를 써야 할까요? 둘 다 쓸까요, OSPF를 쓸까요, EIGRP를 쓸까요?
+Which routing information should we use? Both? OSPF? EIGRP?
 
-두 라우팅 프로토콜이 **같은 목적지 네트워크** 에 대한 정보를 알려 주면 하나를 골라야 합니다. 왼쪽과 오른쪽으로 동시에 갈 수는 없기 때문입니다. 이때 보는 값이 **관리 거리(AD)** 입니다.
+When two routing protocols give us information about the **same destination network**, we have to choose one, because you can't go left and right at the same time. The value we look at is the **administrative distance (AD)**.
 
 ---
 
-## 2. 관리 거리 목록
+## 2. The administrative distance list
 
-대표적인 관리 거리 값은 다음과 같습니다.
+These are the typical administrative distance values:
 
-| 경로 출처 | 관리 거리 |
+| Route source | Administrative distance |
 | --- | --- |
-| Directly connected (직접 연결) | 0 |
-| Static route (정적 경로) | 1 |
+| Directly connected | 0 |
+| Static route | 1 |
 | EIGRP | 90 |
 | OSPF | 110 |
 | RIP | 120 |
 
-**관리 거리는 낮을수록 좋습니다.**
+**The lower the administrative distance, the better.**
 
-- **직접 연결된 경로** 는 AD가 **0** 입니다. 라우터에 직접 연결된 것보다 확실한 경로는 없으니 당연합니다.
-- **정적 경로** 는 AD가 **1** 로 매우 낮습니다. 관리자가 직접 설정한 경로이기 때문입니다. 그래서 정적 경로로 라우팅 프로토콜의 결정을 "덮어쓰기"도 합니다.
-- **EIGRP** 는 **90** 입니다. Cisco의 라우팅 프로토콜이니 이해가 됩니다. **OSPF** 는 **110**, **RIP** 는 **120** 입니다.
+- A **directly connected route** has an AD of **0**. That makes sense: nothing is more certain than a network connected to the router itself.
+- A **static route** has a very low AD of **1**, because it is something you configure by hand. That's why a static route is sometimes used to "overrule" a routing protocol's decision.
+- **EIGRP** has **90**, which makes sense for Cisco's own routing protocol. **OSPF** has **110** and **RIP** has **120**.
 
-위 예에서는 EIGRP의 AD 90이 OSPF의 AD 110보다 낮으므로(더 좋으므로) **EIGRP가 알려 준 정보** 가 라우팅 테이블에 들어갑니다.
+In the example above, EIGRP's AD of 90 is lower (better) than OSPF's 110, so **the information from EIGRP** goes into the routing table.
 
 ---
 
-## 3. 실제 라우터에서 확인하기
+## 3. Checking it on a real router
 
-실제 라우터에서 살펴보겠습니다. 토폴로지는 다음과 같습니다.
+Let's look at a real router. This is the topology:
 
 ![Administrative distance lab topology](images/ad-topology.svg)
 
-R1은 R2, R3와 모두 연결되어 있습니다. R1의 라우팅 테이블은 다음과 같습니다.
+R1 is connected to both R2 and R3. Here's R1's routing table:
 
 ```
 R1#sh ip route
@@ -81,18 +81,18 @@ S        3.3.3.0 [1/0] via 192.168.13.3
       192.168.12.0/24 is variably subnetted, 2 subnets, 2 masks
 ```
 
-R1은 **2.2.2.0/24** 를 **RIP** 로 배웠습니다. 대괄호 안에는 `[120/1]` 이 있습니다. **120은 관리 거리**, **1은 메트릭** 입니다. RIP의 메트릭은 홉 수입니다.
+R1 learned **2.2.2.0/24** through **RIP**. Between the brackets we find `[120/1]`: **120 is the administrative distance** and **1 is the metric**. For RIP, the metric is the hop count.
 
-R1에는 R3로 가는 **3.3.3.0/24** 정적 경로도 있습니다. 대괄호 안에는 `[1/0]` 이 있습니다. **1은 관리 거리** 이고, 정적 경로에는 메트릭이 없으므로 **0** 입니다.
+R1 also has a static route for **3.3.3.0/24** towards R3. Between the brackets we find `[1/0]`: **1 is the administrative distance**, and since a static route has no metric, the metric is **0**.
 
 ![Reading the brackets in show ip route](images/ad-brackets.svg)
 
 ---
 
-## 핵심 정리
+## Key points
 
-- 같은 목적지를 여러 출처가 알려 주면, 라우터는 **관리 거리(AD)가 가장 낮은** 경로를 라우팅 테이블에 넣습니다.
-- 대표 값: **직접 연결 0, 정적 경로 1, EIGRP 90, OSPF 110, RIP 120**.
-- 정적 경로는 AD가 1이라 라우팅 프로토콜이 배운 경로보다 우선합니다. 그래서 라우팅 프로토콜의 결정을 덮어쓸 때 씁니다.
-- OSPF와 EIGRP가 같은 목적지를 알려 주면, AD가 낮은 **EIGRP(90)** 경로가 선택됩니다.
-- `show ip route` 의 `[120/1]` 처럼 대괄호 안 앞의 숫자가 **AD**, 뒤의 숫자가 **메트릭** 입니다. 정적 경로는 `[1/0]` 입니다.
+- When several sources offer the same destination, the router puts the route with the **lowest administrative distance (AD)** into the routing table.
+- Typical values: **directly connected 0, static route 1, EIGRP 90, OSPF 110, RIP 120**.
+- With an AD of 1, a static route wins over routes learned by routing protocols, which is why it can overrule a routing protocol's decision.
+- When OSPF and EIGRP both offer the same destination, the route from **EIGRP (90)**, with the lower AD, is chosen.
+- In `show ip route`, as in `[120/1]`, the first number in the brackets is the **AD** and the second is the **metric**. A static route shows `[1/0]`.
