@@ -1,6 +1,6 @@
 # Spanning-Tree BPDU Filter
 
-[한국어](../04-BPDU-Filter.md) | [English](04-BPDU-Filter.en.md) | [日本語](04-BPDU-Filter.ja.md) | [简体中文](04-BPDU-Filter.zh-CN.md) | [Español](04-BPDU-Filter.es.md) | **Français**
+[English](../04-BPDU-Filter.md) | [한국어](04-BPDU-Filter.ko.md) | [日本語](04-BPDU-Filter.ja.md) | [简体中文](04-BPDU-Filter.zh-CN.md) | [Español](04-BPDU-Filter.es.md) | **Français**
 
 Le **BPDU Filter** fonctionne un peu comme [BPDU Guard](../../03-BPDU-Guard/README/03-BPDU-Guard.fr.md) : il permet de bloquer les BPDU malveillantes. La différence est que BPDU Guard met en **err-disable** l'interface qui reçoit la BPDU, alors que BPDU Filter se contente de la **filtrer**. Dans cette leçon, nous examinons en détail le fonctionnement de BPDU Filter.
 
