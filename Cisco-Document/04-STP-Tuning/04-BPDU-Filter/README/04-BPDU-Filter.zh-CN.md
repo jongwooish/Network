@@ -1,6 +1,6 @@
 # Spanning-Tree BPDU Filter
 
-[한국어](../04-BPDU-Filter.md) | [English](04-BPDU-Filter.en.md) | [日本語](04-BPDU-Filter.ja.md) | **简体中文** | [Español](04-BPDU-Filter.es.md) | [Français](04-BPDU-Filter.fr.md)
+[English](../04-BPDU-Filter.md) | [한국어](04-BPDU-Filter.ko.md) | [日本語](04-BPDU-Filter.ja.md) | **简体中文** | [Español](04-BPDU-Filter.es.md) | [Français](04-BPDU-Filter.fr.md)
 
 **BPDU Filter** 与 [BPDU Guard](../../03-BPDU-Guard/README/03-BPDU-Guard.zh-CN.md) 类似，也可以用来阻挡恶意 BPDU。区别在于 BPDU Guard 会把收到 BPDU 的接口置为 **err-disable**，而 BPDU Filter 只是把 BPDU **过滤（filter）** 掉。本文详细介绍 BPDU Filter 的工作方式。
 
