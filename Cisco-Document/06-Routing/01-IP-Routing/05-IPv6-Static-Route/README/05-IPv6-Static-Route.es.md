@@ -1,6 +1,6 @@
 # IPv6 Static Route
 
-[한국어](../05-IPv6-Static-Route.md) | [English](05-IPv6-Static-Route.en.md) | [日本語](05-IPv6-Static-Route.ja.md) | [简体中文](05-IPv6-Static-Route.zh-CN.md) | **Español** | [Français](05-IPv6-Static-Route.fr.md)
+[English](../05-IPv6-Static-Route.md) | [한국어](05-IPv6-Static-Route.ko.md) | [日本語](05-IPv6-Static-Route.ja.md) | [简体中文](05-IPv6-Static-Route.zh-CN.md) | **Español** | [Français](05-IPv6-Static-Route.fr.md)
 
 Si sabes configurar una ruta estática IPv4, las **rutas estáticas IPv6** no te resultarán difíciles. Los comandos y la sintaxis son casi iguales; solo cambian unos pocos detalles. En esta lección configuraremos todos los tipos de ruta estática IPv6. Para enviar solo cierto tráfico a otro siguiente salto, consulta la lección anterior, [Policy Based Routing (PBR)](../../04-Policy-Based-Routing-PBR/README/04-Policy-Based-Routing-PBR.es.md).
 
