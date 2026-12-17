@@ -1,6 +1,6 @@
 # Introduction to EtherChannel
 
-[한국어](../01-Introduction-to-EtherChannel.md) | [English](01-Introduction-to-EtherChannel.en.md) | **日本語** | [简体中文](01-Introduction-to-EtherChannel.zh-CN.md) | [Español](01-Introduction-to-EtherChannel.es.md) | [Français](01-Introduction-to-EtherChannel.fr.md)
+[English](../01-Introduction-to-EtherChannel.md) | [한국어](01-Introduction-to-EtherChannel.ko.md) | **日本語** | [简体中文](01-Introduction-to-EtherChannel.zh-CN.md) | [Español](01-Introduction-to-EtherChannel.es.md) | [Français](01-Introduction-to-EtherChannel.fr.md)
 
 この記事では、**リンクアグリゲーション（link aggregation）** とも呼ばれる **EtherChannel** を見ていきます。EtherChannel は **複数の物理リンクを 1 本の論理リンクに束ねる** 技術です。どのように動作し、どんな利点があるのかを、小さなネットワークの例から始めます。
 
