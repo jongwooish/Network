@@ -1,244 +1,244 @@
 # Multiple Spanning-Tree (MST)
 
-**한국어** | [English](README/01-Multiple-Spanning-Tree.en.md) | [日本語](README/01-Multiple-Spanning-Tree.ja.md) | [简体中文](README/01-Multiple-Spanning-Tree.zh-CN.md) | [Español](README/01-Multiple-Spanning-Tree.es.md) | [Français](README/01-Multiple-Spanning-Tree.fr.md)
+**English** | [한국어](README/01-Multiple-Spanning-Tree.ko.md) | [日本語](README/01-Multiple-Spanning-Tree.ja.md) | [简体中文](README/01-Multiple-Spanning-Tree.zh-CN.md) | [Español](README/01-Multiple-Spanning-Tree.es.md) | [Français](README/01-Multiple-Spanning-Tree.fr.md)
 
-Cisco Catalyst 스위치는 기본으로 **PVST+** 또는 **Rapid PVST+**(Per VLAN Spanning Tree)로 동작합니다. 즉 **VLAN 하나마다 spanning-tree 인스턴스가 하나씩** 만들어집니다. VLAN이 20개면 spanning-tree도 20개가 돕니다. 이 문서에서는 여러 VLAN을 하나의 인스턴스로 묶는 **MST(Multiple Spanning Tree)** 의 개념을 정리하고, 실습으로 설정과 동작을 확인합니다.
+By default, Cisco Catalyst switches run **PVST+** or **Rapid PVST+** (Per VLAN Spanning Tree). That means **each VLAN gets its own spanning-tree instance**. With 20 VLANs, 20 spanning trees are running. This page explains **MST (Multiple Spanning Tree)**, which groups many VLANs into one instance, and then checks its configuration and behavior in a lab.
 
-## 이번 실습에서 쓰는 명령어
+## Commands used in this lab
 
-| 명령어 | 용도 |
+| Command | Purpose |
 | --- | --- |
-| `spanning-tree mode mst` | MST 켜기 |
-| `spanning-tree mst configuration` | MST 설정 모드로 들어가기 |
-| `name` / `revision` / `instance N vlan …` | region 이름, revision 번호, 인스턴스-VLAN 매핑 |
-| `spanning-tree mst N priority P` | 인스턴스 N의 bridge priority 설정 |
-| `show spanning-tree mst configuration` | region 설정과 매핑 확인 |
-| `show spanning-tree mst [N]` | 인스턴스별 root bridge와 포트 역할 확인 |
+| `spanning-tree mode mst` | Turn on MST |
+| `spanning-tree mst configuration` | Enter MST configuration mode |
+| `name` / `revision` / `instance N vlan …` | Region name, revision number, instance-to-VLAN mapping |
+| `spanning-tree mst N priority P` | Set the bridge priority for instance N |
+| `show spanning-tree mst configuration` | Check the region settings and mapping |
+| `show spanning-tree mst [N]` | Check the root bridge and port roles per instance |
 
 ---
 
-## 1. PVST+의 문제: VLAN마다 계산한다
+## 1. The problem with PVST+: one calculation per VLAN
 
-VLAN마다 spanning-tree를 따로 계산하는 것이 문제일까요? 늘 그렇듯 **상황에 따라 다릅니다.** 예를 들어 보겠습니다.
+Is calculating a spanning tree per VLAN a problem? As always, **it depends.** Let's look at an example.
 
 ![201 VLANs, two root bridges (PVST+)](images/mst-topology.svg)
 
-스위치 세 대에 VLAN이 많습니다. VLAN 100~300, 모두 **201개**입니다. PVST나 Rapid PVST를 쓰면 VLAN마다 한 번씩, **201번의 계산**을 합니다. CPU와 메모리를 많이 씁니다.
+We have three switches and a lot of VLANs: VLAN 100–300, **201 in total**. With PVST or Rapid PVST, there is one calculation per VLAN — **201 calculations**. That takes a lot of CPU power and memory.
 
-SW2가 VLAN 100~200의 root bridge이고, SW3가 VLAN 201~300의 root bridge라면 토폴로지는 이렇게 됩니다.
+If SW2 is the root bridge for VLAN 100–200 and SW3 for VLAN 201–300, the topologies look like this:
 
 ![Two outcomes, but 200 spanning-tree instances](images/mst-pvst-outcomes.svg)
 
-- **VLAN 100~200**: SW2가 root bridge입니다. SW1의 Gi0/1이나 SW3의 Gi0/0 중 하나가 차단됩니다. 계산은 100번 하지만 결과는 모두 **똑같습니다.**
-- **VLAN 201~300**: SW3가 root bridge입니다. SW1이나 SW2의 Gi0/0 중 하나가 차단됩니다.
+- **VLAN 100–200**: SW2 is the root bridge. Either Gi0/1 on SW1 or Gi0/0 on SW3 is blocked. There are 100 calculations, but the results are all **the same**.
+- **VLAN 201–300**: SW3 is the root bridge. Gi0/0 on SW1 or SW2 is blocked.
 
-결과는 **두 가지뿐**인데, spanning-tree 인스턴스는 200개가 넘게 돌고 있습니다. CPU와 메모리 낭비입니다.
+There are **only two outcomes**, yet more than 200 spanning-tree instances are running. That's a waste of CPU cycles and memory.
 
 ---
 
-## 2. MST의 개념: 인스턴스와 region
+## 2. MST concepts: instances and regions
 
-**MST** 는 이 문제를 해결합니다. VLAN마다 spanning-tree를 계산하는 대신 **인스턴스(instance)** 를 만들고, VLAN을 인스턴스에 **매핑**합니다. 위 네트워크라면 이렇게 할 수 있습니다.
+**MST** solves this. Instead of calculating a spanning tree for each VLAN, we create **instances** and **map** VLANs to them. For the network above we could do this:
 
-- Instance 1: VLAN 100~200
-- Instance 2: VLAN 201~300
+- Instance 1: VLAN 100–200
+- Instance 2: VLAN 201–300
 
-이렇게 하면 모든 VLAN에 대해 **계산은 두 번(인스턴스 2개)** 만 하면 됩니다.
+Now only **two calculations (two instances)** are needed for all these VLANs.
 
-### MST region
+### MST regions
 
-MST는 **region** 개념으로 동작합니다. MST를 쓰는 스위치는 이웃 스위치도 MST로 동작하는지 알아내야 합니다.
+MST works with the concept of **regions**. Switches running MST need to find out whether their neighbors are running MST too.
 
 ![MST regions](images/mst-regions.svg)
 
-다음 속성이 **모두 같으면** 같은 region에 속합니다. region은 하나일 수도, 여러 개일 수도 있습니다.
+Switches end up in the same region when **all** of these attributes match. You can have one region or several.
 
-| 속성 | 설명 |
+| Attribute | Description |
 | --- | --- |
-| MST configuration name | region을 구분하는 이름입니다. 마음대로 정하면 됩니다. |
-| MST configuration revision number | 역시 마음대로 정하는 숫자입니다. 설정을 바꿀 때마다 올려 쓰는 용도이고, region 안의 모든 스위치에서 같기만 하면 됩니다. |
-| MST instance to VLAN mapping table | 어떤 VLAN을 어떤 인스턴스에 넣을지 정하는 표입니다. 직접 설정해야 합니다. |
+| MST configuration name | A name that identifies the region. You can make it up. |
+| MST configuration revision number | Also a number you make up. The idea is to change it whenever you change the configuration; it just has to be the same on every switch in the region. |
+| MST instance to VLAN mapping table | The table that decides which VLAN goes into which instance. You configure it yourself. |
 
-속성이 다르면 그 스위치는 **region의 경계(boundary)** 에 있는 것으로 봅니다. 경계에서는 다른 MST region과 연결될 수도 있고, 다른 버전의 spanning-tree를 쓰는 스위치와 통신할 수도 있습니다.
+If the attributes differ, the switch is seen as being at the **region boundary**. At the boundary it can connect to another MST region or talk to a switch running another version of spanning tree.
 
 ### IST (Internal Spanning Tree)
 
-region 안에서는 루프 없는 토폴로지를 만드는 **spanning-tree 인스턴스 하나**가 항상 있습니다. MST를 설정하면 region 안의 토폴로지를 계산하는 기본 인스턴스가 하나 생기는데, 이것을 **IST(Internal Spanning Tree)** 라고 부릅니다. Cisco는 기본으로 **instance 0** 을 IST로 쓰고, IST는 **rapid spanning-tree** 로 동작합니다.
+Inside a region there is always **one spanning-tree instance** that builds a loop-free topology. When you configure MST, there is always a default instance that calculates the topology inside the region; it is called the **IST (Internal Spanning Tree)**. By default Cisco uses **instance 0** for the IST, and the IST runs **rapid spanning tree**.
 
 ![MST region: instance 0 (IST)](images/mst-region-ist.svg)
 
-여기에 instance 1(VLAN 100~200)과 instance 2(VLAN 201~300)를 만들 수 있습니다. 인스턴스마다 어느 스위치가 root bridge가 되느냐에 따라 **차단되는 포트가 달라집니다.**
+On top of that we can create instance 1 (VLAN 100–200) and instance 2 (VLAN 201–300). Depending on which switch becomes the root bridge for each instance, **a different port is blocked**.
 
 ![Each instance can block a different port](images/mst-region-instances.svg)
 
-region 밖의 스위치는 region 안이 어떻게 생겼는지 모릅니다. 바깥 스위치에게 MST region은 **큰 스위치 한 대**, 즉 '블랙박스'처럼 보입니다.
+A switch outside the region doesn't see what the region looks like inside. To the outside switch, the MST region looks like **one big switch** — a "black box".
 
 ![Outside the region: one big switch](images/mst-black-box.svg)
 
-> MST와 PVST+가 함께 동작하는 자세한 방식은 [02. MST and PVST+ Interoperability](../02-MST-and-PVST-Interoperability/02-MST-and-PVST-Interoperability.md) 에서 정리합니다.
+> How MST and PVST+ work together in detail is covered in [02. MST and PVST+ Interoperability](../02-MST-and-PVST-Interoperability/02-MST-and-PVST-Interoperability.md).
 
 ---
 
-## 3. MST 설정
+## 3. MST configuration
 
-다음 토폴로지로 실습합니다.
+We'll use this topology for the lab.
 
 ![Lab topology: one MST region](images/mst-lab-topology.svg)
 
-region 하나를 다음 속성으로 만듭니다.
+We create one region with these attributes:
 
 - MST configuration name: **NETWORKLESSONS**
-- MST configuration revision number: **1** (임의로 정한 숫자)
-- 인스턴스-VLAN 매핑: **Instance 1** = VLAN 10, 20, 30 / **Instance 2** = VLAN 40, 50, 60
+- MST configuration revision number: **1** (just a number I made up)
+- Instance-to-VLAN mapping: **Instance 1** = VLAN 10, 20, 30 / **Instance 2** = VLAN 40, 50, 60
 
-먼저 세 스위치 모두 MST를 켭니다.
+First, enable MST on all three switches.
 
 ![spanning-tree mode mst](images/mst/01-mode-mst.png)
 
-기본 MST 인스턴스를 확인합니다.
+Let's look at the default MST instance.
 
 ![Default MST configuration](images/mst/02-default-configuration.png)
 
-`show spanning-tree mst configuration` 으로 MST 인스턴스를 볼 수 있습니다. 아직 인스턴스를 만들지 않아서 **instance 0** 만 있고, 모든 VLAN(1-4094)이 instance 0에 매핑되어 있습니다.
+`show spanning-tree mst configuration` shows the MST instances. We haven't created any yet, so only **instance 0** exists, and every VLAN (1-4094) is mapped to instance 0.
 
 ![show spanning-tree mst](images/mst/03-default-mst.png)
 
-`show spanning-tree mst` 로도 VLAN 매핑과 root bridge 정보를 볼 수 있습니다. 인스턴스를 더 만들기 전에 준비 작업을 합니다. 스위치 사이의 링크를 trunk로 설정합니다.
+`show spanning-tree mst` also shows the VLAN mapping and the root bridge. Before adding instances we do the chores: configure the links between the switches as trunks.
 
 ![Trunks on SW1, SW2, SW3](images/mst/04-trunks.png)
 
-VLAN 10~60을 만듭니다.
+Create VLANs 10–60.
 
 ![VLANs on SW1, SW2, SW3](images/mst/05-vlans.png)
 
-이제 MST와 인스턴스를 설정합니다.
+Now configure MST and the instances.
 
 ![MST configuration on SW1, SW2, SW3](images/mst/06-mst-configuration.png)
 
-`spanning-tree mst configuration` 으로 MST 설정 모드에 들어가서, `name` 으로 이름을 정하고 `revision` 번호를 지정한 뒤 `instance` 명령으로 VLAN을 인스턴스에 매핑합니다. 결과를 확인합니다.
+`spanning-tree mst configuration` enters MST configuration mode; `name` sets the name, `revision` sets the revision number, and the `instance` command maps VLANs to instances. Let's verify.
 
 ![Verify the MST configuration](images/mst/07-verify-configuration.png)
 
-이제 인스턴스가 3개(0, 1, 2)입니다. VLAN 10, 20, 30은 instance 1, VLAN 40, 50, 60은 instance 2에 매핑되었고, **나머지 VLAN은 모두 instance 0** 에 남아 있습니다.
+There are now three instances (0, 1, 2). VLANs 10, 20, 30 are mapped to instance 1 and VLANs 40, 50, 60 to instance 2; **all other VLANs stay in instance 0**.
 
 ---
 
-## 4. 인스턴스별 root bridge 바꾸기
+## 4. Changing the root bridge per instance
 
-### Instance 0 (IST): SW1을 root bridge로
+### Instance 0 (IST): SW1 as root bridge
 
-SW1이 region 안의 root bridge가 되도록 **IST(instance 0)** 의 priority를 바꿉니다.
+To make SW1 the root bridge inside the region, change the priority for the **IST (instance 0)**.
 
 ![spanning-tree mst 0 priority 4096](images/mst/08-ist-priority.png)
 
-확인합니다.
+Let's verify.
 
 ![SW1 is the root for the CIST](images/mst/09-ist-root.png)
 
-SW1이 IST의 root bridge입니다. 출력에는 **CIST**(Common and Internal Spanning Tree)라고 나옵니다. 인터페이스를 봅니다.
+SW1 is the root bridge for the IST. The output says **CIST** (Common and Internal Spanning Tree). Let's look at the interfaces.
 
 ![Instance 0 interfaces on SW1, SW2, SW3](images/mst/10-ist-interfaces.png)
 
-모든 인터페이스의 상태를 알았으니 IST를 그림으로 그려 보겠습니다.
+Now that we know the state of every interface, let's draw the IST.
 
 ![Instance 0 (IST): SW1 is the root bridge](images/mst-ist.svg)
 
-### Instance 1: SW2를 root bridge로
+### Instance 1: SW2 as root bridge
 
-이번에는 instance 1에서 **SW2** 가 root bridge가 되도록 SW2의 priority를 바꿉니다.
+Next, change the priority on SW2 so that **SW2** becomes the root bridge for instance 1.
 
 ![spanning-tree mst 1 priority 4096 on SW2](images/mst/11-mst1-priority.png)
 
-SW2가 instance 1의 root bridge가 된 것을 확인합니다.
+This confirms that SW2 is the root bridge for instance 1.
 
 ![SW2 is the root for MST1](images/mst/12-mst1-root.png)
 
-인터페이스를 봅니다.
+Let's look at the interfaces.
 
 ![Instance 1 interfaces on SW1, SW2, SW3](images/mst/13-mst1-interfaces.png)
 
-instance 1의 포트 역할을 그림으로 그리면 다음과 같습니다. **instance 0과 토폴로지가 다릅니다.**
+Here are the port roles for instance 1. **The topology differs from instance 0.**
 
 ![Instance 1: SW2 is the root bridge](images/mst-instance1.svg)
 
-### Instance 2: SW3를 root bridge로
+### Instance 2: SW3 as root bridge
 
-마지막으로 instance 2에서 **SW3** 가 root bridge가 되도록 바꿉니다.
+Finally, make **SW3** the root bridge for instance 2.
 
 ![spanning-tree mst 2 priority 4096 on SW3](images/mst/14-mst2-priority.png)
 
-SW3가 instance 2의 root bridge가 되었습니다.
+SW3 is now the root bridge for instance 2.
 
 ![SW3 is the root for MST2](images/mst/15-mst2-root.png)
 
-인터페이스를 봅니다.
+Let's look at the interfaces.
 
 ![Instance 2 interfaces on SW1, SW2, SW3](images/mst/16-mst2-interfaces.png)
 
-instance 2의 토폴로지입니다.
+Here is the topology for instance 2.
 
 ![Instance 2: SW3 is the root bridge](images/mst-instance2.svg)
 
-instance 1과 2를 나란히 놓고 비교해 보겠습니다.
+Let's put instances 1 and 2 side by side.
 
 ![Instance 1 and instance 2 side by side](images/mst-instance-compare.svg)
 
-인스턴스마다 root bridge를 다르게 정하면 **토폴로지가 달라집니다.**
+By choosing a different root bridge per instance, we end up with **different topologies**:
 
-- **Instance 1**: SW3의 Gi0/0이 VLAN 10, 20, 30에 대해 차단됩니다.
-- **Instance 2**: SW1의 Gi0/0이 VLAN 40, 50, 60에 대해 차단됩니다.
+- **Instance 1**: Gi0/0 on SW3 is blocked for VLAN 10, 20 and 30.
+- **Instance 2**: Gi0/0 on SW1 is blocked for VLAN 40, 50 and 60.
 
 ---
 
-## 5. PVST 스위치를 추가하면?
+## 5. What if we add a PVST switch?
 
-PVST로 동작하는 스위치 SW4를 토폴로지에 추가하면 어떻게 될까요?
+What happens when we add SW4, which runs PVST, to the topology?
 
 ![Adding SW4 running PVST](images/mst-sw4-topology.svg)
 
-SW2와 SW3의 Gi0/2를 trunk로 설정합니다.
+Configure Gi0/2 on SW2 and SW3 as trunks.
 
 ![Trunks on SW2 and SW3](images/mst/17-sw2-sw3-trunks.png)
 
-SW4의 Gi0/0과 Gi0/1도 trunk로 설정합니다.
+Configure Gi0/0 and Gi0/1 on SW4 as trunks too.
 
 ![Trunks on SW4](images/mst/18-sw4-trunks.png)
 
-Cisco 스위치의 기본 spanning-tree 모드는 **PVST** 라서 따로 바꿀 필요가 없습니다.
+**PVST** is the default spanning-tree mode on Cisco switches, so we don't have to change it.
 
 ![SW4 runs PVST](images/mst/19-sw4-pvst.png)
 
-SW4에 VLAN 10~60을 추가합니다.
+Add VLANs 10–60 on SW4.
 
 ![VLANs on SW4](images/mst/20-sw4-vlans.png)
 
-SW2, SW3와 trunk가 연결되었고 SW4가 모든 VLAN을 알고 있습니다. 이제 SW4가 보는 토폴로지를 확인합니다. 먼저 **VLAN 1** (instance 0에 매핑)입니다.
+The trunks to SW2 and SW3 are up and SW4 knows all the VLANs. Let's see what SW4 thinks of the topology, starting with **VLAN 1** (mapped to instance 0).
 
 ![show spanning-tree vlan 1 on SW4](images/mst/21-sw4-vlan1.png)
 
-SW4는 **SW1**(503e.ac00.0200)을 root bridge로 봅니다. Gi0/0이 Forwarding(Root), Gi0/1이 Blocking(Alternate)입니다.
+SW4 sees **SW1** (503e.ac00.0200) as the root bridge. Gi0/0 is forwarding (root) and Gi0/1 is blocking (alternate).
 
-다음은 instance 1에 매핑된 **VLAN 10** 입니다.
+Next is **VLAN 10**, mapped to instance 1.
 
 ![show spanning-tree vlan 10 on SW4](images/mst/22-sw4-vlan10.png)
 
-instance 1의 root bridge는 SW2로 설정했지만, SW4는 VLAN 10에서도 **SW1** 을 root bridge로 봅니다. 정상입니다. MST는 region 밖으로 **IST의 BPDU만** 내보내기 때문에, SW4는 instance 1이나 instance 2의 정보를 볼 수 없습니다.
+We made SW2 the root bridge for instance 1, yet SW4 still sees **SW1** as the root bridge for VLAN 10. This is perfectly normal: MST only advertises **the IST's BPDUs** outside the region, so SW4 never sees anything about instance 1 or instance 2.
 
-> 원문(NetworkLessons)은 VLAN 10에서 SW4가 SW2를 root로 본다고 적었지만, 실습 출력의 Root ID 주소는 SW1(503e.ac00.0200)입니다. 이 문서는 실습 출력을 기준으로 적었습니다.
+> The original (NetworkLessons) text says SW4 sees SW2 as the root for VLAN 10, but the Root ID address in the lab output is SW1 (503e.ac00.0200). This page follows the lab output.
 
-instance 2에 매핑된 **VLAN 40** 도 확인합니다.
+Let's also check **VLAN 40**, mapped to instance 2.
 
 ![show spanning-tree vlan 40 on SW4](images/mst/23-sw4-vlan40.png)
 
-VLAN 40도 instance 2(root bridge SW3)에 속하지만, SW4는 역시 **SW1** 을 root bridge로 봅니다. SW4는 **모든 VLAN에 대해 같은 BPDU** 를 받습니다.
+VLAN 40 belongs to instance 2 (root bridge SW3), but SW4 again sees **SW1** as the root bridge. SW4 receives **the same BPDU for every VLAN**.
 
 ---
 
-## 핵심 정리
+## Summary
 
-- **PVST+ / Rapid PVST+** 는 VLAN마다 spanning-tree를 하나씩 계산합니다. VLAN이 많으면 결과가 같아도 CPU와 메모리를 낭비합니다.
-- **MST** 는 VLAN을 **인스턴스**에 매핑해서, 인스턴스 수만큼만 계산합니다.
-- **name, revision 번호, 인스턴스-VLAN 매핑** 이 모두 같은 스위치끼리 같은 **region** 이 됩니다. 하나라도 다르면 region 경계입니다.
-- region 안에는 항상 **IST(instance 0)** 가 있고, rapid spanning-tree로 동작합니다. 출력에는 **CIST** 로 표시됩니다.
-- `spanning-tree mst N priority P` 로 인스턴스마다 root bridge를 다르게 정하면 인스턴스마다 다른 포트가 차단되어 **부하 분산**이 됩니다.
-- region 밖에서는 region 전체가 **스위치 한 대**처럼 보이고, 바깥으로는 **IST의 BPDU만** 나갑니다. 그래서 PVST 스위치는 모든 VLAN에서 IST의 root bridge를 봅니다.
+- **PVST+ / Rapid PVST+** calculate one spanning tree per VLAN. With many VLANs this wastes CPU and memory even when the results are identical.
+- **MST** maps VLANs to **instances** and only calculates as many trees as there are instances.
+- Switches with the same **name, revision number and instance-to-VLAN mapping** form one **region**; if any of them differs, it's a region boundary.
+- Every region always has the **IST (instance 0)**, which runs rapid spanning tree and shows up as **CIST** in the output.
+- With `spanning-tree mst N priority P` you can pick a different root bridge per instance, so each instance blocks a different port — **load balancing**.
+- From outside, the whole region looks like **one switch**, and **only IST BPDUs** leave the region. That's why a PVST switch sees the IST root bridge for every VLAN.
