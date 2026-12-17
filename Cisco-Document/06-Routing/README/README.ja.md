@@ -1,9 +1,11 @@
 # Routing
 
-[한국어](../README.md) | [English](README.en.md) | **日本語** | [简体中文](README.zh-CN.md) | [Español](README.es.md) | [Français](README.fr.md)
+[English](../README.md) | [한국어](README.ko.md) | **日本語** | [简体中文](README.zh-CN.md) | [Español](README.es.md) | [Français](README.fr.md)
 
-Cisco のルーティング関連の資料をトピックごとにまとめたフォルダです。
+このフォルダの技術資料と公開状況です。
 
-| 番号 | トピック | 内容 |
-| --- | --- | --- |
-| 01 | [IP Routing](../01-IP-Routing/README/README.ja.md) | ルータとルーティング、スタティックルート、PBR、AD、Prefix-List、Route-Map、BFD |
+## 技術資料の状況
+
+| 番号 | トピック | 資料数 | 状態 |
+| --- | --- | --- | --- |
+| 01 | [IP Routing](../01-IP-Routing/README/README.ja.md) | 11 件 | 8 / 11 公開 |
