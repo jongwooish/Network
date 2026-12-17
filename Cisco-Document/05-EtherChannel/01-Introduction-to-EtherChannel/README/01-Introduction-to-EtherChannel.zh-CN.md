@@ -1,6 +1,6 @@
 # Introduction to EtherChannel
 
-[한국어](../01-Introduction-to-EtherChannel.md) | [English](01-Introduction-to-EtherChannel.en.md) | [日本語](01-Introduction-to-EtherChannel.ja.md) | **简体中文** | [Español](01-Introduction-to-EtherChannel.es.md) | [Français](01-Introduction-to-EtherChannel.fr.md)
+[English](../01-Introduction-to-EtherChannel.md) | [한국어](01-Introduction-to-EtherChannel.ko.md) | [日本語](01-Introduction-to-EtherChannel.ja.md) | **简体中文** | [Español](01-Introduction-to-EtherChannel.es.md) | [Français](01-Introduction-to-EtherChannel.fr.md)
 
 本文介绍 **EtherChannel**，它也称为 **链路聚合（link aggregation）**。EtherChannel 是一种 **把多条物理链路捆绑成一条逻辑链路** 的技术。我们从一个小型网络的例子开始，看看它如何工作、有哪些优点。
 
