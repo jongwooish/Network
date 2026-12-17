@@ -1,6 +1,6 @@
 # VTP Version 3
 
-[한국어](../07-VTP-Version-3.md) | [English](07-VTP-Version-3.en.md) | [日本語](07-VTP-Version-3.ja.md) | **简体中文** | [Español](07-VTP-Version-3.es.md) | [Français](07-VTP-Version-3.fr.md)
+[English](../07-VTP-Version-3.md) | [한국어](07-VTP-Version-3.ko.md) | [日本語](07-VTP-Version-3.ja.md) | **简体中文** | [Español](07-VTP-Version-3.es.md) | [Français](07-VTP-Version-3.fr.md)
 
 VTP 版本 3 的目标仍然是同步 VLAN，但它修正了版本 1、2 的缺点，并增加了很多功能。早期的 Catalyst IOS 不支持它，从较新的 IOS 开始才能使用。
 
