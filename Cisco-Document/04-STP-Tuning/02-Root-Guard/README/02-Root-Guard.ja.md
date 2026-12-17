@@ -1,6 +1,6 @@
 # Spanning-Tree Root Guard
 
-[한국어](../02-Root-Guard.md) | [English](02-Root-Guard.en.md) | **日本語** | [简体中文](02-Root-Guard.zh-CN.md) | [Español](02-Root-Guard.es.md) | [Français](02-Root-Guard.fr.md)
+[English](../02-Root-Guard.md) | [한국어](02-Root-Guard.ko.md) | **日本語** | [简体中文](02-Root-Guard.zh-CN.md) | [Español](02-Root-Guard.es.md) | [Français](02-Root-Guard.fr.md)
 
 **Root Guard** は、特定のスイッチを root bridge として受け入れないようにする機能です。BPDU は通常どおり送受信・処理しますが、あるスイッチが突然**よりよい（superior）bridge ID** を持つ BPDU を送ってきても、そのスイッチを root bridge とは認めません。本来なら bridge ID が最もよいスイッチが root bridge になりますが、Root Guard を有効にしたポートではそうなりません。
 
