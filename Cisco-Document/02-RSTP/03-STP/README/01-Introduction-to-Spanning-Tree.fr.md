@@ -1,6 +1,6 @@
 # Introduction to Spanning-Tree
 
-[한국어](../01-Introduction-to-Spanning-Tree.md) | [English](01-Introduction-to-Spanning-Tree.en.md) | [日本語](01-Introduction-to-Spanning-Tree.ja.md) | [简体中文](01-Introduction-to-Spanning-Tree.zh-CN.md) | [Español](01-Introduction-to-Spanning-Tree.es.md) | **Français**
+[English](../01-Introduction-to-Spanning-Tree.md) | [한국어](01-Introduction-to-Spanning-Tree.ko.md) | [日本語](01-Introduction-to-Spanning-Tree.ja.md) | [简体中文](01-Introduction-to-Spanning-Tree.zh-CN.md) | [Español](01-Introduction-to-Spanning-Tree.es.md) | **Français**
 
 Le spanning-tree est un protocole qui tourne sur les switchs et qui **résout les boucles**. Tout ingénieur réseau doit le comprendre, et vous le rencontrerez forcément à l'examen CCNA. Cette note explique pourquoi on a besoin du spanning-tree, comment il fonctionne et comment vérifier la topologie spanning-tree sur des switchs Cisco.
 
