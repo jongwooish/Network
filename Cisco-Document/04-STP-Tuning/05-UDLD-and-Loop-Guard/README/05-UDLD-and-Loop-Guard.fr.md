@@ -1,6 +1,6 @@
 # Spanning-Tree UDLD and Loop Guard
 
-[한국어](../05-UDLD-and-Loop-Guard.md) | [English](05-UDLD-and-Loop-Guard.en.md) | [日本語](05-UDLD-and-Loop-Guard.ja.md) | [简体中文](05-UDLD-and-Loop-Guard.zh-CN.md) | [Español](05-UDLD-and-Loop-Guard.es.md) | **Français**
+[English](../05-UDLD-and-Loop-Guard.md) | [한국어](05-UDLD-and-Loop-Guard.ko.md) | [日本語](05-UDLD-and-Loop-Guard.ja.md) | [简体中文](05-UDLD-and-Loop-Guard.zh-CN.md) | [Español](05-UDLD-and-Loop-Guard.es.md) | **Français**
 
 Si vous avez déjà utilisé des câbles en fibre, vous avez peut-être remarqué qu'il y a un connecteur différent pour l'émission et pour la réception. Si l'un d'eux (émission ou réception) tombe en panne, on a une **panne de liaison unidirectionnelle (unidirectional link failure)**, qui peut provoquer des **boucles** spanning tree. Deux protocoles permettent de régler ce problème :
 
