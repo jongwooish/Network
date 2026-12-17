@@ -1,6 +1,6 @@
 # Spanning-Tree Cost Calculation
 
-[한국어](../02-Spanning-Tree-Cost-Calculation.md) | [English](02-Spanning-Tree-Cost-Calculation.en.md) | [日本語](02-Spanning-Tree-Cost-Calculation.ja.md) | [简体中文](02-Spanning-Tree-Cost-Calculation.zh-CN.md) | **Español** | [Français](02-Spanning-Tree-Cost-Calculation.fr.md)
+[English](../02-Spanning-Tree-Cost-Calculation.md) | [한국어](02-Spanning-Tree-Cost-Calculation.ko.md) | [日本語](02-Spanning-Tree-Cost-Calculation.ja.md) | [简体中文](02-Spanning-Tree-Cost-Calculation.zh-CN.md) | **Español** | [Français](02-Spanning-Tree-Cost-Calculation.fr.md)
 
 Los switches non-root necesitan encontrar el **camino más corto** hacia el root bridge. ¿Qué pasa si hay una mezcla de interfaces como Ethernet, FastEthernet y Gigabit? Vamos a calcularlo.
 
