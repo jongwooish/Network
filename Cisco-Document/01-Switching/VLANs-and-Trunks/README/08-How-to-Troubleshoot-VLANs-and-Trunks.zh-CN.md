@@ -1,6 +1,6 @@
 # How to Troubleshoot VLANs and Trunks
 
-[한국어](../08-How-to-Troubleshoot-VLANs-and-Trunks.md) | [English](08-How-to-Troubleshoot-VLANs-and-Trunks.en.md) | [日本語](08-How-to-Troubleshoot-VLANs-and-Trunks.ja.md) | **简体中文** | [Español](08-How-to-Troubleshoot-VLANs-and-Trunks.es.md) | [Français](08-How-to-Troubleshoot-VLANs-and-Trunks.fr.md)
+[English](../08-How-to-Troubleshoot-VLANs-and-Trunks.md) | [한국어](08-How-to-Troubleshoot-VLANs-and-Trunks.ko.md) | [日本語](08-How-to-Troubleshoot-VLANs-and-Trunks.ja.md) | **简体中文** | [Español](08-How-to-Troubleshoot-VLANs-and-Trunks.es.md) | [Français](08-How-to-Troubleshoot-VLANs-and-Trunks.fr.md)
 
 如果已经检查过接口设置(speed / duplex、错误等)仍然无法通信，问题可能出在 **VLAN 或 Trunk** 上。下面结合实验截图整理 5 种常见情况。
 
@@ -153,7 +153,7 @@ up、access、**VLAN 10**、没有 Port Security。在 SW2 上检查同样的内
 ![ping 成功](../images/troubleshooting/c4-ping-ok.png)
 
 > **经验**: Trunk 两端必须使用**相同的封装**。
-> 另外，根据交换机型号，默认模式可能是 `dynamic auto`，而**两端都是 `dynamic auto` 时会变成 access**。最安全的做法是用 `switchport mode trunk` 明确指定 Trunk。([05. DTP](../05-Dynamic-Trunking-Protocol.md))
+> 另外，根据交换机型号，默认模式可能是 `dynamic auto`，而**两端都是 `dynamic auto` 时会变成 access**。最安全的做法是用 `switchport mode trunk` 明确指定 Trunk。([05. DTP](05-Dynamic-Trunking-Protocol.zh-CN.md))
 
 ---
 
