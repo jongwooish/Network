@@ -11,7 +11,7 @@
     </g>
   </defs>
   <rect width="800" height="500" fill="#ffffff"/>
-  <text x="400" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#1a202c">층별 스위치 위의 VLAN (Logical)</text>
+  <text x="400" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#1a202c">VLANs on top of per-floor switches (Logical)</text>
 
   <!-- floor bands -->
   <g font-size="14" font-weight="600" fill="#4a5568">
