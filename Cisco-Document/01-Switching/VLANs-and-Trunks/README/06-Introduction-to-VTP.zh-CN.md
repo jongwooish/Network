@@ -1,6 +1,6 @@
 # Introduction to VLAN Trunking Protocol (VTP)
 
-[한국어](../06-Introduction-to-VTP.md) | [English](06-Introduction-to-VTP.en.md) | [日本語](06-Introduction-to-VTP.ja.md) | **简体中文** | [Español](06-Introduction-to-VTP.es.md) | [Français](06-Introduction-to-VTP.fr.md)
+[English](../06-Introduction-to-VTP.md) | [한국어](06-Introduction-to-VTP.ko.md) | [日本語](06-Introduction-to-VTP.ja.md) | **简体中文** | [Español](06-Introduction-to-VTP.es.md) | [Français](06-Introduction-to-VTP.fr.md)
 
 如果有 20 台交换机和 50 个 VLAN，在每台交换机上逐个手动创建 VLAN 会非常耗时。使用 **VTP (VLAN Trunking Protocol)**，只需在一台交换机上创建 VLAN，其他交换机就会收到这些信息并**自动同步**。
 
