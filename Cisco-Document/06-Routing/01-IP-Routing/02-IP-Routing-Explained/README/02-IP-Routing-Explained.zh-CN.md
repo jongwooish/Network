@@ -1,6 +1,6 @@
 # IP Routing Explained
 
-[한국어](../02-IP-Routing-Explained.md) | [English](02-IP-Routing-Explained.en.md) | [日本語](02-IP-Routing-Explained.ja.md) | **简体中文** | [Español](02-IP-Routing-Explained.es.md) | [Français](02-IP-Routing-Explained.fr.md)
+[English](../02-IP-Routing-Explained.md) | [한국어](02-IP-Routing-Explained.ko.md) | [日本語](02-IP-Routing-Explained.ja.md) | **简体中文** | [Español](02-IP-Routing-Explained.es.md) | [Français](02-IP-Routing-Explained.fr.md)
 
 路由器实际转发 IP 数据包的过程称为 **IP 路由**。它与通过静态路由或动态路由协议“学习”网络路由无关，讲的是路由器把 IP 数据包从一个接口 **转发到另一个接口时所经历的步骤**。本文用一个例子带你走完所有步骤。路由器与路由的基础请参考 [Introduction to Routers and Routing](../../01-Introduction-to-Routers-and-Routing/README/01-Introduction-to-Routers-and-Routing.zh-CN.md)。
 
