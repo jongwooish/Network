@@ -1,6 +1,6 @@
 # Spanning-Tree Port States
 
-[한국어](../03-Spanning-Tree-Port-States.md) | [English](03-Spanning-Tree-Port-States.en.md) | [日本語](03-Spanning-Tree-Port-States.ja.md) | **简体中文** | [Español](03-Spanning-Tree-Port-States.es.md) | [Français](03-Spanning-Tree-Port-States.fr.md)
+[English](../03-Spanning-Tree-Port-States.md) | [한국어](03-Spanning-Tree-Port-States.ko.md) | [日本語](03-Spanning-Tree-Port-States.ja.md) | **简体中文** | [Español](03-Spanning-Tree-Port-States.es.md) | [Français](03-Spanning-Tree-Port-States.fr.md)
 
 在 Cisco 交换机上插上线缆后,接口上方的 LED 一开始是**橙色**,过一会儿变成**绿色**。这段时间里 spanning-tree 正在决定接口的状态。本笔记介绍各个端口状态,并在实际交换机上观察状态的变化。
 
