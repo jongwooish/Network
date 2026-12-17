@@ -1,85 +1,85 @@
 # Spanning-Tree PortFast
 
-**한국어** | [English](README/01-PortFast.en.md) | [日本語](README/01-PortFast.ja.md) | [简体中文](README/01-PortFast.zh-CN.md) | [Español](README/01-PortFast.es.md) | [Français](README/01-PortFast.fr.md)
+**English** | [한국어](README/01-PortFast.ko.md) | [日本語](README/01-PortFast.ja.md) | [简体中文](README/01-PortFast.zh-CN.md) | [Español](README/01-PortFast.es.md) | [Français](README/01-PortFast.fr.md)
 
-**PortFast** 는 spanning-tree 토폴로지 변경 문제를 다루는 Cisco 독자 기능입니다. spanning-tree가 토폴로지 변경에 어떻게 반응하는지 모른다면 [Spanning-Tree Topology Change Notification](../../02-RSTP/03-STP/05-Spanning-Tree-Topology-Change-Notification.md) 을 먼저 읽어 보세요. 왜 PortFast가 필요한지 이해하는 데 도움이 됩니다.
+**PortFast** is a Cisco proprietary feature for dealing with spanning-tree topology changes. If you don't know how spanning tree reacts to topology changes, read [Spanning-Tree Topology Change Notification](../../02-RSTP/03-STP/05-Spanning-Tree-Topology-Change-Notification.md) first. It helps you understand why we need PortFast.
 
-## PortFast가 하는 일
+## What PortFast does
 
-| 동작 | 설명 |
+| Behavior | Description |
 | --- | --- |
-| 바로 Forwarding | PortFast가 켜진 인터페이스는 listening과 learning 상태를 건너뛰고 **즉시 forwarding** 으로 갑니다. |
-| TCN 생성 안 함 | PortFast가 켜진 인터페이스가 up/down 되어도 스위치는 **TCN(topology change notification)을 만들지 않습니다.** |
+| Straight to forwarding | An interface with PortFast skips the listening and learning states and goes to **forwarding immediately**. |
+| No TCN | When a PortFast interface goes up or down, the switch **never generates a TCN (topology change notification)**. |
 
-호스트(PC, 서버 등)와 연결된 인터페이스는 수시로 up/down 되므로 PortFast를 켜는 것이 좋습니다. 반대로 **다른 허브나 스위치와 연결된 인터페이스에는 켜면 안 됩니다.**
+Interfaces connected to hosts (PCs, servers, …) go up and down all the time, so it's a good idea to enable PortFast on them. On the other hand, **don't enable it on interfaces connected to another hub or switch.**
 
 ---
 
-## 1. 실습 토폴로지
+## 1. Lab topology
 
-PortFast가 있을 때와 없을 때의 차이를 다음 토폴로지로 확인합니다.
+We'll compare an interface with and without PortFast using this topology.
 
 ![Lab topology: VPC, SW1, SW2](images/portfast/01-topology.png)
 
-스위치 두 대가 있고, 호스트(VPC)는 SW1의 Gi0/0에 연결되어 있습니다. 스위치를 두 대 둔 이유는 SW1이 TCN을 보낼 상대 스위치가 필요하기 때문입니다. 먼저 PortFast가 없는 경우부터 보겠습니다.
+There are two switches, and a host (VPC) is connected to Gi0/0 on SW1. The only reason for the second switch is to give SW1 another switch to send topology change notifications to. Let's start without PortFast.
 
 ---
 
-## 2. PortFast를 끈 상태
+## 2. PortFast disabled
 
-흥미로운 동작을 보려고 SW1에서 debug를 켭니다.
+To see the interesting stuff, enable a debug on SW1.
 
 ![debug spanning-tree events](images/portfast/02-debug.png)
 
-호스트 케이블을 SW1에 꽂으면 다음과 같이 진행됩니다.
+When I plug in the cable to connect the host to SW1, this is what happens:
 
 ![Gi0/0: listening → learning → forwarding](images/portfast/03-without-portfast.png)
 
-평범한 spanning-tree 동작입니다. Gi0/0이 **listening → learning → forwarding** 순서로 넘어가서, forward delay 15초씩 두 번, 약 30초 뒤에야 forwarding이 됩니다.
+This is normal spanning-tree behavior. Gi0/0 walks through **listening → learning → forwarding**, so it takes two forward delays of 15 seconds, about 30 seconds, before it forwards.
 
-케이블을 뽑을 때마다 spanning-tree는 TCN을 만듭니다. 지금까지 몇 번 보냈는지 확인하는 명령어가 있습니다.
+Each time I unplug the cable, spanning tree generates a TCN. There's a nice command to check how many have been sent so far.
 
 ![show spanning-tree detail: 5 topology changes](images/portfast/04-topology-changes.png)
 
-VLAN 1에서 토폴로지 변경이 **5번** 있었습니다. 호스트 케이블을 뽑아 보겠습니다.
+There have been **five** topology changes on VLAN 1. Let's unplug the cable to the host.
 
-> 원문은 "4번"이라고 적었지만, 실습 출력은 `Number of topology changes 5` 입니다.
+> The original text says "four", but the lab output shows `Number of topology changes 5`.
 
 ![Unplug: Generating TC trap for port Gi0/0](images/portfast/05-unplug.png)
 
-spanning-tree가 SW2 쪽 인터페이스로 TCN을 보내고(Generating TC trap), 카운터가 올라갑니다.
+Spanning tree sends a TCN on the interface toward SW2 (Generating TC trap), and the counter goes up.
 
 ![Number of topology changes 6](images/portfast/06-topology-changes.png)
 
-정리하면, 케이블을 뽑을 때마다 스위치는 **TCN** 을 만듭니다. 이제 PortFast를 켜면 무엇이 달라지는지 봅니다.
+In short, whenever we unplug the cable, the switch generates a **TCN**. Let's see what changes when we enable PortFast.
 
 ---
 
-## 3. PortFast를 켠 상태
+## 3. PortFast enabled
 
-호스트와 연결된 GigabitEthernet0/0에 PortFast만 켜면 됩니다.
+All we have to do is enable PortFast on the GigabitEthernet0/0 interface that connects our host.
 
 ![spanning-tree portfast on Gi0/0](images/portfast/07-portfast.png)
 
-PortFast는 다른 스위치 등과 연결된 인터페이스에 쓰면 안 된다는 **경고**가 크게 나옵니다. PortFast는 **non-trunking(access) 모드** 에서만 동작한다는 메시지도 함께 나옵니다.
+We get a big **warning** that PortFast shouldn't be used on interfaces connected to other switches and so on. There's also a message that PortFast only takes effect in **non-trunking (access) mode**.
 
-인터페이스마다 켜는 대신 전역 명령도 있습니다. 결과는 같지만 **access 모드인 모든 인터페이스** 에 한 번에 켜 줍니다.
+Instead of enabling it per interface, there's also a global command. The result is the same, but it enables PortFast on **all interfaces in access mode** at once.
 
 ```
 SW1(config)#spanning-tree portfast default
 ```
 
-호스트를 다시 연결합니다.
+Let's connect the host again.
 
 ![Gi0/0 jumps to forwarding from blocking](images/portfast/08-with-portfast.png)
 
-인터페이스가 listening과 learning을 건너뛰고 **바로 forwarding** 으로 갑니다(`jump to forwarding from blocking`). 이제 이 케이블을 뽑아도 스위치는 더 이상 TCN을 만들지 않습니다.
+The interface skips listening and learning and goes **straight to forwarding** (`jump to forwarding from blocking`). And when you unplug this cable now, the switch no longer generates a TCN.
 
 ---
 
-## 핵심 정리
+## Summary
 
-- **PortFast** 는 인터페이스를 listening과 learning 없이 **즉시 forwarding** 으로 보내고, 그 인터페이스의 up/down으로 **TCN을 만들지 않습니다.**
-- PortFast가 없으면 호스트 포트도 약 30초 동안 listening·learning을 거치고, 케이블을 뽑을 때마다 TCN이 나가서 `Number of topology changes` 가 늘어납니다.
-- 인터페이스에서 `spanning-tree portfast`, 전역에서 `spanning-tree portfast default`(access 포트 전체)로 켭니다.
-- **호스트 포트에만** 켜고, 허브나 스위치와 연결된 포트에는 켜지 않습니다. 잘못 켜면 일시적인 루프가 생길 수 있습니다.
+- **PortFast** sends an interface **straight to forwarding** without listening and learning, and **no TCN is generated** when that interface goes up or down.
+- Without PortFast, even a host port spends about 30 seconds in listening and learning, and every unplug sends a TCN, increasing `Number of topology changes`.
+- Enable it with `spanning-tree portfast` on an interface, or `spanning-tree portfast default` globally (all access ports).
+- Enable it **only on host ports**, never on ports connected to hubs or switches; doing so can cause temporary loops.
