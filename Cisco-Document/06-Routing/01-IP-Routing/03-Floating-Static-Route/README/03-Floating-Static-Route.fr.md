@@ -1,6 +1,6 @@
 # Floating Static Route
 
-[한국어](../03-Floating-Static-Route.md) | [English](03-Floating-Static-Route.en.md) | [日本語](03-Floating-Static-Route.ja.md) | [简体中文](03-Floating-Static-Route.zh-CN.md) | [Español](03-Floating-Static-Route.es.md) | **Français**
+[English](../03-Floating-Static-Route.md) | [한국어](03-Floating-Static-Route.ko.md) | [日本語](03-Floating-Static-Route.ja.md) | [简体中文](03-Floating-Static-Route.zh-CN.md) | [Español](03-Floating-Static-Route.es.md) | **Français**
 
 Les routes statiques ont une **distance administrative (AD) très faible, de 1** : le routeur préfère donc une route statique à toute route apprise par un protocole de routage dynamique. Si l'on veut utiliser une route statique comme **route de secours**, il faut changer sa distance administrative. C'est ce qu'on appelle une **route statique flottante (floating static route)**. Dans cette leçon, je vais vous montrer comment la configurer. Pour la façon dont un routeur transmet les paquets, voir [IP Routing Explained](../../02-IP-Routing-Explained/README/02-IP-Routing-Explained.fr.md).
 
