@@ -1,6 +1,6 @@
 # Introduction to Spanning-Tree
 
-[한국어](../01-Introduction-to-Spanning-Tree.md) | [English](01-Introduction-to-Spanning-Tree.en.md) | [日本語](01-Introduction-to-Spanning-Tree.ja.md) | **简体中文** | [Español](01-Introduction-to-Spanning-Tree.es.md) | [Français](01-Introduction-to-Spanning-Tree.fr.md)
+[English](../01-Introduction-to-Spanning-Tree.md) | [한국어](01-Introduction-to-Spanning-Tree.ko.md) | [日本語](01-Introduction-to-Spanning-Tree.ja.md) | **简体中文** | [Español](01-Introduction-to-Spanning-Tree.es.md) | [Français](01-Introduction-to-Spanning-Tree.fr.md)
 
 Spanning-tree 是运行在交换机上、用来**解决环路问题**的协议。网络工程师必须理解它,CCNA 考试中也一定会遇到。本笔记整理 spanning-tree 为什么需要、如何工作,以及如何在 Cisco 交换机上查看 spanning-tree 拓扑。
 
