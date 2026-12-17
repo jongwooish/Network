@@ -1,6 +1,6 @@
 # Floating Static Route
 
-[한국어](../03-Floating-Static-Route.md) | [English](03-Floating-Static-Route.en.md) | [日本語](03-Floating-Static-Route.ja.md) | **简体中文** | [Español](03-Floating-Static-Route.es.md) | [Français](03-Floating-Static-Route.fr.md)
+[English](../03-Floating-Static-Route.md) | [한국어](03-Floating-Static-Route.ko.md) | [日本語](03-Floating-Static-Route.ja.md) | **简体中文** | [Español](03-Floating-Static-Route.es.md) | [Français](03-Floating-Static-Route.fr.md)
 
 静态路由（static route）的 **管理距离（administrative distance，AD）为 1**，非常低。所以路由器会优先选择静态路由，而不是通过动态路由协议学到的路由。如果想把静态路由用作 **备份路由**，就必须修改它的管理距离。这称为 **浮动静态路由（floating static route）**。本文介绍配置方法。路由器转发数据包的过程请参考 [IP Routing Explained](../../02-IP-Routing-Explained/README/02-IP-Routing-Explained.zh-CN.md)。
 
