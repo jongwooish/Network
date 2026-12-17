@@ -1,6 +1,6 @@
 # Spanning-Tree PortFast
 
-[한국어](../01-PortFast.md) | [English](01-PortFast.en.md) | [日本語](01-PortFast.ja.md) | **简体中文** | [Español](01-PortFast.es.md) | [Français](01-PortFast.fr.md)
+[English](../01-PortFast.md) | [한국어](01-PortFast.ko.md) | [日本語](01-PortFast.ja.md) | **简体中文** | [Español](01-PortFast.es.md) | [Français](01-PortFast.fr.md)
 
 **PortFast** 是 Cisco 专有的功能，用来应对 spanning-tree 拓扑变化带来的问题。如果你还不了解 spanning-tree 如何应对拓扑变化，请先阅读 [Spanning-Tree Topology Change Notification](../../../02-RSTP/03-STP/README/05-Spanning-Tree-Topology-Change-Notification.zh-CN.md)。这有助于理解为什么需要 PortFast。
 
