@@ -1,6 +1,6 @@
 # Rapid Spanning-Tree (RSTP) Configuration
 
-[한국어](../02-Rapid-Spanning-Tree-Configuration.md) | [English](02-Rapid-Spanning-Tree-Configuration.en.md) | **日本語** | [简体中文](02-Rapid-Spanning-Tree-Configuration.zh-CN.md) | [Español](02-Rapid-Spanning-Tree-Configuration.es.md) | [Français](02-Rapid-Spanning-Tree-Configuration.fr.md)
+[English](../02-Rapid-Spanning-Tree-Configuration.md) | [한국어](02-Rapid-Spanning-Tree-Configuration.ko.md) | **日本語** | [简体中文](02-Rapid-Spanning-Tree-Configuration.zh-CN.md) | [Español](02-Rapid-Spanning-Tree-Configuration.es.md) | [Français](02-Rapid-Spanning-Tree-Configuration.fr.md)
 
 前回のノートでは、Classic Spanning Tree と Rapid Spanning Tree の違い、そして RSTP の動作をまとめました。今回は実際に RSTP を設定し、**debug と show コマンドでその動作を確認**します。
 
