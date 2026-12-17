@@ -1,6 +1,6 @@
 # Spanning-Tree Cost Calculation
 
-[한국어](../02-Spanning-Tree-Cost-Calculation.md) | [English](02-Spanning-Tree-Cost-Calculation.en.md) | **日本語** | [简体中文](02-Spanning-Tree-Cost-Calculation.zh-CN.md) | [Español](02-Spanning-Tree-Cost-Calculation.es.md) | [Français](02-Spanning-Tree-Cost-Calculation.fr.md)
+[English](../02-Spanning-Tree-Cost-Calculation.md) | [한국어](02-Spanning-Tree-Cost-Calculation.ko.md) | **日本語** | [简体中文](02-Spanning-Tree-Cost-Calculation.zh-CN.md) | [Español](02-Spanning-Tree-Cost-Calculation.es.md) | [Français](02-Spanning-Tree-Cost-Calculation.fr.md)
 
 Non-root スイッチは Root Bridge までの**最短経路**を見つける必要があります。Ethernet、FastEthernet、Gigabit のように種類の違うインターフェイスが混在していたらどうなるでしょうか?このノートで実際に計算してみます。
 
