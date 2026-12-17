@@ -1,6 +1,6 @@
 # Spanning-Tree BPDU Guard
 
-[한국어](../03-BPDU-Guard.md) | [English](03-BPDU-Guard.en.md) | [日本語](03-BPDU-Guard.ja.md) | **简体中文** | [Español](03-BPDU-Guard.es.md) | [Français](03-BPDU-Guard.fr.md)
+[English](../03-BPDU-Guard.md) | [한국어](03-BPDU-Guard.ko.md) | [日本語](03-BPDU-Guard.ja.md) | **简体中文** | [Español](03-BPDU-Guard.es.md) | [Français](03-BPDU-Guard.fr.md)
 
 **BPDU Guard** 是保护 spanning-tree 拓扑的功能之一。当启用了 BPDU Guard 的接口**收到 BPDU 时，该接口会进入 err-disable 状态**。下面用一个例子说明为什么需要它。
 
