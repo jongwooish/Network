@@ -1,253 +1,253 @@
 # Introduction to EtherChannel
 
-**한국어** | [English](README/01-Introduction-to-EtherChannel.en.md) | [日本語](README/01-Introduction-to-EtherChannel.ja.md) | [简体中文](README/01-Introduction-to-EtherChannel.zh-CN.md) | [Español](README/01-Introduction-to-EtherChannel.es.md) | [Français](README/01-Introduction-to-EtherChannel.fr.md)
+**English** | [한국어](README/01-Introduction-to-EtherChannel.ko.md) | [日本語](README/01-Introduction-to-EtherChannel.ja.md) | [简体中文](README/01-Introduction-to-EtherChannel.zh-CN.md) | [Español](README/01-Introduction-to-EtherChannel.es.md) | [Français](README/01-Introduction-to-EtherChannel.fr.md)
 
-이번 글에서는 **링크 집선(link aggregation)** 이라고도 부르는 **EtherChannel** 을 살펴봅니다. EtherChannel은 **여러 개의 물리 링크를 하나의 논리 링크로 묶는** 기술입니다. 어떻게 동작하는지, 어떤 장점이 있는지 작은 네트워크 예시로 시작하겠습니다.
+In this lesson, we'll take a look at **EtherChannel**, which is also known as **link aggregation**. EtherChannel is a technology that lets you **bundle multiple physical links into a single logical link**. We'll look at how it works and what its advantages are, starting with an example of a small network.
 
-## EtherChannel 설정 방식 한눈에 보기
+## EtherChannel options at a glance
 
-| 방식 | 표준 | 모드 | 설명 |
+| Option | Standard | Modes | Description |
 | --- | --- | --- | --- |
-| PAgP | Cisco 전용 | `desirable` / `auto` | Cisco 장비끼리만 협상 |
-| LACP | IEEE 표준 | `active` / `passive` | 여러 제조사 장비가 지원 |
-| 수동 | 없음 | `on` | 협상 없이 묶음 |
+| PAgP | Cisco proprietary | `desirable` / `auto` | Negotiates between Cisco devices only |
+| LACP | IEEE standard | `active` / `passive` | Supported by many vendors |
+| Manual | None | `on` | Bundles without negotiation |
 
 ---
 
-## 1. 왜 EtherChannel이 필요한가?
+## 1. Why do we need EtherChannel?
 
 ![One 1000 Mbit link between the switches](images/ec-bottleneck.svg)
 
-위 그림에는 스위치 두 대가 있고, 각 스위치에 컴퓨터가 두 대씩 연결되어 있습니다. 모든 인터페이스는 기가비트 이더넷입니다.
+In the picture above, I have two switches with two computers connected to each switch. We use Gigabit Ethernet interfaces everywhere.
 
-이제 H1이 H3로 800 Mbit, H2가 H4로 600 Mbit의 트래픽을 보낸다고 해 보겠습니다. 그러면 **스위치 사이의 링크가 병목** 이 됩니다. 800 + 600 = 1400 Mbit가 필요한데, 링크는 1000 Mbit뿐입니다.
+Now imagine that H1 sends 800 Mbit of traffic to H3 and H2 sends 600 Mbit of traffic to H4. The **link between the switches becomes a bottleneck**. We need 800 + 600 = 1400 Mbit, but we only have a 1000 Mbit link.
 
-> 원문에는 "800 + 400 = 1400 Mbit"로 적혀 있지만, H2가 보내는 양이 600 Mbit이므로 800 + 600으로 고쳤습니다.
+> The original says "800 + 400 = 1400 Mbit", but H2 sends 600 Mbit, so this is corrected to 800 + 600.
 
-이 문제를 푸는 방법은 두 가지입니다.
+There are two solutions to this problem:
 
-- 스위치 사이의 링크를 더 빠른 링크(예: 10기가비트)로 바꾼다.
-- 링크를 여러 개 추가하고 **EtherChannel로 묶는다.**
+- Replace the link between the switches with a faster one, for example a 10-Gigabit link.
+- Add multiple links and **bundle them into an EtherChannel.**
 
-이 글의 주제는 EtherChannel이니 링크를 추가하는 방법을 보겠습니다.
+Since this lesson is about EtherChannel, let's look at adding links.
 
 ![Two links without EtherChannel](images/ec-stp-block.svg)
 
-링크를 하나 더 추가했습니다. 그런데 이렇게 하면 스위치 사이에 **루프** 가 생기므로, **spanning-tree가 두 링크 중 하나를 차단** 합니다. EtherChannel은 이 물리 링크들로 **하나의 가상 링크** 를 만들어서 이 문제를 해결합니다.
+I've added an extra link. The problem is that we now have a **loop** between the switches, so **spanning-tree blocks one of the two links**. EtherChannel solves this by creating **a single virtual link** out of these physical links.
 
 ![Two links bundled into an EtherChannel](images/ec-bundle.svg)
 
-Spanning-tree는 이 링크를 **논리 링크 하나** 로 보므로 루프가 없습니다! EtherChannel은 여러 링크에 트래픽을 **로드 밸런싱** 하고, **이중화** 도 처리합니다. 링크 하나가 끊어져도 남은 링크로 계속 동작합니다.
+Spanning-tree sees this as **one logical link**, so there are no loops! EtherChannel **load-balances** traffic over the links and takes care of **redundancy**. When one link fails, it keeps working with the links that are left.
 
-단, 물리 링크의 속도가 여전히 한계라는 점을 기억하세요. **트래픽 흐름 하나는 1000 Mbit(기가비트 링크 하나)를 넘을 수 없습니다.** EtherChannel은 고속도로에 차선을 늘리는 것과 같습니다. 전체 대역폭은 늘어나지만 제한 속도는 그대로입니다.
+Keep in mind that the physical links are still the limit. **A single traffic flow can't exceed 1000 Mbit (one Gigabit link).** An EtherChannel is like adding more lanes to a highway: the total bandwidth increases, but the speed limit stays the same.
 
-EtherChannel에는 물리 인터페이스를 **최대 16개** 까지 넣을 수 있지만, 한 번에 **활성화되는 것은 8개** 뿐입니다.
+You can assign **up to 16** physical interfaces to an EtherChannel, but only **eight are active** at a time.
 
 ---
 
-## 2. 설정 방식과 조건
+## 2. Options and requirements
 
-EtherChannel을 설정하는 방법은 세 가지입니다.
+There are three ways to configure an EtherChannel:
 
-- **PAgP** (Cisco 전용)
-- **LACP** (IEEE 표준)
-- **수동(Manual)**
+- **PAgP** (Cisco proprietary)
+- **LACP** (IEEE standard)
+- **Manual**
 
-PAgP와 LACP는 EtherChannel을 **자동으로 협상** 하는 프로토콜입니다. PAgP는 Cisco 전용 프로토콜이라 Cisco 장비끼리만 쓸 수 있고, LACP는 IEEE 표준이라 많은 제조사가 지원합니다. 이런 프로토콜 없이 협상을 하지 않는 **정적(static) EtherChannel** 도 설정할 수 있습니다.
+PAgP and LACP are protocols that **negotiate** an EtherChannel dynamically. PAgP is Cisco proprietary, so you can only use it between Cisco devices; LACP is an IEEE standard that many vendors support. You can also configure a **static EtherChannel** without any of these protocols doing the negotiation.
 
-EtherChannel을 만들 때는 **모든 인터페이스의 설정이 같아야** 합니다.
+When you create an EtherChannel, **all interfaces must have the same configuration**:
 
 - Duplex
 - Speed
-- Native VLAN과 허용 VLAN
-- Switchport 모드(access 또는 trunk)
+- Native and allowed VLANs
+- Switchport mode (access or trunk)
 
-PAgP와 LACP는 묶으려는 인터페이스들의 설정이 같은지 확인합니다.
+PAgP and LACP check whether the interfaces you bundle have the same configuration.
 
 ---
 
-## 3. PAgP 설정
+## 3. Configuring PAgP
 
-PAgP 인터페이스는 두 가지 모드 중 하나로 설정합니다.
+A PAgP interface is configured in one of two modes:
 
-- **Desirable**: 상대에게 EtherChannel을 만들자고 **먼저 요청** 합니다.
-- **Auto**: 상대가 요청하기를 **수동적으로 기다립니다.**
+- **Desirable**: the interface **actively asks** the other side to form an EtherChannel.
+- **Auto**: the interface **waits passively** for the other side to ask.
 
-두 모드의 조합에 따라 EtherChannel이 만들어지는지 정리하면 다음과 같습니다.
+Here is whether an EtherChannel forms for each combination:
 
 | | Desirable | Auto |
 | --- | --- | --- |
-| **Desirable** | 생성됨 | 생성됨 |
-| **Auto** | 생성됨 | 생성되지 않음 |
+| **Desirable** | Forms | Forms |
+| **Auto** | Forms | Does not form |
 
-이제 스위치 두 대 사이에 PAgP를 설정해 보겠습니다. SW1과 SW2를 사용합니다.
+Let's configure PAgP between two switches. I'll use SW1 and SW2.
 
 ![Lab topology: SW1 and SW2 connected by Gi0/1 and Gi0/2](images/etherchannel/00-lab-topology.png)
 
-SW1과 SW2에는 각각 기가비트 인터페이스가 두 개 있고, 이 둘을 논리 링크 하나로 묶겠습니다. 선택할 수 있는 모드는 다음과 같습니다.
+SW1 and SW2 each have two Gigabit interfaces, which we'll bundle into a single logical link. Here are our options:
 
 ![channel-group 1 mode ?](images/etherchannel/01-channel-group-modes.png)
 
-인터페이스에서 `channel-group` 명령을 씁니다. 그룹 번호는 아무 숫자나 골라도 되는데, 여기서는 1을 쓰겠습니다. 그리고 auto와 desirable 중 하나를 고릅니다. SW1은 **desirable** 로 설정합니다.
+We use the `channel-group` command on the interface. You can pick any group number; I'll use 1. Then we choose auto or desirable. I'll configure SW1 for **desirable** mode.
 
 ![SW1: channel-group 1 mode desirable](images/etherchannel/02-sw1-desirable.png)
 
-SW1을 PAgP desirable 모드로 설정했으므로 SW1이 SW2에게 EtherChannel을 만들자고 먼저 요청합니다. SW2는 auto나 desirable 중 무엇이든 됩니다. 여기서는 **auto** 를 쓰겠습니다.
+With PAgP desirable mode, SW1 actively asks SW2 to form an EtherChannel. SW2 can use either auto or desirable mode. I'll use **auto**.
 
 ![SW2: channel-group 1 mode auto](images/etherchannel/03-sw2-auto.png)
 
-auto 모드인 SW2는 들어오는 PAgP 요청에만 응답합니다. 몇 초 뒤 두 스위치에 다음 메시지가 나타납니다.
+In auto mode, SW2 only responds to incoming PAgP requests. After a few seconds, you'll see this message on both switches:
 
 ![Port-channel1 changed state to up](images/etherchannel/04-port-channel-up-log.png)
 
-스위치가 새 **port-channel 인터페이스** 를 자동으로 만듭니다.
+The switch automatically creates a new **port-channel interface**.
 
 ![show interfaces port-channel 1](images/etherchannel/05-show-port-channel.png)
 
-지금은 port-channel 인터페이스 아래에 아무 설정도 없습니다.
+At the moment, nothing is configured under the port-channel interface.
 
 ![show running-config interface port-channel 1](images/etherchannel/06-run-port-channel.png)
 
-이 EtherChannel에 속한 두 물리 인터페이스에는 `channel-group` 명령만 있습니다.
+The two physical interfaces that belong to this EtherChannel only have the `channel-group` command.
 
 ![show running-config interface g0/1 and g0/2](images/etherchannel/07-run-members.png)
 
-EtherChannel을 trunk로 만드는 것처럼 설정을 바꾸려면 **port-channel 인터페이스에서** 해야 합니다. 예를 들면 다음과 같습니다.
+If you want to make changes, such as configuring the EtherChannel as a trunk, you need to do it **under the port-channel interface**. For example:
 
 ![Trunk configuration on port-channel 1](images/etherchannel/08-port-channel-trunk.png)
 
-이렇게 하면 스위치가 물리 인터페이스에도 같은 명령을 자동으로 추가합니다.
+When you do this, the switch automatically adds the same commands to the physical interfaces.
 
 ![The trunk commands appear on g0/1 and g0/2](images/etherchannel/09-run-members-trunk.png)
 
-EtherChannel에 속한 물리 인터페이스는 직접 바꾸지 마세요. **항상 port-channel 인터페이스에서 설정** 합니다.
+Don't change the physical interfaces that belong to the EtherChannel directly. **Always use the port-channel interface.**
 
-이제 show 명령으로 EtherChannel 상태를 자세히 보겠습니다. 첫 번째 명령입니다.
+Now let's look at the status of the EtherChannel with some show commands. Here's the first one:
 
 ![show etherchannel summary (PAgP)](images/etherchannel/10-pagp-summary.png)
 
-`show etherchannel summary` 는 모든 EtherChannel을 깔끔하게 보여 줍니다. EtherChannel이 올라왔는지(SU), 어떤 프로토콜을 쓰는지, 포트가 묶였는지(P) 알 수 있습니다. 다른 show 명령도 보겠습니다.
+`show etherchannel summary` gives a clean overview of all your EtherChannels. It tells you whether the EtherChannel is up (SU), which protocol it uses, and whether the ports are bundled (P). Here's another show command:
 
 ![show etherchannel 1 port-channel (PAgP)](images/etherchannel/11-pagp-port-channel.png)
 
-`show etherchannel 1 port-channel` 은 EtherChannel의 개요를 보여 줍니다. 사용 중인 프로토콜과 인터페이스, 논리 인터페이스가 사용 중(Ag-Inuse)인지 알 수 있습니다.
+`show etherchannel 1 port-channel` gives an overview of the EtherChannel. You can see the protocol and interfaces we use, and whether the logical interface is in use (Ag-Inuse).
 
-마지막 show 명령입니다.
+Here's the last show command:
 
 ![show interfaces g0/1 etherchannel (PAgP)](images/etherchannel/12-pagp-int-etherchannel.png)
 
-세 번째 확인 방법은 `show interfaces <인터페이스> etherchannel` 입니다. 여기서는 GigabitEthernet0/1의 정보를 봤습니다. 내 스위치 정보뿐 아니라 **상대 스위치의 인터페이스(Partner's information)** 도 볼 수 있습니다.
+The third way to verify is `show interfaces <interface> etherchannel`. Here I'm looking at GigabitEthernet0/1. Besides the local switch, you can also see **the neighbor switch's interface (Partner's information)**.
 
 ---
 
-## 4. LACP 설정
+## 4. Configuring LACP
 
-LACP는 PAgP와 비슷하지만 다른 용어를 씁니다.
+LACP is similar to PAgP but uses different terms:
 
-- **Active**: 상대에게 EtherChannel을 만들자고 **먼저 요청** 합니다.
-- **Passive**: 상대가 요청하기를 **수동적으로 기다립니다.**
+- **Active**: the interface **actively asks** the other side to form an EtherChannel.
+- **Passive**: the interface **waits passively** for the other side to ask.
 
-**적어도 한쪽은 active 모드** 여야 합니다. 양쪽 모두 passive이면 아무 일도 일어나지 않습니다.
+**At least one switch must use active mode.** When both switches use passive mode, nothing happens.
 
 | | Active | Passive |
 | --- | --- | --- |
-| **Active** | 생성됨 | 생성됨 |
-| **Passive** | 생성됨 | 생성되지 않음 |
+| **Active** | Forms | Forms |
+| **Passive** | Forms | Does not form |
 
-PAgP와 같은 토폴로지를 사용합니다.
+I'll use the same topology as for PAgP.
 
 ![Lab topology: SW1 and SW2 connected by Gi0/1 and Gi0/2](images/etherchannel/00-lab-topology.png)
 
-SW1은 **active** 모드로 설정합니다.
+We'll configure SW1 for **active** mode.
 
 ![SW1: channel-group 1 mode active](images/etherchannel/13-sw1-active.png)
 
-SW2는 **passive** 모드로 설정합니다.
+And SW2 for **passive** mode.
 
 ![SW2: channel-group 1 mode passive](images/etherchannel/14-sw2-passive.png)
 
-PAgP에서 쓴 show 명령으로 확인해 보겠습니다.
+Let's verify with the same show commands we used for PAgP.
 
 ![show etherchannel summary (LACP)](images/etherchannel/15-lacp-summary.png)
 
-`show etherchannel 1 port-channel` 도 보겠습니다.
+Now `show etherchannel 1 port-channel`:
 
 ![show etherchannel 1 port-channel (LACP)](images/etherchannel/16-lacp-port-channel.png)
 
-마지막으로 `show interfaces g0/1 etherchannel` 입니다.
+And last but not least, `show interfaces g0/1 etherchannel`:
 
 ![show interfaces g0/1 etherchannel (LACP)](images/etherchannel/17-lacp-int-etherchannel.png)
 
-보시다시피 이제 프로토콜은 **LACP** 이고, Port-channel 1 인터페이스에 물리 인터페이스 두 개가 들어 있습니다.
+As you can see, the protocol is now **LACP**, and the Port-channel 1 interface has two member physical interfaces.
 
 ---
 
-## 5. 수동(on) 설정
+## 5. Manual (on) configuration
 
-PAgP나 LACP 대신 EtherChannel을 **수동으로 켤** 수도 있습니다. 같은 토폴로지로 보여 드리겠습니다.
+Instead of PAgP or LACP, you can also **enable the EtherChannel manually**. I'll use the same topology.
 
 ![Lab topology: SW1 and SW2 connected by Gi0/1 and Gi0/2](images/etherchannel/00-lab-topology.png)
 
-설정은 다음과 같습니다. 양쪽 모두 `mode on` 입니다.
+Here's the configuration. Both sides use `mode on`.
 
 ![channel-group 1 mode on on SW1 and SW2](images/etherchannel/18-mode-on.png)
 
-이게 전부입니다. show 명령으로 확인해 보겠습니다. 먼저 개요입니다.
+That's all there is to it. Let's try our show commands, starting with the overview.
 
 ![show etherchannel summary (mode on)](images/etherchannel/19-on-summary.png)
 
-위 출력에서 Protocol이 `-` 로, **아무 프로토콜도 쓰지 않는다** 는 것을 알 수 있습니다. Port-channel 인터페이스를 자세히 보겠습니다.
+The Protocol column shows `-`: **no protocol is used**. Let's take a closer look at the Port-channel interface.
 
 ![show etherchannel 1 port-channel (mode on)](images/etherchannel/20-on-port-channel.png)
 
-물리 인터페이스 하나를 골라 EtherChannel 정보도 확인할 수 있습니다. Mode가 **On** 입니다.
+We can also check one of the physical interfaces for its EtherChannel information. The mode is **On**.
 
 ![show interfaces g0/1 etherchannel (mode on)](images/etherchannel/21-on-int-etherchannel.png)
 
 ---
 
-## 6. 로드 밸런싱
+## 6. Load balancing
 
-EtherChannel에서 마지막으로 볼 것은 **로드 밸런싱** 입니다. 다음 출력을 보세요.
+The last thing to look at is **load balancing**. Take a look at this output:
 
 ![show etherchannel load-balance](images/etherchannel/22-load-balance.png)
 
-`show etherchannel load-balance` 로 기본 설정을 확인할 수 있습니다. 이 스위치는 **출발지 MAC 주소(src-mac)** 를 기준으로 로드 밸런싱합니다. 원하면 `port-channel load-balance` 명령으로 바꿀 수 있습니다.
+`show etherchannel load-balance` shows the default configuration. This switch load-balances based on the **source MAC address (src-mac)**. You can change this with the `port-channel load-balance` command.
 
 ![port-channel load-balance ?](images/etherchannel/23-load-balance-options.png)
 
-출발지·목적지 MAC 주소나 IP 주소, 그리고 그 조합까지 고를 수 있는 옵션이 많습니다.
+There are plenty of options, including source and/or destination MAC or IP addresses.
 
-로드 밸런싱을 왜 신경 써야 할까요? 다음 그림을 보세요.
+Why should you care about load balancing? Take a look at this picture:
 
 ![Load balancing by source MAC (default)](images/ec-lb-src-mac.svg)
 
-왼쪽에는 SW1과 컴퓨터 네 대가, 오른쪽에는 SW2와 라우터가 있습니다. 기본 로드 밸런싱 방식은 출발지 MAC 주소입니다. 즉 **한 MAC 주소에서 나온 트래픽은 모두 같은 물리 인터페이스 하나로** 나갑니다. 예를 들면 다음과 같습니다.
+On the left, we have SW1 and four computers; on the right, SW2 and a router. The default method is the source MAC address. This means that **all traffic from one MAC address is sent down the same physical interface**, for example:
 
-- MAC 주소 AAA → SW1의 Gi0/1
-- MAC 주소 BBB → SW1의 Gi0/2
-- MAC 주소 CCC → SW1의 Gi0/1
-- MAC 주소 DDD → SW1의 Gi0/2
+- MAC address AAA → SW1's Gi0/1
+- MAC address BBB → SW1's Gi0/2
+- MAC address CCC → SW1's Gi0/1
+- MAC address DDD → SW1's Gi0/2
 
-컴퓨터가 여러 대이므로 이건 괜찮습니다. SW1의 물리 링크 두 개가 모두 쓰이고, 컴퓨터들이 보내는 양에 따라 거의 1:1 비율이 됩니다.
+Since we have multiple computers, this is fine. Both physical links on SW1 are used, and depending on how much the computers send, it will be close to a 1:1 ratio.
 
-SW2는 사정이 다릅니다. MAC 주소가 EEE인 라우터 하나뿐이라, 물리 인터페이스 하나를 골라 **라우터의 트래픽을 모두** GigabitEthernet0/1이나 0/2 한쪽으로만 보냅니다. **물리 링크 하나는 전혀 쓰이지 않습니다.**
+It's a different story for SW2, because it only has one router with MAC address EEE. It picks one physical interface, so **all traffic from the router** goes down GigabitEthernet0/1 or 0/2. **One physical link isn't used at all.**
 
-이런 경우에는 로드 밸런싱 방식을 바꾸는 것이 좋습니다. 예를 들어 SW2에서 다음과 같이 설정할 수 있습니다.
+In this case, it's better to change the load-balancing method. For example, on SW2:
 
 ![SW2: port-channel load-balance dst-mac](images/etherchannel/24-load-balance-dst-mac.png)
 
 ![SW2 changed to destination MAC](images/ec-lb-dst-mac.svg)
 
-SW2의 로드 밸런싱을 **목적지 MAC 주소** 로 바꾸면, 라우터에서 컴퓨터로 가는 트래픽이 여러 물리 인터페이스에 나뉩니다. 목적지 MAC 주소가 서로 다른 컴퓨터가 여러 대 있기 때문입니다.
+If we switch SW2 to the **destination MAC address**, traffic from the router to the computers is spread over the physical interfaces, because the computers have different destination MAC addresses.
 
 ---
 
-## 핵심 정리
+## Key points
 
-- **EtherChannel** 은 여러 물리 인터페이스를 묶은 **논리 인터페이스(port-channel)** 입니다.
-- Spanning-tree는 EtherChannel을 인터페이스 하나로 보므로 **중복 물리 링크를 차단하지 않습니다.** 링크 하나가 끊겨도 나머지로 계속 동작합니다.
-- 설정 방법은 세 가지입니다: **PAgP**(Cisco 전용, desirable/auto), **LACP**(IEEE 표준, active/passive), **수동**(`on`, 프로토콜 없음). PAgP는 한쪽이 desirable, LACP는 한쪽이 active여야 합니다.
-- 묶을 인터페이스는 duplex, speed, VLAN, switchport 모드가 모두 같아야 하고, 설정 변경은 **port-channel 인터페이스에서** 합니다.
-- 확인 명령: `show etherchannel summary`, `show etherchannel 1 port-channel`, `show interfaces <인터페이스> etherchannel`.
-- 로드 밸런싱 방식은 여러 가지입니다(`port-channel load-balance`). 트래픽 패턴에 맞는 방식을 고르세요. 한 흐름은 링크 하나의 속도를 넘지 못합니다.
+- An **EtherChannel** is a **logical interface (port-channel)** that bundles multiple physical interfaces.
+- Spanning-tree sees an EtherChannel as one interface, so it **doesn't block the redundant physical links**. If one link fails, the others keep working.
+- There are three options: **PAgP** (Cisco proprietary, desirable/auto), **LACP** (IEEE standard, active/passive), and **manual** (`on`, no protocol). PAgP needs one side in desirable; LACP needs one side in active.
+- The bundled interfaces must have the same duplex, speed, VLANs and switchport mode, and you make changes **on the port-channel interface**.
+- Verify with `show etherchannel summary`, `show etherchannel 1 port-channel` and `show interfaces <interface> etherchannel`.
+- There are many load-balancing methods (`port-channel load-balance`). Choose one that matches your traffic. A single flow never exceeds the speed of one link.
