@@ -1,6 +1,6 @@
 # VTP Version 3
 
-[한국어](../07-VTP-Version-3.md) | [English](07-VTP-Version-3.en.md) | [日本語](07-VTP-Version-3.ja.md) | [简体中文](07-VTP-Version-3.zh-CN.md) | **Español** | [Français](07-VTP-Version-3.fr.md)
+[English](../07-VTP-Version-3.md) | [한국어](07-VTP-Version-3.ko.md) | [日本語](07-VTP-Version-3.ja.md) | [简体中文](07-VTP-Version-3.zh-CN.md) | **Español** | [Français](07-VTP-Version-3.fr.md)
 
 El objetivo de VTP versión 3 sigue siendo sincronizar las VLAN, pero corrige los puntos débiles de las versiones 1 y 2 y añade varias funciones. Las versiones antiguas de IOS para Catalyst no lo admitían; está disponible en las versiones recientes.
 
