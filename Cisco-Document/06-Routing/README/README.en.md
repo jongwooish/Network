@@ -6,4 +6,4 @@ This folder collects the Cisco routing notes by topic.
 
 | No. | Topic | Contents |
 | --- | --- | --- |
-| 01 | [IP Routing](../01-IP-Routing/README/README.en.md) | Routers and routing, static routes, PBR, AD, prefix-lists, route-maps, BFD |
+| 01 | [IP Routing](../01-IP-Routing/README.md) | Routers and routing, static routes, PBR, AD, prefix-lists, route-maps, BFD |
