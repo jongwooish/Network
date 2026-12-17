@@ -30,7 +30,7 @@
     <line x1="480" y1="170" x2="495" y2="170" stroke="#3182ce"/>
   </g>
   <text x="400" y="150" text-anchor="middle" font-size="15" font-weight="700" fill="#1a202c">Trunk (802.1Q)</text>
-  <text x="400" y="200" text-anchor="middle" font-size="12" fill="#4a5568">VLAN 10 · 20 · 30 모두 한 링크로</text>
+  <text x="400" y="200" text-anchor="middle" font-size="12" fill="#4a5568">VLAN 10 · 20 · 30 all over one link</text>
   <use href="#sw" x="250" y="170"/><text x="250" y="232" text-anchor="middle" font-size="14" font-weight="700" fill="#1a202c">SW1</text>
   <use href="#sw" x="550" y="170"/><text x="550" y="232" text-anchor="middle" font-size="14" font-weight="700" fill="#1a202c">SW2</text>
   <use href="#pc" x="62" y="70"/><use href="#pc" x="62" y="170"/><use href="#pc" x="62" y="270"/>
@@ -43,5 +43,5 @@
     <text x="650" y="162" text-anchor="middle" fill="#2f855a">VLAN 20</text>
     <text x="650" y="262" text-anchor="middle" fill="#2b6cb0">VLAN 30</text>
   </g>
-  <text x="400" y="320" text-anchor="middle" font-size="12" fill="#718096">PC ↔ 스위치 = Access 링크 (VLAN 1개) · 스위치 ↔ 스위치 = Trunk 링크 (여러 VLAN)</text>
+  <text x="400" y="320" text-anchor="middle" font-size="12" fill="#718096">PC ↔ switch = access link (one VLAN) · switch ↔ switch = trunk link (many VLANs)</text>
 </svg>
