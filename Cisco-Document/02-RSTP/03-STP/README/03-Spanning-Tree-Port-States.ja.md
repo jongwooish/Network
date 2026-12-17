@@ -1,6 +1,6 @@
 # Spanning-Tree Port States
 
-[한국어](../03-Spanning-Tree-Port-States.md) | [English](03-Spanning-Tree-Port-States.en.md) | **日本語** | [简体中文](03-Spanning-Tree-Port-States.zh-CN.md) | [Español](03-Spanning-Tree-Port-States.es.md) | [Français](03-Spanning-Tree-Port-States.fr.md)
+[English](../03-Spanning-Tree-Port-States.md) | [한국어](03-Spanning-Tree-Port-States.ko.md) | **日本語** | [简体中文](03-Spanning-Tree-Port-States.zh-CN.md) | [Español](03-Spanning-Tree-Port-States.es.md) | [Français](03-Spanning-Tree-Port-States.fr.md)
 
 Cisco スイッチにケーブルを挿すと、インターフェイスの上の LED が最初は**オレンジ色**で、しばらくすると**緑色**に変わります。この間、spanning-tree がインターフェイスの状態を決めています。このノートでは各ポート状態と、実際のスイッチで状態が変わる様子を確認します。
 
