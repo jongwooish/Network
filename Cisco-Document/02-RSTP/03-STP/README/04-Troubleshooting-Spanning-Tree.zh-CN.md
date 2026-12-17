@@ -1,6 +1,6 @@
 # Troubleshooting Spanning-Tree
 
-[한국어](../04-Troubleshooting-Spanning-Tree.md) | [English](04-Troubleshooting-Spanning-Tree.en.md) | [日本語](04-Troubleshooting-Spanning-Tree.ja.md) | **简体中文** | [Español](04-Troubleshooting-Spanning-Tree.es.md) | [Français](04-Troubleshooting-Spanning-Tree.fr.md)
+[English](../04-Troubleshooting-Spanning-Tree.md) | [한국어](04-Troubleshooting-Spanning-Tree.ko.md) | [日本語](04-Troubleshooting-Spanning-Tree.ja.md) | **简体中文** | [Español](04-Troubleshooting-Spanning-Tree.es.md) | [Français](04-Troubleshooting-Spanning-Tree.fr.md)
 
 Spanning-tree 用默认配置就能很好地建立无环路的拓扑。但有时交换机显示的结果和预期不同,或者因为配置错误出现奇怪的情况。本笔记介绍四个故障场景。
 
