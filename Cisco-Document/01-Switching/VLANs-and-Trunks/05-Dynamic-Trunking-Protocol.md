@@ -1,22 +1,24 @@
 # Cisco Dynamic Trunking Protocol (DTP)
 
-**DTP (Dynamic Trunking Protocol)** 는 Cisco 스위치끼리 DTP 패킷을 주고받아, 연결된 포트를 **Access로 쓸지 Trunk로 쓸지 자동으로 협상**하는 Cisco 전용 프로토콜이다.
+**English** | [한국어](README/05-Dynamic-Trunking-Protocol.ko.md) | [日本語](README/05-Dynamic-Trunking-Protocol.ja.md) | [简体中文](README/05-Dynamic-Trunking-Protocol.zh-CN.md) | [Español](README/05-Dynamic-Trunking-Protocol.es.md) | [Français](README/05-Dynamic-Trunking-Protocol.fr.md)
 
-- DTP는 **기본으로 켜져 있다.**
-- 포트 기본 모드는 `dynamic auto` 또는 `dynamic desirable` (스위치 모델·IOS 버전마다 다름)
-- Trunk를 요청하는 DTP 패킷을 받으면 포트가 Trunk가 될 수 있다.
+**DTP (Dynamic Trunking Protocol)** is a Cisco proprietary protocol: Cisco switches exchange DTP packets to **negotiate automatically whether a connected port works as access or trunk**.
 
-> 모드별 조합 결과는 [How to Configure Trunk](04-How-to-Configure-Trunk.md#6-모드-조합별-결과-sw1-gi00--sw2-gi00) 참고.
+- DTP is **on by default.**
+- The default port mode is `dynamic auto` or `dynamic desirable` (it depends on the switch model and IOS version)
+- A port that receives a DTP packet asking for a trunk can become a trunk.
 
-## 토폴로지
+> For the result of each mode combination, see [How to Configure Trunk](04-How-to-Configure-Trunk.md#6-results-by-mode-combination-sw1-gi00--sw2-gi00).
 
-![DTP 실습 토폴로지](images/dtp-topology.svg)
+## Topology
 
-SW1 Gi0/0 ↔ SW2 Gi0/0. 아무 설정도 하지 않은 상태에서 시작한다.
+![DTP lab topology](images/dtp-topology.svg)
+
+SW1 Gi0/0 ↔ SW2 Gi0/0. We start with no configuration at all.
 
 ---
 
-## 1. 기본 상태 확인
+## 1. Checking the default state
 
 ```
 SW1#show interfaces g0/0 switchport
@@ -29,26 +31,26 @@ Operational Trunking Encapsulation: native
 Negotiation of Trunking: On
 ```
 
-SW2도 동일하다.
+SW2 is the same.
 
-| 항목 | 값 | 의미 |
+| Item | Value | Meaning |
 |---|---|---|
-| `Administrative Mode` | dynamic auto | 설정된 모드 (기본값) |
-| `Operational Mode` | static access | 양쪽 다 `auto`라 아무도 Trunk를 요청 안 함 → **Access** |
-| `Negotiation of Trunking` | **On** | DTP 협상 **켜져 있음** |
+| `Administrative Mode` | dynamic auto | The configured mode (default) |
+| `Operational Mode` | static access | Both sides are `auto`, so nobody asks for a trunk → **Access** |
+| `Negotiation of Trunking` | **On** | DTP negotiation is **on** |
 
 ---
 
-## 2. DTP를 끄는 두 가지 방법
+## 2. Two ways to turn DTP off
 
-| 방법 | 명령어 | 비고 |
+| Method | Command | Note |
 |---|---|---|
-| ① 포트를 **Access로 고정** | `switchport mode access` | Access로 고정하면 DTP 자동 Off |
-| ② **nonegotiate** 사용 | `switchport nonegotiate` | Trunk 포트에서 DTP를 끌 때 사용 |
+| ① **Lock the port to access** | `switchport mode access` | Locking to access turns DTP off automatically |
+| ② Use **nonegotiate** | `switchport nonegotiate` | Used to turn DTP off on a trunk port |
 
-> ⚠️ **`switchport mode trunk` 만으로는 DTP가 꺼지지 않는다.**
+> ⚠️ **`switchport mode trunk` alone does not turn DTP off.**
 
-### ① Access 모드로 고정
+### ① Locking to access mode
 
 ```
 SW1(config)#interface g0/0
@@ -70,9 +72,9 @@ Operational Trunking Encapsulation: native
 Negotiation of Trunking: Off
 ```
 
-`Negotiation of Trunking: Off` → Access로 직접 지정하면 **DTP가 꺼진다.**
+`Negotiation of Trunking: Off` → setting access explicitly **turns DTP off.**
 
-### Trunk로 직접 지정하면?
+### What if we set trunk explicitly?
 
 ```
 SW1(config)#interface g0/0
@@ -90,7 +92,7 @@ SW1#show interfaces g0/0 switchport | include Negotiation
 Negotiation of Trunking: On
 ```
 
-Trunk로 직접 설정해도 **DTP는 여전히 On**이다. Trunk 포트는 계속 DTP 패킷을 보낸다.
+Even with trunk set explicitly, **DTP is still On**. A trunk port keeps sending DTP packets.
 
 ### ② `switchport nonegotiate`
 
@@ -108,42 +110,42 @@ SW1#show interfaces g0/0 switchport | include Negotiation
 Negotiation of Trunking: Off
 ```
 
-이제 Trunk 포트에서도 **DTP가 꺼졌다.**
+Now DTP is **off on the trunk port too.**
 
-> `switchport nonegotiate` 는 포트가 `access` 또는 `trunk`로 **고정**되어 있을 때만 쓸 수 있다. `dynamic` 모드에서는 협상이 필요하므로 거부된다.
+> `switchport nonegotiate` can only be used when the port is **locked** to `access` or `trunk`. In `dynamic` mode it is rejected, because that mode needs negotiation.
 >
-> 한쪽만 `trunk + nonegotiate`이고 상대가 `dynamic auto`라면, 상대는 DTP 요청을 받지 못해 **Access로 남는다.** → 양쪽 모두 `trunk`로 명시해야 한다.
+> If only one side is `trunk + nonegotiate` and the peer is `dynamic auto`, the peer never receives a DTP request and **stays access.** → Set `trunk` explicitly on both sides.
 
 ---
 
-## 3. 왜 DTP를 꺼야 할까?
+## 3. Why turn DTP off?
 
-- **보안**: 공격자 PC가 DTP 패킷을 흉내 내 스위치 포트를 Trunk로 만들면, 모든 VLAN 트래픽에 접근할 수 있다. → **Switch Spoofing (VLAN Hopping)** 공격
-- **예측 가능성**: 자동 협상에 맡기면 의도와 다른 모드가 될 수 있다.
-- **불필요한 트래픽 제거**: 고정된 포트는 DTP 패킷을 보낼 필요가 없다.
+- **Security**: if an attacker's PC imitates DTP packets and turns a switch port into a trunk, it can reach the traffic of every VLAN. → the **switch spoofing (VLAN hopping)** attack
+- **Predictability**: automatic negotiation can end up in a mode you didn't intend.
+- **No unnecessary traffic**: locked ports have no need to send DTP packets.
 
-**권장 설정 (실무 기준)**
+**Recommended configuration (production)**
 
 ```
-! PC·서버 연결 포트
+! Ports connected to PCs and servers
 interface g0/1
  switchport mode access
  switchport access vlan 50
 
-! 스위치 간 Trunk 포트
+! Trunk ports between switches
 interface g0/0
- switchport trunk encapsulation dot1q   ! 필요한 모델만
+ switchport trunk encapsulation dot1q   ! only on models that need it
  switchport mode trunk
  switchport nonegotiate
 ```
 
 ---
 
-## 핵심 정리
+## Key points
 
-- **DTP** = Cisco 전용 Access/Trunk 자동 협상 프로토콜, **기본 On**
-- 기본 모드 `dynamic auto` + `dynamic auto` → **Access**
-- DTP 끄기: ① `switchport mode access` ② `switchport nonegotiate`
-- **`switchport mode trunk`만으로는 DTP가 안 꺼진다**
-- 확인: `show interfaces <if> switchport | include Negotiation`
-- 실무에선 모든 포트를 **access / trunk로 명시**하고, Trunk엔 **nonegotiate** 를 붙인다
+- **DTP** = Cisco proprietary access/trunk auto-negotiation protocol, **on by default**
+- Default modes `dynamic auto` + `dynamic auto` → **Access**
+- Turning DTP off: ① `switchport mode access` ② `switchport nonegotiate`
+- **`switchport mode trunk` alone does not turn DTP off**
+- Verify: `show interfaces <if> switchport | include Negotiation`
+- In production, **set every port to access / trunk explicitly** and add **nonegotiate** to trunks
