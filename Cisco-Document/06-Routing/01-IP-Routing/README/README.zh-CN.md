@@ -1,8 +1,10 @@
 # IP Routing
 
-[한국어](../README.md) | [English](README.en.md) | [日本語](README.ja.md) | **简体中文** | [Español](README.es.md) | [Français](README.fr.md)
+[English](../README.md) | [한국어](README.ko.md) | [日本語](README.ja.md) | **简体中文** | [Español](README.es.md) | [Français](README.fr.md)
 
-按照 Notion 的顺序整理 IP 路由文档。尚未上传的文档标记为“准备中”。
+本文件夹中的技术文档及其发布状态。 尚未上传的文档标记为“准备中”。
+
+## 技术文档现状
 
 | 编号 | 文档 | 状态 |
 | --- | --- | --- |
@@ -13,7 +15,7 @@
 | 05 | [IPv6 Static Route](../05-IPv6-Static-Route/README/05-IPv6-Static-Route.zh-CN.md) | ✅ 已发布 |
 | 06 | [Introduction to Administrative Distance (AD)](../06-Introduction-to-Administrative-Distance-AD/README/06-Introduction-to-Administrative-Distance-AD.zh-CN.md) | ✅ 已发布 |
 | 07 | [AD Configuration](../07-AD-Configuration/README/07-AD-Configuration.zh-CN.md) | ✅ 已发布 |
-| 08 | Static Route Configuration | 准备中 |
+| 08 | [Static Route Configuration](../08-Static-Route-Configuration/README/08-Static-Route-Configuration.zh-CN.md) | ✅ 已发布 |
 | 09 | Prefix-List Configuration | 准备中 |
 | 10 | Introduction to Route-Maps | 准备中 |
 | 11 | Bidirectional Forwarding Detection (BFD) | 准备中 |
