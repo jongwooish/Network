@@ -1,6 +1,6 @@
 # AD Configuration
 
-[한국어](../07-AD-Configuration.md) | [English](07-AD-Configuration.en.md) | [日本語](07-AD-Configuration.ja.md) | **简体中文** | [Español](07-AD-Configuration.es.md) | [Français](07-AD-Configuration.fr.md)
+[English](../07-AD-Configuration.md) | [한국어](07-AD-Configuration.ko.md) | [日本語](07-AD-Configuration.ja.md) | **简体中文** | [Español](07-AD-Configuration.es.md) | [Français](07-AD-Configuration.fr.md)
 
 上一篇 [Introduction to Administrative Distance (AD)](../../06-Introduction-to-Administrative-Distance-AD/README/06-Introduction-to-Administrative-Distance-AD.zh-CN.md) 介绍了什么是管理距离。管理距离并不是固定值，而是 **可以修改的值**。本文将用 `distance` 命令修改 EIGRP、OSPF 和 RIP 的管理距离。
 
