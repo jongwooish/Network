@@ -13,4 +13,4 @@ Cisco study notes, organized by topic in the same order as the Notion pages. Eve
 | 03 | [MSTP](03-MSTP/README.md) | 2 notes | ✅ All published |
 | 04 | [STP Tuning](04-STP-Tuning/README.md) | 5 notes | ✅ All published |
 | 05 | [EtherChannel](05-EtherChannel/README.md) | 2 notes | ✅ All published |
-| 06 | [Routing](06-Routing/README.md) | 11 notes | 8 / 11 published |
+| 06 | [Routing](06-Routing/README.md) | 11 notes | 9 / 11 published |
