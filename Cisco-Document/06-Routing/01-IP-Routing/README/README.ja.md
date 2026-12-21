@@ -16,6 +16,6 @@
 | 06 | [Introduction to Administrative Distance (AD)](../06-Introduction-to-Administrative-Distance-AD/README/06-Introduction-to-Administrative-Distance-AD.ja.md) | ✅ 公開 |
 | 07 | [AD Configuration](../07-AD-Configuration/README/07-AD-Configuration.ja.md) | ✅ 公開 |
 | 08 | [Static Route Configuration](../08-Static-Route-Configuration/README/08-Static-Route-Configuration.ja.md) | ✅ 公開 |
-| 09 | Prefix-List Configuration | 準備中 |
+| 09 | [Prefix-List Configuration](../09-Prefix-List-Configuration/README/09-Prefix-List-Configuration.ja.md) | ✅ 公開 |
 | 10 | Introduction to Route-Maps | 準備中 |
 | 11 | Bidirectional Forwarding Detection (BFD) | 準備中 |
