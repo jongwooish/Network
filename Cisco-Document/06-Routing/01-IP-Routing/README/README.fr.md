@@ -16,6 +16,6 @@ Notes techniques de ce dossier et leur état. Les notes qui ne sont pas encore p
 | 06 | [Introduction to Administrative Distance (AD)](../06-Introduction-to-Administrative-Distance-AD/README/06-Introduction-to-Administrative-Distance-AD.fr.md) | ✅ Publiée |
 | 07 | [AD Configuration](../07-AD-Configuration/README/07-AD-Configuration.fr.md) | ✅ Publiée |
 | 08 | [Static Route Configuration](../08-Static-Route-Configuration/README/08-Static-Route-Configuration.fr.md) | ✅ Publiée |
-| 09 | Prefix-List Configuration | À venir |
+| 09 | [Prefix-List Configuration](../09-Prefix-List-Configuration/README/09-Prefix-List-Configuration.fr.md) | ✅ Publiée |
 | 10 | Introduction to Route-Maps | À venir |
 | 11 | Bidirectional Forwarding Detection (BFD) | À venir |
