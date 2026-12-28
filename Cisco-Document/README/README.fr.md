@@ -13,4 +13,4 @@ Notes d'étude Cisco, classées par thème dans le même ordre que les pages Not
 | 03 | [MSTP](../03-MSTP/README/README.fr.md) | 2 notes | ✅ Toutes publiées |
 | 04 | [STP Tuning](../04-STP-Tuning/README/README.fr.md) | 5 notes | ✅ Toutes publiées |
 | 05 | [EtherChannel](../05-EtherChannel/README/README.fr.md) | 2 notes | ✅ Toutes publiées |
-| 06 | [Routing](../06-Routing/README/README.fr.md) | 11 notes | 9 / 11 publiées |
+| 06 | [Routing](../06-Routing/README/README.fr.md) | 11 notes | 10 / 11 publiées |
