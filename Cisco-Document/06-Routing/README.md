@@ -8,4 +8,4 @@ Technical notes in this folder and their status.
 
 | No. | Topic | Notes | Status |
 | --- | --- | --- | --- |
-| 01 | [IP Routing](01-IP-Routing/README.md) | 11 notes | 9 / 11 published |
+| 01 | [IP Routing](01-IP-Routing/README.md) | 11 notes | 10 / 11 published |
