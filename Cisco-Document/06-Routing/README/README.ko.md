@@ -8,4 +8,4 @@
 
 | 번호 | 주제 | 문서 수 | 상태 |
 | --- | --- | --- | --- |
-| 01 | [IP Routing](../01-IP-Routing/README/README.ko.md) | 11개 | 9 / 11 공개 |
+| 01 | [IP Routing](../01-IP-Routing/README/README.ko.md) | 11개 | 10 / 11 공개 |
