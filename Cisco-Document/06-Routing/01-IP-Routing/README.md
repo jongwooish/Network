@@ -17,5 +17,5 @@ Technical notes in this folder and their status. Notes that are not uploaded yet
 | 07 | [AD Configuration](07-AD-Configuration/07-AD-Configuration.md) | ✅ Published |
 | 08 | [Static Route Configuration](08-Static-Route-Configuration/08-Static-Route-Configuration.md) | ✅ Published |
 | 09 | [Prefix-List Configuration](09-Prefix-List-Configuration/09-Prefix-List-Configuration.md) | ✅ Published |
-| 10 | Introduction to Route-Maps | Coming soon |
+| 10 | [Introduction to Route-Maps](10-Introduction-to-Route-Maps/10-Introduction-to-Route-Maps.md) | ✅ Published |
 | 11 | Bidirectional Forwarding Detection (BFD) | Coming soon |
