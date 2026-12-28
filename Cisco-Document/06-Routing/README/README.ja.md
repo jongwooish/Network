@@ -8,4 +8,4 @@
 
 | 番号 | トピック | 資料数 | 状態 |
 | --- | --- | --- | --- |
-| 01 | [IP Routing](../01-IP-Routing/README/README.ja.md) | 11 件 | 9 / 11 公開 |
+| 01 | [IP Routing](../01-IP-Routing/README/README.ja.md) | 11 件 | 10 / 11 公開 |
