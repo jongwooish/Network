@@ -13,4 +13,4 @@
 | 03 | [MSTP](../03-MSTP/README/README.zh-CN.md) | 2 篇 | ✅ 全部发布 |
 | 04 | [STP Tuning](../04-STP-Tuning/README/README.zh-CN.md) | 5 篇 | ✅ 全部发布 |
 | 05 | [EtherChannel](../05-EtherChannel/README/README.zh-CN.md) | 2 篇 | ✅ 全部发布 |
-| 06 | [Routing](../06-Routing/README/README.zh-CN.md) | 11 篇 | 10 / 11 已发布 |
+| 06 | [Routing](../06-Routing/README/README.zh-CN.md) | 11 篇 | ✅ 全部发布 |
