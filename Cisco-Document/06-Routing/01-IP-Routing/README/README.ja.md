@@ -18,4 +18,4 @@
 | 08 | [Static Route Configuration](../08-Static-Route-Configuration/README/08-Static-Route-Configuration.ja.md) | ✅ 公開 |
 | 09 | [Prefix-List Configuration](../09-Prefix-List-Configuration/README/09-Prefix-List-Configuration.ja.md) | ✅ 公開 |
 | 10 | [Introduction to Route-Maps](../10-Introduction-to-Route-Maps/README/10-Introduction-to-Route-Maps.ja.md) | ✅ 公開 |
-| 11 | Bidirectional Forwarding Detection (BFD) | 準備中 |
+| 11 | [Bidirectional Forwarding Detection (BFD)](../11-Bidirectional-Forwarding-Detection-BFD/README/11-Bidirectional-Forwarding-Detection-BFD.ja.md) | ✅ 公開 |
