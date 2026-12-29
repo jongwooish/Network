@@ -13,4 +13,4 @@ Cisco 공부 노트를 노션 페이지와 같은 순서로 주제별로 정리�
 | 03 | [MSTP](../03-MSTP/README/README.ko.md) | 2개 | ✅ 모두 공개 |
 | 04 | [STP Tuning](../04-STP-Tuning/README/README.ko.md) | 5개 | ✅ 모두 공개 |
 | 05 | [EtherChannel](../05-EtherChannel/README/README.ko.md) | 2개 | ✅ 모두 공개 |
-| 06 | [Routing](../06-Routing/README/README.ko.md) | 11개 | 10 / 11 공개 |
+| 06 | [Routing](../06-Routing/README/README.ko.md) | 11개 | ✅ 모두 공개 |
