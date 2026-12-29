@@ -8,4 +8,4 @@ Notas técnicas de esta carpeta y su estado.
 
 | N.º | Tema | Notas | Estado |
 | --- | --- | --- | --- |
-| 01 | [IP Routing](../01-IP-Routing/README/README.es.md) | 11 notas | 10 / 11 publicadas |
+| 01 | [IP Routing](../01-IP-Routing/README/README.es.md) | 11 notas | ✅ Todas publicadas |
