@@ -8,4 +8,4 @@ Notes techniques de ce dossier et leur état.
 
 | N° | Thème | Notes | Statut |
 | --- | --- | --- | --- |
-| 01 | [IP Routing](../01-IP-Routing/README/README.fr.md) | 11 notes | 10 / 11 publiées |
+| 01 | [IP Routing](../01-IP-Routing/README/README.fr.md) | 11 notes | ✅ Toutes publiées |
