@@ -18,4 +18,4 @@ Notes techniques de ce dossier et leur état. Les notes qui ne sont pas encore p
 | 08 | [Static Route Configuration](../08-Static-Route-Configuration/README/08-Static-Route-Configuration.fr.md) | ✅ Publiée |
 | 09 | [Prefix-List Configuration](../09-Prefix-List-Configuration/README/09-Prefix-List-Configuration.fr.md) | ✅ Publiée |
 | 10 | [Introduction to Route-Maps](../10-Introduction-to-Route-Maps/README/10-Introduction-to-Route-Maps.fr.md) | ✅ Publiée |
-| 11 | Bidirectional Forwarding Detection (BFD) | À venir |
+| 11 | [Bidirectional Forwarding Detection (BFD)](../11-Bidirectional-Forwarding-Detection-BFD/README/11-Bidirectional-Forwarding-Detection-BFD.fr.md) | ✅ Publiée |
